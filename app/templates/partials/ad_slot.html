@@ -1,0 +1,10 @@
+{% if settings.ads_enabled %}
+<div class="my-6 mx-auto w-full max-w-4xl overflow-hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-900/50 flex items-center justify-center {{ slot_class | default('min-h-[90px]') }}" aria-label="Advertisement">
+  <ins class="adsbygoogle block w-full text-center"
+       style="display:block"
+       data-ad-client="{{ settings.adsense_publisher_id }}"
+       data-ad-slot="{{ slot_id | default('0000000000') }}"
+       data-ad-format="{{ ad_format | default('auto') }}"
+       data-full-width-responsive="true"></ins>
+</div>
+{% endif %}

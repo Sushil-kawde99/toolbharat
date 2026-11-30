@@ -1,0 +1,196 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- Top Privacy USP Ribbon -->
+<section class="border-b border-emerald-500/20 bg-emerald-50 dark:bg-emerald-950/30">
+  <div class="mx-auto max-w-7xl px-4 py-2.5 sm:px-6 text-center text-xs sm:text-sm font-bold text-emerald-800 dark:text-emerald-200 flex items-center justify-center gap-2">
+    <span>🔒</span>
+    <span data-i18n="privacy_banner">{{ i18n.privacy_banner }}</span>
+  </div>
+</section>
+
+<!-- Hero & Live Tool Search -->
+<section class="relative overflow-hidden bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 py-10 sm:py-14">
+  <div class="mx-auto max-w-4xl px-4 text-center sm:px-6 space-y-5">
+    <div class="inline-flex items-center gap-2 rounded-full border border-orange-500/25 bg-orange-500/10 px-3 py-1 text-xs font-extrabold text-orange-700 dark:text-orange-300">
+      🇮🇳 Made for India &amp; Maharashtra &bull; ₹0 Free Forever
+    </div>
+
+    <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-slate-900 dark:text-white leading-tight" data-i18n="hero_title">
+      {{ i18n.hero_title }}
+    </h1>
+
+    <p class="mx-auto max-w-2xl text-sm sm:text-base text-slate-600 dark:text-slate-300 leading-relaxed" data-i18n="hero_subtitle">
+      {{ i18n.hero_subtitle }}
+    </p>
+
+    <!-- Instant Client-Side Search Box -->
+    <div class="mx-auto max-w-2xl pt-2">
+      <div class="relative">
+        <span class="pointer-events-none absolute inset-y-0 left-4 flex items-center text-slate-400">🔍</span>
+        <input
+          id="homeToolSearch"
+          type="search"
+          autocomplete="off"
+          placeholder="{{ i18n.search_placeholder }}"
+          data-i18n-placeholder="search_placeholder"
+          class="w-full rounded-2xl border-2 border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 pl-11 pr-4 py-3.5 text-sm text-slate-900 dark:text-white placeholder-slate-400 shadow-lg focus:border-indigo-500 focus:outline-none"
+        />
+      </div>
+      <div id="searchStatusBar" class="mt-2 hidden text-xs font-semibold text-indigo-600 dark:text-indigo-400"></div>
+    </div>
+
+    <!-- Category Jump Pills -->
+    <div class="flex flex-wrap items-center justify-center gap-2 pt-2">
+      <button type="button" data-cat-filter="all" class="home-cat-pill rounded-full bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-3.5 py-1.5 text-xs font-extrabold transition">All Tools ({{ catalog.tools | length }})</button>
+      {% for cat in catalog.categories %}
+      <button type="button" data-cat-filter="{{ cat.id }}" class="home-cat-pill rounded-full border border-slate-200 dark:border-slate-700 bg-white dark:bg-slate-900 text-slate-700 dark:text-slate-200 px-3.5 py-1.5 text-xs font-bold hover:border-indigo-400 transition">
+        {{ cat.icon }} {{ cat.short_name }}
+      </button>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Popular Tools Section -->
+<section id="popularSection" class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+  <div class="flex items-center justify-between mb-5">
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white" data-i18n="popular_heading">
+      {{ i18n.popular_heading }}
+    </h2>
+    <span class="text-xs font-semibold text-slate-500 dark:text-slate-400">Zero Upload &bull; Instant Browser Results</span>
+  </div>
+
+  <div class="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-3">
+    {% for tool in popular_tools %}
+    <a
+      href="{{ tool.url }}"
+      {% if tool.external %}target="_blank" rel="noopener noreferrer"{% endif %}
+      class="group rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-sm hover:shadow-md hover:border-indigo-400 dark:hover:border-indigo-500 transition flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-3">
+          <span class="flex h-10 w-10 items-center justify-center rounded-xl bg-slate-100 dark:bg-slate-800 text-xl">{{ tool.icon }}</span>
+          {% if tool.badge %}
+          <span class="rounded-full bg-indigo-50 dark:bg-indigo-950 border border-indigo-200 dark:border-indigo-800 px-2.5 py-0.5 text-[10px] font-extrabold text-indigo-700 dark:text-indigo-300">
+            {{ tool.badge }}
+          </span>
+          {% endif %}
+        </div>
+        <h3 class="text-base font-extrabold text-slate-900 dark:text-white group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition">
+          {{ tool.name }}
+        </h3>
+        <p class="mt-1.5 text-xs leading-relaxed text-slate-600 dark:text-slate-400">
+          {{ tool.description }}
+        </p>
+      </div>
+      <div class="mt-4 flex items-center justify-between text-xs font-bold text-indigo-600 dark:text-indigo-400">
+        <span data-i18n="btn_open_tool">{{ i18n.btn_open_tool }}</span>
+        <span>&rarr;</span>
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+</section>
+
+<!-- Reserved Ad Slot (Hidden automatically until Publisher ID is configured) -->
+{% with slot_class="min-h-[90px]" %}
+  {% include "partials/ad_slot.html" %}
+{% endwith %}
+
+<!-- Filterable Complete Tools Directory Grid -->
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+  <div class="mb-5 flex flex-wrap items-center justify-between gap-2">
+    <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 dark:text-white" data-i18n="all_tools_heading">
+      {{ i18n.all_tools_heading }}
+    </h2>
+    <span id="visibleToolsCount" class="text-xs font-bold text-slate-500 dark:text-slate-400">Showing {{ catalog.tools | length }} tools</span>
+  </div>
+
+  <div id="allToolsGrid" class="grid grid-cols-1 gap-3.5 sm:grid-cols-2 lg:grid-cols-4">
+    {% for tool in catalog.tools %}
+    <a
+      href="{{ tool.url }}"
+      {% if tool.external %}target="_blank" rel="noopener noreferrer"{% endif %}
+      data-tool-card
+      data-category="{{ tool.category_id }}"
+      data-search="{{ (tool.name ~ ' ' ~ tool.description ~ ' ' ~ tool.keywords) | lower }}"
+      class="tool-card rounded-xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 hover:border-indigo-400 dark:hover:border-indigo-500 transition flex flex-col justify-between"
+    >
+      <div>
+        <div class="flex items-center justify-between gap-2 mb-2">
+          <span class="text-xl">{{ tool.icon }}</span>
+          <span class="rounded bg-slate-100 dark:bg-slate-800 px-2 py-0.5 text-[10px] font-bold text-slate-600 dark:text-slate-300 uppercase">
+            {{ tool.category_id }}
+          </span>
+        </div>
+        <h3 class="text-sm font-extrabold text-slate-900 dark:text-white">{{ tool.name }}</h3>
+        <p class="mt-1 text-xs text-slate-600 dark:text-slate-400 line-clamp-2">{{ tool.description }}</p>
+      </div>
+      <div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
+        <span class="font-bold text-indigo-600 dark:text-indigo-400">Open &rarr;</span>
+        {% if tool.phase > 1 %}
+        <span class="text-slate-400">Phase {{ tool.phase }}</span>
+        {% else %}
+        <span class="text-emerald-600 dark:text-emerald-400 font-bold">Live</span>
+        {% endif %}
+      </div>
+    </a>
+    {% endfor %}
+  </div>
+
+  <div id="noSearchResults" class="hidden rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-8 text-center">
+    <p class="text-sm font-bold text-slate-700 dark:text-slate-300">No matching tool found. Try clearing your search filter.</p>
+  </div>
+</section>
+
+<!-- Indian Govt Exams Quick Presets Teaser -->
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6">
+  <div class="rounded-2xl border border-emerald-500/25 bg-white dark:bg-slate-900 p-6 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-3 mb-4">
+      <div>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">🏛️ Indian Exam Photo &amp; Signature Size Presets</h2>
+        <p class="text-xs text-slate-600 dark:text-slate-400 mt-0.5">Direct guides &amp; 1-click auto compression sizes for SSC, UPSC, MPSC, IBPS, Maharashtra Police Bharti &amp; more.</p>
+      </div>
+      <a href="/exam-tools" class="rounded-xl bg-emerald-600 px-4 py-2 text-xs font-extrabold text-white hover:bg-emerald-500 transition">View All 15+ Exams &rarr;</a>
+    </div>
+
+    <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-xs">
+      {% for ex in exams_preview %}
+      <a href="/photo-signature-size/{{ ex.slug }}" class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 hover:border-emerald-400 transition">
+        <div class="font-extrabold text-slate-900 dark:text-white">{{ ex.name }}</div>
+        <div class="mt-1 text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold">
+          Photo: {{ ex.photo.min_kb }}–{{ ex.photo.max_kb }} KB
+        </div>
+        <div class="text-[10px] text-slate-500 dark:text-slate-400">Sign: {{ ex.signature.min_kb }}–{{ ex.signature.max_kb }} KB</div>
+      </a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<!-- Educational SEO Content & FAQs -->
+<section class="mx-auto max-w-7xl px-4 py-8 sm:px-6 space-y-6">
+  <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
+    <h2 class="text-lg sm:text-xl font-extrabold text-slate-900 dark:text-white">Why Choose {{ settings.site_name }} Over Server-Upload Tool Sites?</h2>
+    <p>
+      Most online PDF editors and image compressors upload your Aadhaar cards, marksheets, pan cards, passport photographs, and salary slips to third-party servers before processing. With {{ settings.site_name }}, every computation happens directly inside your own smartphone or laptop browser. No file bytes are uploaded over the internet, eliminating privacy leaks and waiting queues.
+    </p>
+    <p>
+      In addition to core PDF editing, merging, splitting, and exact KB photo compression, {{ settings.site_name }} includes dedicated calculators tailored for Indian finances and education—covering Income Tax Old vs New Regime comparisons, CGPA to Percentage formulas, CTC to In-Hand Salary estimates, GST invoices, and Govt Exam cut-off age relaxation checks. Pair your clean documents with verified job openings at <a href="{{ settings.jobs_portal_url }}" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 underline">All India Jobs</a>.
+    </p>
+  </article>
+
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6">
+    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+    <div class="space-y-3">
+      {% for faq in faqs %}
+      <details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+        <summary class="cursor-pointer text-sm font-bold text-slate-900 dark:text-white">{{ faq.q }}</summary>
+        <p class="mt-2 text-xs leading-relaxed text-slate-600 dark:text-slate-400">{{ faq.a }}</p>
+      </details>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endblock %}

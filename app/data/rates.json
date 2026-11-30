@@ -1,0 +1,40 @@
+{
+  "last_updated": "2026-04-01",
+  "disclaimer": "Rates and tax slabs are indicative based on public Indian Union Budget rules. Always verify with official sources (incometaxindia.gov.in, cbic-gst.gov.in, rbi.org.in) before filing.",
+  "income_tax": {
+    "financial_year": "FY 2025-26 / AY 2026-27 (Verify current Finance Act)",
+    "cess_rate_pct": 4,
+    "new_regime": {
+      "standard_deduction": 75000,
+      "rebate_87a_limit": 1200000,
+      "slabs": [
+        {"upto": 400000, "rate": 0},
+        {"upto": 800000, "rate": 5},
+        {"upto": 1200000, "rate": 10},
+        {"upto": 1600000, "rate": 15},
+        {"upto": 2000000, "rate": 20},
+        {"upto": 2400000, "rate": 25},
+        {"upto": null, "rate": 30}
+      ]
+    },
+    "old_regime": {
+      "standard_deduction": 50000,
+      "rebate_87a_limit": 500000,
+      "slabs_below_60": [
+        {"upto": 250000, "rate": 0},
+        {"upto": 500000, "rate": 5},
+        {"upto": 1000000, "rate": 20},
+        {"upto": null, "rate": 30}
+      ]
+    }
+  },
+  "gst": {
+    "slabs_pct": [0, 3, 5, 12, 18, 28],
+    "default_pct": 18
+  },
+  "salary_defaults": {
+    "employee_pf_pct": 12,
+    "pf_wage_ceiling": 15000,
+    "professional_tax_annual_mh": 2500
+  }
+}

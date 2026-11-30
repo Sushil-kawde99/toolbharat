@@ -1,0 +1,492 @@
+[
+  {
+    "slug": "ssc-cgl",
+    "name": "SSC CGL",
+    "full_name": "Staff Selection Commission Combined Graduate Level",
+    "authority": "SSC (Staff Selection Commission)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 413,
+      "height_px": 531,
+      "cm_hint": "3.5 cm × 4.5 cm",
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 38,
+      "format": "JPEG",
+      "bg_note": "Plain light/white background; clear front-facing without cap/goggles"
+    },
+    "signature": {
+      "width_px": 300,
+      "height_px": 120,
+      "cm_hint": "4.0 cm × 2.0 cm",
+      "min_kb": 10,
+      "max_kb": 20,
+      "target_kb": 16,
+      "format": "JPEG",
+      "ink_note": "Black or blue ink on clean white unruled paper"
+    },
+    "thumb": null,
+    "age_relaxation_note": "Typically 18–30/32 years by post; relaxation: OBC +3 yrs, SC/ST +5 yrs, PwBD +10 yrs (verify exact post-wise cutoff in official SSC CGL notification).",
+    "tips": "Ensure both ears are visible, avoid shadows, and verify the latest SSC MySSC portal live-capture vs upload guidelines."
+  },
+  {
+    "slug": "ssc-chsl",
+    "name": "SSC CHSL",
+    "full_name": "SSC Combined Higher Secondary (10+2) Level",
+    "authority": "SSC (Staff Selection Commission)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 413,
+      "height_px": 531,
+      "cm_hint": "3.5 cm × 4.5 cm",
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 38,
+      "format": "JPEG",
+      "bg_note": "White or plain light background without spectacles glare"
+    },
+    "signature": {
+      "width_px": 300,
+      "height_px": 120,
+      "cm_hint": "4.0 cm × 2.0 cm",
+      "min_kb": 10,
+      "max_kb": 20,
+      "target_kb": 16,
+      "format": "JPEG",
+      "ink_note": "Horizontal running-hand signature (not ALL CAPS) on white sheet"
+    },
+    "thumb": null,
+    "age_relaxation_note": "General typically 18–27 years; OBC +3 yrs, SC/ST +5 yrs, PwBD +10 yrs. Check cut-off date on SSC notice.",
+    "tips": "Signature should strictly not be blurred or miniature in a giant white border."
+  },
+  {
+    "slug": "ssc-gd",
+    "name": "SSC GD Constable",
+    "full_name": "SSC Constable (GD) in CAPFs, SSF & Assam Rifles",
+    "authority": "SSC",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 413,
+      "height_px": 531,
+      "cm_hint": "3.5 cm × 4.5 cm",
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 40,
+      "format": "JPEG",
+      "bg_note": "Plain light background, recent photo less than 3 months old"
+    },
+    "signature": {
+      "width_px": 300,
+      "height_px": 120,
+      "cm_hint": "4.0 cm × 2.0 cm",
+      "min_kb": 10,
+      "max_kb": 20,
+      "target_kb": 15,
+      "format": "JPEG",
+      "ink_note": "Clear black/blue pen signature cropped tightly"
+    },
+    "thumb": null,
+    "age_relaxation_note": "General typically 18–23 years; OBC +3 yrs, SC/ST +5 yrs (verify notification for special relaxation windows).",
+    "tips": "Do not crop chin or top of hair; verify dimensions in preview before final submit."
+  },
+  {
+    "slug": "ibps-po",
+    "name": "IBPS PO",
+    "full_name": "IBPS CRP Probationary Officer / Management Trainee",
+    "authority": "Institute of Banking Personnel Selection (IBPS)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 200,
+      "height_px": 230,
+      "cm_hint": "4.5 cm × 3.5 cm",
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 35,
+      "format": "JPEG",
+      "bg_note": "Light-coloured preferably white background"
+    },
+    "signature": {
+      "width_px": 140,
+      "height_px": 60,
+      "cm_hint": "140 × 60 px",
+      "min_kb": 10,
+      "max_kb": 20,
+      "target_kb": 15,
+      "format": "JPEG",
+      "ink_note": "Black ink on white paper; BLOCK LETTERS signature rejected"
+    },
+    "thumb": {
+      "width_px": 240,
+      "height_px": 240,
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 35,
+      "format": "JPEG",
+      "note": "Left thumb impression in black/blue ink on white paper (200 DPI preferred)"
+    },
+    "age_relaxation_note": "General typically 20–30 years; OBC +3 yrs, SC/ST +5 yrs, PwBD +10 yrs.",
+    "tips": "IBPS also requires handwritten declaration (800×400 px, 50–100 KB) — use Exact KB Compressor for it."
+  },
+  {
+    "slug": "ibps-clerk",
+    "name": "IBPS Clerk / CSA",
+    "full_name": "IBPS Common Recruitment Process for Clerical Cadre",
+    "authority": "IBPS",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 200,
+      "height_px": 230,
+      "cm_hint": "4.5 cm × 3.5 cm",
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 35,
+      "format": "JPEG",
+      "bg_note": "White background passport photo"
+    },
+    "signature": {
+      "width_px": 140,
+      "height_px": 60,
+      "cm_hint": "140 × 60 px",
+      "min_kb": 10,
+      "max_kb": 20,
+      "target_kb": 15,
+      "format": "JPEG",
+      "ink_note": "Black ink pen on clean white paper"
+    },
+    "thumb": {
+      "width_px": 240,
+      "height_px": 240,
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 35,
+      "format": "JPEG",
+      "note": "Left thumb impression 240×240 px (20–50 KB)"
+    },
+    "age_relaxation_note": "General typically 20–28 years; OBC +3 yrs, SC/ST +5 yrs, Widows/Divorced women relaxation per norms.",
+    "tips": "Avoid smartphone flash reflections on spectacles or glossy paper."
+  },
+  {
+    "slug": "sbi-po",
+    "name": "SBI PO / Clerk",
+    "full_name": "State Bank of India Probationary Officer & Junior Associate",
+    "authority": "State Bank of India (SBI)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 200,
+      "height_px": 230,
+      "cm_hint": "4.5 cm × 3.5 cm",
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 38,
+      "format": "JPEG",
+      "bg_note": "Light or white plain backdrop"
+    },
+    "signature": {
+      "width_px": 140,
+      "height_px": 60,
+      "cm_hint": "140 × 60 px",
+      "min_kb": 10,
+      "max_kb": 20,
+      "target_kb": 15,
+      "format": "JPEG",
+      "ink_note": "Black ink only on white paper, no capital-letter signature"
+    },
+    "thumb": {
+      "width_px": 240,
+      "height_px": 240,
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 35,
+      "format": "JPEG",
+      "note": "Left thumb impression not smudged"
+    },
+    "age_relaxation_note": "SBI PO typically 21–30 years; SBI Clerk typically 20–28 years (OBC +3, SC/ST +5 yrs).",
+    "tips": "Check uploaded preview carefully so signature is dark and clearly readable."
+  },
+  {
+    "slug": "rrb-ntpc",
+    "name": "RRB NTPC / ALP",
+    "full_name": "Railway Recruitment Board Non-Technical Popular Categories",
+    "authority": "Indian Railways (RRB)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 320,
+      "height_px": 240,
+      "cm_hint": "35 mm × 45 mm (3.5×4.5 cm)",
+      "min_kb": 30,
+      "max_kb": 70,
+      "target_kb": 48,
+      "format": "JPEG",
+      "bg_note": "Plain white background strictly required by RRB"
+    },
+    "signature": {
+      "width_px": 140,
+      "height_px": 60,
+      "cm_hint": "50 mm × 20 mm",
+      "min_kb": 30,
+      "max_kb": 70,
+      "target_kb": 42,
+      "format": "JPEG",
+      "ink_note": "Black or blue ink running script on white box"
+    },
+    "thumb": null,
+    "age_relaxation_note": "Typically 18–30/33/36 depending on notification & graduate/undergraduate post level.",
+    "tips": "RRB strictly rejects photos with dark backgrounds or selfie filters; keep pure white backdrop."
+  },
+  {
+    "slug": "upsc-cse",
+    "name": "UPSC CSE (IAS / IPS)",
+    "full_name": "Union Public Service Commission Civil Services Examination",
+    "authority": "UPSC (OTR & Online Application)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 550,
+      "height_px": 550,
+      "cm_hint": "350×350 to 1000×1000 px",
+      "min_kb": 20,
+      "max_kb": 300,
+      "target_kb": 120,
+      "format": "JPEG",
+      "bg_note": "Recent photo (max 10 days before form) with candidate name & date if notified in CSE instructions"
+    },
+    "signature": {
+      "width_px": 550,
+      "height_px": 550,
+      "cm_hint": "350×350 to 1000×1000 px",
+      "min_kb": 20,
+      "max_kb": 300,
+      "target_kb": 95,
+      "format": "JPEG",
+      "ink_note": "High-resolution clear signature on white sheet"
+    },
+    "thumb": null,
+    "age_relaxation_note": "General 21–32 yrs; OBC +3 yrs (35), SC/ST +5 yrs (37), Defence/PwBD extra per UPSC Rules.",
+    "tips": "UPSC checks strict pixel floor (minimum 350×350 px); our preset uses crisp 550×550 px."
+  },
+  {
+    "slug": "mpsc-rajyaseva",
+    "name": "MPSC (Rajyaseva / Combine)",
+    "full_name": "Maharashtra Public Service Commission Online Profile & Exams",
+    "authority": "MPSC (Maharashtra)",
+    "state_scope": "Maharashtra",
+    "photo": {
+      "width_px": 276,
+      "height_px": 354,
+      "cm_hint": "3.5 cm × 4.5 cm",
+      "min_kb": 10,
+      "max_kb": 50,
+      "target_kb": 32,
+      "format": "JPEG",
+      "bg_note": "White or light plain background; face should occupy ~70% of frame"
+    },
+    "signature": {
+      "width_px": 256,
+      "height_px": 100,
+      "cm_hint": "5.0 cm × 2.0 cm",
+      "min_kb": 10,
+      "max_kb": 50,
+      "target_kb": 22,
+      "format": "JPEG",
+      "ink_note": "Black ball pen signature inside rectangular white box"
+    },
+    "thumb": null,
+    "age_relaxation_note": "Open typically 19–38 yrs, Backward Classes / EWS typically up to 43 yrs (verify post-wise MPSC GR).",
+    "tips": "MPSC OTR profile accepts same clean JPG files across Rajyaseva, PSI-STI-ASO & Technical exams."
+  },
+  {
+    "slug": "maharashtra-police-bharti",
+    "name": "Maharashtra Police Bharti",
+    "full_name": "Maharashtra State Police Constable & SRPF Recruitment",
+    "authority": "Maharashtra Police Recruitment Portal",
+    "state_scope": "Maharashtra",
+    "photo": {
+      "width_px": 200,
+      "height_px": 250,
+      "cm_hint": "3.5 cm × 4.5 cm (Width 150-250 px)",
+      "min_kb": 5,
+      "max_kb": 20,
+      "target_kb": 16,
+      "format": "JPEG",
+      "bg_note": "White plain background, crisp face without dark glasses"
+    },
+    "signature": {
+      "width_px": 200,
+      "height_px": 100,
+      "cm_hint": "200 × 100 px",
+      "min_kb": 5,
+      "max_kb": 20,
+      "target_kb": 14,
+      "format": "JPEG",
+      "ink_note": "Black ink signature clearly scanned on pure white paper"
+    },
+    "thumb": null,
+    "age_relaxation_note": "Open typically 18–28 yrs; Backward Classes typically 18–33 yrs; Project-affected/Earthquake/Homeguard relaxations per GR.",
+    "tips": "Maharashtra Police form often strictly requires files under 20 KB — ToolBharat binary-search compressor nails exact 15–18 KB cleanly."
+  },
+  {
+    "slug": "maharashtra-talathi",
+    "name": "Maharashtra Talathi / ZP",
+    "full_name": "Maharashtra Revenue Talathi & Zilla Parishad Recruitment",
+    "authority": "TCS iON / Mahapariksha / ZP Portals",
+    "state_scope": "Maharashtra",
+    "photo": {
+      "width_px": 200,
+      "height_px": 230,
+      "cm_hint": "3.5 cm × 4.5 cm",
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 38,
+      "format": "JPEG",
+      "bg_note": "Recent passport photograph against light white backdrop"
+    },
+    "signature": {
+      "width_px": 140,
+      "height_px": 60,
+      "cm_hint": "140 × 60 px",
+      "min_kb": 10,
+      "max_kb": 20,
+      "target_kb": 16,
+      "format": "JPEG",
+      "ink_note": "Black pen signature on crisp white box"
+    },
+    "thumb": {
+      "width_px": 240,
+      "height_px": 240,
+      "min_kb": 20,
+      "max_kb": 50,
+      "target_kb": 35,
+      "format": "JPEG",
+      "note": "Left thumb impression if requested in TCS iON portal"
+    },
+    "age_relaxation_note": "Open typically 18–38 yrs, Reserved/EWS typically up to 43 yrs per Maharashtra Govt rules.",
+    "tips": "TCS iON portals follow IBPS-like KB bounds (20–50 KB photo, 10–20 KB signature)."
+  },
+  {
+    "slug": "neet-ug",
+    "name": "NEET UG",
+    "full_name": "National Eligibility cum Entrance Test (Undergraduate)",
+    "authority": "NTA (National Testing Agency)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 413,
+      "height_px": 531,
+      "cm_hint": "Passport 3.5×4.5 cm (Postcard 4×6 in also needed separately)",
+      "min_kb": 10,
+      "max_kb": 200,
+      "target_kb": 85,
+      "format": "JPEG",
+      "bg_note": "White background showing 80% face with both ears visible; name & date on bottom if instructed in NTA bulletin"
+    },
+    "signature": {
+      "width_px": 300,
+      "height_px": 120,
+      "cm_hint": "Running hand signature",
+      "min_kb": 4,
+      "max_kb": 30,
+      "target_kb": 20,
+      "format": "JPEG",
+      "ink_note": "Black pen on white sheet"
+    },
+    "thumb": {
+      "width_px": 300,
+      "height_px": 300,
+      "min_kb": 10,
+      "max_kb": 200,
+      "target_kb": 70,
+      "format": "JPEG",
+      "note": "Left & right hand fingers & thumb impressions on white sheet as specified in NTA NEET bulletin"
+    },
+    "age_relaxation_note": "Minimum age 17 years as on 31 Dec of admission year; no upper age cap currently (verify latest NMC/NTA bulletin).",
+    "tips": "NTA rejects photos wearing masks, sunglasses, or heavily cropped foreheads."
+  },
+  {
+    "slug": "jee-main",
+    "name": "JEE Main",
+    "full_name": "Joint Entrance Examination (Main) for B.E./B.Tech",
+    "authority": "NTA (National Testing Agency)",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 413,
+      "height_px": 531,
+      "cm_hint": "3.5 cm × 4.5 cm",
+      "min_kb": 10,
+      "max_kb": 200,
+      "target_kb": 80,
+      "format": "JPEG",
+      "bg_note": "80% face visibility without mask, white background"
+    },
+    "signature": {
+      "width_px": 300,
+      "height_px": 120,
+      "cm_hint": "4.0 cm × 1.5 cm",
+      "min_kb": 4,
+      "max_kb": 30,
+      "target_kb": 18,
+      "format": "JPEG",
+      "ink_note": "Full signature in running handwriting on white unruled paper"
+    },
+    "thumb": null,
+    "age_relaxation_note": "No upper age limit for JEE Main; check Class 12 passing year eligibility window (3 consecutive years).",
+    "tips": "Keep file extension strictly .jpg/.jpeg as accepted by NTA upload servers."
+  },
+  {
+    "slug": "gate",
+    "name": "GATE",
+    "full_name": "Graduate Aptitude Test in Engineering (GOAPS Portal)",
+    "authority": "IIT / IISc GATE Committee",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 480,
+      "height_px": 640,
+      "cm_hint": "Aspect ~3:4 (min 200×260 px, max 530×690 px)",
+      "min_kb": 5,
+      "max_kb": 200,
+      "target_kb": 90,
+      "format": "JPEG",
+      "bg_note": "Strict white/very light background, face 60-70% of height"
+    },
+    "signature": {
+      "width_px": 400,
+      "height_px": 150,
+      "cm_hint": "Aspect ratio ~1:3.5 (max 560×160 px)",
+      "min_kb": 5,
+      "max_kb": 200,
+      "target_kb": 45,
+      "format": "JPEG",
+      "ink_note": "Black or dark blue ink inside 2cm×7cm rectangle"
+    },
+    "thumb": null,
+    "age_relaxation_note": "No age limit for GATE examination.",
+    "tips": "GOAPS checks exact aspect ratio rectangles; avoid excess white margins around your signature."
+  },
+  {
+    "slug": "ctet",
+    "name": "CTET",
+    "full_name": "Central Teacher Eligibility Test",
+    "authority": "CBSE",
+    "state_scope": "All India",
+    "photo": {
+      "width_px": 413,
+      "height_px": 531,
+      "cm_hint": "3.5 cm × 4.5 cm",
+      "min_kb": 10,
+      "max_kb": 100,
+      "target_kb": 50,
+      "format": "JPEG",
+      "bg_note": "Recent colour passport photo against plain light background"
+    },
+    "signature": {
+      "width_px": 300,
+      "height_px": 120,
+      "cm_hint": "3.5 cm × 1.5 cm",
+      "min_kb": 3,
+      "max_kb": 30,
+      "target_kb": 18,
+      "format": "JPEG",
+      "ink_note": "Blue/black ink on clean white paper"
+    },
+    "thumb": null,
+    "age_relaxation_note": "Minimum age 18 yrs typically; no upper age bar to appear in CTET (verify individual school recruitment limits).",
+    "tips": "Verify both Paper I & II details and keep high-contrast clean JPG uploads."
+  }
+]

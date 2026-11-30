@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="{{ current_lang | default('en') }}" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{ page_title }}</title>
+  <meta name="description" content="{{ meta_description }}" />
+  <link rel="canonical" href="{{ canonical_url }}" />
+  <link rel="icon" href="/static/favicon.svg" type="image/svg+xml" />
+  <link rel="manifest" href="/manifest.webmanifest" />
+  <meta name="theme-color" content="#0f172a" />
+
+  {% if settings.google_site_verification %}
+  <meta name="google-site-verification" content="{{ settings.google_site_verification }}" />
+  {% endif %}
+
+  <!-- Open Graph & Social Meta -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="{{ settings.site_name }}" />
+  <meta property="og:title" content="{{ page_title }}" />
+  <meta property="og:description" content="{{ meta_description }}" />
+  <meta property="og:url" content="{{ canonical_url }}" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="{{ page_title }}" />
+  <meta name="twitter:description" content="{{ meta_description }}" />
+
+  <!-- Apply saved Dark Mode before render to prevent FOUC -->
+  <script>
+    (function () {
+      try {
+        var t = localStorage.getItem("tb_theme");
+        if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
+          document.documentElement.classList.add("dark");
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              navy: "#0f172a",
+              saffron: "#f97316",
+              emerald: "#10b981"
+            }
+          }
+        }
+      }
+    };
+  </script>
+  <link rel="stylesheet" href="/static/css/app.css?v={{ asset_v }}" />
+
+  {% include "partials/schema_jsonld.html" %}
+
+  {% if settings.ads_enabled %}
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client={{ settings.adsense_publisher_id }}" crossorigin="anonymous"></script>
+  {% endif %}
+
+  {% block head_extra %}{% endblock %}
+</head>
+<body class="min-h-screen flex flex-col bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 antialiased">
+
+  {% include "partials/header.html" %}
+
+  <main class="flex-1">
+    {% block content %}{% endblock %}
+  </main>
+
+  {% include "partials/footer.html" %}
+  {% include "partials/cookie_banner.html" %}
+
+  <!-- Toast Notification -->
+  <div id="tbToast" class="hidden fixed bottom-5 left-1/2 -translate-x-1/2 z-50 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-4 py-2.5 text-xs font-bold shadow-xl"></div>
+
+  <script type="module" src="/static/js/core/app.js?v={{ asset_v }}"></script>
+  {% block scripts_extra %}{% endblock %}
+</body>
+</html>

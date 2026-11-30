@@ -1,0 +1,12 @@
+/* ToolBharat Custom Polish Utilities — Lightweight & Zero CLS */
+
+.line-clamp-2 {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+summary::-webkit-details-marker {
+  color: #6366f1;
+}

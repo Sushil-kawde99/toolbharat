@@ -1,0 +1,76 @@
+<header class="sticky top-0 z-40 border-b border-slate-200/80 dark:border-slate-800 bg-white/95 dark:bg-slate-950/95 backdrop-blur-md">
+  <div class="mx-auto flex max-w-7xl items-center justify-between gap-3 px-4 py-3 sm:px-6">
+    <!-- Brand -->
+    <a href="/" class="flex items-center gap-2.5 shrink-0">
+      <img src="/static/favicon.svg" alt="{{ settings.site_name }}" class="h-9 w-9 rounded-xl shadow-sm" width="36" height="36" />
+      <div class="leading-tight">
+        <div class="flex items-center gap-1.5">
+          <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">{{ settings.site_name }}</span>
+          <span class="hidden sm:inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
+            100% Client-Side
+          </span>
+        </div>
+        <span class="block text-[10px] text-slate-500 dark:text-slate-400">Free India PDF, Photo &amp; Exam Tools</span>
+      </div>
+    </a>
+
+    <!-- Desktop Category Nav -->
+    <nav aria-label="Primary Tool Categories" class="hidden lg:flex items-center gap-1 text-xs font-semibold">
+      <a href="/pdf-tools" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav_pdf">{{ i18n.nav_pdf }}</a>
+      <a href="/image-tools" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav_image">{{ i18n.nav_image }}</a>
+      <a href="/exam-tools" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav_exam">{{ i18n.nav_exam }}</a>
+      <a href="/calculators" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav_calc">{{ i18n.nav_calc }}</a>
+      <a href="/resume-tools" class="rounded-lg px-3 py-2 text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800 transition" data-i18n="nav_resume">{{ i18n.nav_resume }}</a>
+      <a
+        href="{{ settings.jobs_portal_url }}/jobs"
+        target="_blank"
+        rel="noopener noreferrer"
+        class="ml-1 inline-flex items-center gap-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-3 py-1.5 font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition"
+        data-i18n="nav_jobs"
+      >
+        {{ i18n.nav_jobs }} ↗
+      </a>
+    </nav>
+
+    <!-- Language + Theme Toggle + Mobile Menu -->
+    <div class="flex items-center gap-2">
+      <label for="langSelect" class="sr-only">Language</label>
+      <select
+        id="langSelect"
+        class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 px-2 py-1.5 text-xs font-bold text-slate-800 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"
+      >
+        <option value="en" {% if current_lang == 'en' %}selected{% endif %}>English</option>
+        <option value="mr" {% if current_lang == 'mr' %}selected{% endif %}>मराठी</option>
+        <option value="hi" {% if current_lang == 'hi' %}selected{% endif %}>हिन्दी</option>
+      </select>
+
+      <button
+        type="button"
+        id="themeToggleBtn"
+        aria-label="Toggle Dark Mode"
+        class="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm hover:bg-slate-100 dark:hover:bg-slate-800 transition"
+      >
+        🌙
+      </button>
+
+      <button
+        type="button"
+        id="mobileMenuBtn"
+        aria-label="Open Menu"
+        class="lg:hidden flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900 text-sm font-bold"
+      >
+        ☰
+      </button>
+    </div>
+  </div>
+
+  <!-- Mobile Dropdown Navigation -->
+  <div id="mobileNavDrawer" class="hidden lg:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-950 px-4 py-3 space-y-1.5 text-sm font-semibold">
+    <a href="/pdf-tools" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">📄 <span data-i18n="nav_pdf">{{ i18n.nav_pdf }}</span></a>
+    <a href="/image-tools" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">🖼️ <span data-i18n="nav_image">{{ i18n.nav_image }}</span></a>
+    <a href="/exam-tools" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">🏛️ <span data-i18n="nav_exam">{{ i18n.nav_exam }}</span></a>
+    <a href="/calculators" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">🧮 <span data-i18n="nav_calc">{{ i18n.nav_calc }}</span></a>
+    <a href="/resume-tools" class="block rounded-lg px-3 py-2 hover:bg-slate-100 dark:hover:bg-slate-800">💼 <span data-i18n="nav_resume">{{ i18n.nav_resume }}</span></a>
+    <a href="{{ settings.jobs_portal_url }}/jobs" target="_blank" rel="noopener noreferrer" class="block rounded-lg px-3 py-2 text-indigo-600 dark:text-indigo-400">🌐 <span data-i18n="nav_jobs">{{ i18n.nav_jobs }}</span> ↗</a>
+  </div>
+</header>

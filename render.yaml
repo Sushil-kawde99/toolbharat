@@ -1,0 +1,19 @@
+services:
+  - type: web
+    name: toolbharat
+    runtime: python
+    plan: free
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT
+    healthCheckPath: /health
+    envVars:
+      - key: SITE_NAME
+        value: ToolBharat
+      - key: JOBS_PORTAL_URL
+        value: https://naukri-jobs-india.onrender.com
+      - key: DEBUG
+        value: "false"
+      - key: ADSENSE_PUBLISHER_ID
+        value: ""
+      - key: GOOGLE_SITE_VERIFICATION
+        value: ""
