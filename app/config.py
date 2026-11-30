@@ -77,4 +77,12 @@ def get_phase2_seo() -> dict[str, Any]:
     return _load_json(str(DATA_DIR / "phase2_seo.json"))
 
 
-LIVE_MAX_PHASE = 2
+def get_all_tools_seo() -> dict[str, Any]:
+    """Return merged SEO articles, steps, FAQs, and related links for all tools."""
+    merged: dict[str, Any] = {}
+    merged.update(get_phase2_seo())
+    merged.update(_load_json(str(DATA_DIR / "tools_seo_more.json")))
+    return merged
+
+
+LIVE_MAX_PHASE = 6

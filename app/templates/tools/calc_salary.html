@@ -1,0 +1,90 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div class="rounded-xl border border-amber-500/25 bg-amber-50 dark:bg-amber-950/20 px-4 py-2 text-[11px] font-semibold text-amber-800 dark:text-amber-200">
+    📅 Configured Rates Updated: <strong>{{ rates.last_updated }}</strong> ({{ rates.income_tax.financial_year }}) &bull; {{ rates.disclaimer }}
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 lg:grid-cols-6 gap-3 text-xs">
+    <div class="lg:col-span-2">
+      <label for="salCtc" class="block font-bold mb-1">Annual CTC Package (₹)</label>
+      <input id="salCtc" type="number" min="0" step="10000" value="800000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-extrabold" />
+    </div>
+    <div>
+      <label for="salBonusPct" class="block font-bold mb-1">Variable Bonus (%)</label>
+      <input id="salBonusPct" type="number" min="0" max="50" value="0" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="salBasicPct" class="block font-bold mb-1">Basic Pay (% of CTC)</label>
+      <input id="salBasicPct" type="number" min="20" max="80" value="40" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="salPfMode" class="block font-bold mb-1">EPF Basis (12%)</label>
+      <select id="salPfMode" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 font-bold">
+        <option value="capped" selected>Capped (₹1,800/mo)</option>
+        <option value="full">12% of Full Basic</option>
+        <option value="none">No EPF</option>
+      </select>
+    </div>
+    <div>
+      <label for="salPtState" class="block font-bold mb-1">Prof. Tax</label>
+      <select id="salPtState" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-2 font-bold">
+        <option value="mh" selected>Maharashtra (₹2,500/yr)</option>
+        <option value="other">Other State (₹2,400/yr)</option>
+        <option value="none">None</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center gap-3 text-xs">
+    <label for="salTaxRegime" class="font-bold">Income Tax Regime for Monthly TDS:</label>
+    <select id="salTaxRegime" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 font-bold">
+      <option value="new" selected>New Tax Regime (Default — Std Ded ₹75k)</option>
+      <option value="old">Old Tax Regime (Basic 80C PF + PT)</option>
+    </select>
+  </div>
+
+  <!-- Result KPI Grid -->
+  <div class="grid grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+    <div class="col-span-2 lg:col-span-1 rounded-2xl border border-emerald-500/30 bg-emerald-500/10 p-4">
+      <div class="font-bold text-emerald-800 dark:text-emerald-200">Est. Monthly In-Hand</div>
+      <div id="salMonthlyInHandOut" class="text-2xl font-extrabold text-emerald-700 dark:text-emerald-300 mt-1">₹0</div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+      <div class="text-slate-500 font-semibold">Annual Take-Home</div>
+      <div id="salAnnualInHandOut" class="text-base font-extrabold mt-1">₹0</div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+      <div class="text-slate-500 font-semibold">Monthly Gross</div>
+      <div id="salGrossMoOut" class="text-base font-extrabold mt-1">₹0</div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+      <div class="text-slate-500 font-semibold">Employee EPF / mo</div>
+      <div id="salEmpPfMoOut" class="text-base font-extrabold mt-1">₹0</div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
+      <div class="text-slate-500 font-semibold">PT + TDS Tax / mo</div>
+      <div class="text-base font-extrabold mt-1"><span id="salPtMoOut">₹0</span> + <span id="salTdsMoOut">₹0</span></div>
+    </div>
+  </div>
+
+  <div class="overflow-x-auto rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 text-xs">
+    <table class="w-full text-left border-collapse">
+      <thead>
+        <tr class="border-b border-slate-300 dark:border-slate-700 text-[11px] uppercase text-slate-500">
+          <th class="py-2.5 px-3">Salary Component</th>
+          <th class="py-2.5 px-3 text-right">Monthly (₹)</th>
+          <th class="py-2.5 px-3 text-right">Annual (₹)</th>
+        </tr>
+      </thead>
+      <tbody id="salBreakdownBody"></tbody>
+    </table>
+  </div>
+</div>
+<script id="tbRatesData" type="application/json">{{ rates | tojson }}</script>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/calc_salary.js?v={{ asset_v }}"></script>
+{% endblock %}

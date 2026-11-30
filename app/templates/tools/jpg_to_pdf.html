@@ -1,0 +1,58 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div id="imgPdfDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 text-center transition">
+    <div class="text-3xl mb-2">📸</div>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop JPG, PNG, or WEBP marksheets / certificates here</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Reorder pages cleanly &amp; convert to A4 / Letter PDF in browser</p>
+    <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
+      <span>Choose Images</span>
+      <input id="imgPdfInput" type="file" accept=".jpg,.jpeg,.png,.webp,image/*" multiple class="hidden" />
+    </label>
+  </div>
+
+  <div id="imgPdfQueue" class="hidden space-y-2"></div>
+
+  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+    <div>
+      <label for="imgPdfPageSize" class="block font-bold mb-1">PDF Page Size</label>
+      <select id="imgPdfPageSize" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+        <option value="a4" selected>A4 (Auto Portrait / Landscape)</option>
+        <option value="letter">US Letter</option>
+        <option value="fit">Original Image Dimensions</option>
+      </select>
+    </div>
+    <div>
+      <label for="imgPdfMargin" class="block font-bold mb-1">Page Margin</label>
+      <select id="imgPdfMargin" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+        <option value="0">No Margin (Edge-to-Edge)</option>
+        <option value="20" selected>Small Margin (Clean Scan)</option>
+        <option value="42">Wide Formal Margin</option>
+      </select>
+    </div>
+    <div>
+      <label for="imgPdfQuality" class="block font-bold mb-1">Quality / Size Balance: <span id="imgPdfQualityVal">88%</span></label>
+      <input id="imgPdfQuality" type="range" min="45" max="98" value="88" class="w-full accent-indigo-600 mt-2" />
+    </div>
+  </div>
+
+  <button type="button" id="imgPdfBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow transition">
+    📸 Build PDF from Images Locally
+  </button>
+
+  <div id="imgPdfProgressWrap" class="hidden space-y-1">
+    <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+      <div id="imgPdfProgressBar" class="h-full bg-indigo-600 transition-all duration-150" style="width: 0%"></div>
+    </div>
+    <div id="imgPdfProgressLabel" class="text-[11px] font-bold text-slate-500">0%</div>
+  </div>
+
+  <div id="imgPdfResult" class="hidden"></div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script type="module" src="/static/js/tools/jpg_to_pdf.js?v={{ asset_v }}"></script>
+{% endblock %}

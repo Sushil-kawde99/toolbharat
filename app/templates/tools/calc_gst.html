@@ -1,0 +1,59 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+    <div class="lg:col-span-6 space-y-3 text-xs">
+      <div class="flex gap-3">
+        <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+          <input id="gstModeExcl" type="radio" name="gstMode" checked class="accent-indigo-600" />
+          <span>Exclusive (+ Add GST)</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+          <input id="gstModeIncl" type="radio" name="gstMode" class="accent-indigo-600" />
+          <span>Inclusive (Remove GST from MRP)</span>
+        </label>
+      </div>
+
+      <div>
+        <label for="gstAmount" class="block font-bold mb-1">Amount (₹)</label>
+        <input id="gstAmount" type="number" min="0" step="100" value="10000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-extrabold" />
+      </div>
+
+      <div>
+        <span class="block font-bold mb-1">Indian GST Slab (%)</span>
+        <div class="flex flex-wrap gap-1.5 mb-2">
+          {% for slab in rates.gst.slabs_pct %}
+          <button type="button" data-rate="{{ slab }}" class="gst-slab-btn rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1 font-extrabold {% if slab == rates.gst.default_pct %}bg-indigo-600 text-white{% endif %}">{{ slab }}%</button>
+          {% endfor %}
+        </div>
+        <input id="gstRateCustom" type="number" min="0" max="100" step="0.5" value="{{ rates.gst.default_pct }}" class="w-32 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-1.5 font-bold" />
+      </div>
+
+      <div class="flex gap-3 pt-1">
+        <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+          <input id="gstSupplyIntra" type="radio" name="gstSupply" checked class="accent-indigo-600" />
+          <span>Intra-State (CGST + SGST)</span>
+        </label>
+        <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+          <input id="gstSupplyInter" type="radio" name="gstSupply" class="accent-indigo-600" />
+          <span>Inter-State (IGST)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 space-y-2.5 text-xs">
+      <div class="flex justify-between py-1.5 border-b border-slate-200 dark:border-slate-800"><span>Net Base Price</span><strong id="gstBaseOut">₹0</strong></div>
+      <div class="flex justify-between py-1.5 border-b border-slate-200 dark:border-slate-800"><span id="gstSplit1Label">CGST (9%)</span><span id="gstSplit1Val">₹0</span></div>
+      <div id="gstSplit2Wrap" class="flex justify-between py-1.5 border-b border-slate-200 dark:border-slate-800"><span id="gstSplit2Label">SGST (9%)</span><span id="gstSplit2Val">₹0</span></div>
+      <div class="flex justify-between py-1.5 border-b border-slate-200 dark:border-slate-800 text-amber-600 dark:text-amber-400"><span>Total GST Tax</span><strong id="gstTotalTaxOut">₹0</strong></div>
+      <div class="flex justify-between pt-2 text-lg font-extrabold text-slate-900 dark:text-white"><span>Gross Invoice Total</span><span id="gstGrossOut">₹0</span></div>
+      <button type="button" id="gstCopyBtn" class="mt-2 w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 py-2 font-extrabold text-white">📋 Copy Invoice Summary</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/calc_gst.js?v={{ asset_v }}"></script>
+{% endblock %}

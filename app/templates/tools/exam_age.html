@@ -1,0 +1,60 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs">
+    <div class="lg:col-span-2">
+      <label for="agePreset" class="block font-bold mb-1">Exam Preset (Optional)</label>
+      <select id="agePreset" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+        <option value="ssc_cgl" selected>SSC CGL (18–30 yrs • 01 Aug Cut-Off)</option>
+        <option value="ssc_gd">SSC GD Constable (18–23 yrs)</option>
+        <option value="upsc_cse">UPSC Civil Services (21–32 yrs)</option>
+        <option value="ibps_po">IBPS PO / SBI PO (20–30 yrs)</option>
+        <option value="mpsc_combine">MPSC Rajyaseva / Combine (19–38 yrs)</option>
+        <option value="mh_police">Maharashtra Police Bharti (18–28 yrs Open)</option>
+        <option value="neet_ug">NEET UG (17+ yrs min)</option>
+      </select>
+    </div>
+    <div>
+      <label for="ageDob" class="block font-bold mb-1">Your Date of Birth</label>
+      <input id="ageDob" type="date" value="2000-06-15" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="ageCutoff" class="block font-bold mb-1">Exam Cut-Off Date</label>
+      <input id="ageCutoff" type="date" value="2026-08-01" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="ageCategory" class="block font-bold mb-1">Category Relaxation</label>
+      <select id="ageCategory" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+        <option value="0" selected>General / UR / EWS (+0 yr)</option>
+        <option value="3">OBC-NCL (+3 yrs)</option>
+        <option value="5">SC / ST / Reserved (+5 yrs)</option>
+        <option value="10">PwBD General (+10 yrs)</option>
+        <option value="13">PwBD OBC (+13 yrs)</option>
+        <option value="15">PwBD SC/ST (+15 yrs)</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 text-xs">
+    <div>
+      <label for="ageMin" class="block font-bold mb-1">Min Age (Years)</label>
+      <input id="ageMin" type="number" min="10" max="60" value="18" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="ageMax" class="block font-bold mb-1">Base General Max Age</label>
+      <input id="ageMax" type="number" min="18" max="99" value="30" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold" />
+    </div>
+  </div>
+
+  <div id="ageResultBox"></div>
+
+  <p class="text-[11px] text-slate-500 dark:text-slate-400">
+    ℹ️ Always confirm official upper age rules, cut-off date phrasing ("not earlier than" / "not later than"), and state/departmental relaxations inside your recruitment notification PDF.
+  </p>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/exam_age.js?v={{ asset_v }}"></script>
+{% endblock %}

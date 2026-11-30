@@ -1,0 +1,65 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div id="cmpPdfDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 text-center transition">
+    <div class="text-3xl mb-2">🗜️</div>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop bulky scanned PDF here to shrink under exact KB</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ideal for MahaDBT, Passport Seva, PF &amp; Govt Exam portals &bull; 100% Client-Side</p>
+    <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
+      <span>Choose PDF File</span>
+      <input id="cmpPdfInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+    </label>
+  </div>
+
+  <div id="cmpPdfMeta" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-xs"></div>
+
+  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-3 text-xs">
+    <div class="flex flex-wrap items-center gap-2">
+      <span class="font-bold text-slate-700 dark:text-slate-300">Quick Target Presets:</span>
+      <button type="button" data-kb="100" class="cmp-pdf-preset rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1 font-bold hover:border-indigo-500">Under 100 KB</button>
+      <button type="button" data-kb="200" class="cmp-pdf-preset rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1 font-bold hover:border-indigo-500">Under 200 KB</button>
+      <button type="button" data-kb="500" class="cmp-pdf-preset rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1 font-bold hover:border-indigo-500">Under 500 KB</button>
+      <button type="button" data-kb="1000" class="cmp-pdf-preset rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1 font-bold hover:border-indigo-500">Under 1 MB</button>
+    </div>
+
+    <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+      <div>
+        <label for="cmpPdfTargetKb" class="block font-bold mb-1">Max Target Size (KB)</label>
+        <input id="cmpPdfTargetKb" type="number" min="25" max="20000" value="200" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold" />
+      </div>
+      <div>
+        <label for="cmpPdfScaleHint" class="block font-bold mb-1">Clarity Priority</label>
+        <select id="cmpPdfScaleHint" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+          <option value="1.5">High Text Sharpness (auto-steps down if needed)</option>
+          <option value="1.15" selected>Balanced Portal Standard (~85–110 DPI)</option>
+          <option value="0.85">Ultra Compact Mode</option>
+        </select>
+      </div>
+    </div>
+
+    <p class="text-[11px] text-slate-500 dark:text-slate-400">
+      ℹ️ Honest Note: Reaching strict 100 KB / 200 KB limits works by optimizing each PDF page locally into compressed raster pages inside browser RAM. Keep original copies separately.
+    </p>
+
+    <button type="button" id="cmpPdfBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow transition">
+      🗜️ Compress PDF Locally
+    </button>
+
+    <div id="cmpPdfProgressWrap" class="hidden space-y-1">
+      <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+        <div id="cmpPdfProgressBar" class="h-full bg-indigo-600 transition-all duration-150" style="width: 0%"></div>
+      </div>
+      <div id="cmpPdfProgressLabel" class="text-[11px] font-bold text-slate-500">0%</div>
+    </div>
+  </div>
+
+  <div id="cmpPdfResult" class="hidden"></div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script type="module" src="/static/js/tools/compress_pdf.js?v={{ asset_v }}"></script>
+{% endblock %}

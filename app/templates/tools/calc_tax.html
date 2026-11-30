@@ -1,0 +1,66 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div class="rounded-xl border border-amber-500/25 bg-amber-50 dark:bg-amber-950/20 px-4 py-2 text-[11px] font-semibold text-amber-800 dark:text-amber-200">
+    📅 Slabs Config Last Updated: <strong>{{ rates.last_updated }}</strong> ({{ rates.income_tax.financial_year }}) &bull; {{ rates.disclaimer }}
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 text-xs">
+    <div>
+      <label for="taxGrossIncome" class="block font-bold mb-1">Gross Annual Salary / Income (₹)</label>
+      <input id="taxGrossIncome" type="number" min="0" step="25000" value="1450000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-sm font-extrabold" />
+    </div>
+    <div class="flex items-end pb-2">
+      <label class="inline-flex items-center gap-2 font-bold cursor-pointer">
+        <input id="taxIsSalaried" type="checkbox" checked class="accent-indigo-600" />
+        <span>Salaried Taxpayer (Applies Standard Deduction)</span>
+      </label>
+    </div>
+  </div>
+
+  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-2.5 text-xs">
+    <div class="font-extrabold text-slate-900 dark:text-white">Old Regime Eligible Deductions (Optional)</div>
+    <div class="grid grid-cols-2 sm:grid-cols-5 gap-3">
+      <div>
+        <label for="tax80c" class="block font-bold mb-1">80C (Max ₹1.5L)</label>
+        <input id="tax80c" type="number" min="0" max="150000" value="150000" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 font-bold" />
+      </div>
+      <div>
+        <label for="tax80d" class="block font-bold mb-1">80D Health Ins.</label>
+        <input id="tax80d" type="number" min="0" max="100000" value="25000" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 font-bold" />
+      </div>
+      <div>
+        <label for="taxHra" class="block font-bold mb-1">HRA Exemption</label>
+        <input id="taxHra" type="number" min="0" value="120000" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 font-bold" />
+      </div>
+      <div>
+        <label for="taxNps" class="block font-bold mb-1">NPS 80CCD(1B)</label>
+        <input id="taxNps" type="number" min="0" max="50000" value="0" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 font-bold" />
+      </div>
+      <div>
+        <label for="taxHomeInt" class="block font-bold mb-1">Home Loan 24(b)</label>
+        <input id="taxHomeInt" type="number" min="0" max="200000" value="0" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 font-bold" />
+      </div>
+    </div>
+  </div>
+
+  <div id="taxVerdictBanner" class="rounded-xl border border-emerald-500/30 bg-emerald-500/10 p-4 text-sm text-emerald-800 dark:text-emerald-200"></div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+    <div class="rounded-2xl border-2 border-indigo-500/40 bg-slate-50 dark:bg-slate-950 p-5 space-y-1">
+      <h2 class="text-base font-extrabold text-indigo-600 dark:text-indigo-400 mb-2">New Tax Regime (Default)</h2>
+      <div id="taxNewCardBody"></div>
+    </div>
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 space-y-1">
+      <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-2">Old Tax Regime (With Deductions)</h2>
+      <div id="taxOldCardBody"></div>
+    </div>
+  </div>
+</div>
+<script id="tbRatesData" type="application/json">{{ rates | tojson }}</script>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/calc_tax.js?v={{ asset_v }}"></script>
+{% endblock %}

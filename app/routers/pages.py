@@ -13,9 +13,10 @@ from app.config import (
     LIVE_MAX_PHASE,
     STATIC_DIR,
     TEMPLATES_DIR,
+    get_all_tools_seo,
     get_exams_data,
     get_i18n_bundle,
-    get_phase2_seo,
+    get_rates_config,
     get_tools_catalog,
     settings,
 )
@@ -231,15 +232,38 @@ def _base_context(
     }
 
 
-PHASE2_TEMPLATE_MAP: dict[str, str] = {
+TOOL_TEMPLATE_MAP: dict[str, str] = {
+    # Image Tools
     "compress-to-kb": "tools/image_compress.html",
     "image-resizer": "tools/image_resizer.html",
     "crop-rotate-flip": "tools/image_crop.html",
     "image-converter": "tools/image_converter.html",
     "passport-photo-maker": "tools/passport_photo.html",
     "photo-signature-joiner": "tools/photo_sign_joiner.html",
+    # Govt Exam Tools
     "exam-photo-resizer": "tools/exam_resizer.html",
     "exam-presets-directory": "tools/exam_directory.html",
+    "exam-age-calculator": "tools/exam_age.html",
+    # PDF Tools
+    "merge-pdf": "tools/merge_pdf.html",
+    "split-pdf": "tools/split_pdf.html",
+    "compress-pdf": "tools/compress_pdf.html",
+    "jpg-to-pdf": "tools/jpg_to_pdf.html",
+    "pdf-to-jpg": "tools/pdf_to_jpg.html",
+    "organize-pdf": "tools/organize_pdf.html",
+    "watermark-page-numbers": "tools/watermark_pdf.html",
+    "protect-unlock-pdf": "tools/protect_unlock_pdf.html",
+    "pdf-editor": "tools/pdf_editor.html",
+    # Indian Calculators
+    "emi-calculator": "tools/calc_emi.html",
+    "sip-calculator": "tools/calc_sip.html",
+    "fd-rd-calculator": "tools/calc_fdrd.html",
+    "gst-calculator": "tools/calc_gst.html",
+    "percentage-cgpa-calculator": "tools/calc_cgpa.html",
+    "ctc-inhand-salary": "tools/calc_salary.html",
+    "income-tax-calculator": "tools/calc_tax.html",
+    # Resume & Career Tools
+    "ats-resume-checker": "tools/resume_ats.html",
 }
 
 
@@ -332,7 +356,7 @@ async def exam_preset_page(request: Request, exam_slug: str):
         raise HTTPException(status_code=404, detail="Exam preset not found")
 
     catalog = get_tools_catalog()
-    seo_map = get_phase2_seo()
+    seo_map = get_all_tools_seo()
     base_seo = seo_map.get("exam-photo-resizer", {})
     p = exam["photo"]
     s = exam["signature"]
@@ -406,9 +430,9 @@ async def tool_route_handler(request: Request, category_slug: str, tool_slug: st
     cat = next((c for c in catalog["categories"] if c["slug"] == category_slug), None)
     cat_name = cat["name"] if cat else category_slug
 
-    template_name = PHASE2_TEMPLATE_MAP.get(tool_slug)
+    template_name = TOOL_TEMPLATE_MAP.get(tool_slug)
     if template_name:
-        seo_map = get_phase2_seo()
+        seo_map = get_all_tools_seo()
         seo_doc = seo_map.get(tool_slug, {})
         faqs = seo_doc.get("faqs", [])
         ctx = _base_context(
@@ -426,6 +450,7 @@ async def tool_route_handler(request: Request, category_slug: str, tool_slug: st
                 "seo_doc": seo_doc,
                 "related_tools": _resolve_related_tools(tool_slug, seo_doc, catalog),
                 "exams": exams,
+                "rates": get_rates_config(),
                 "selected_exam": None,
             }
         )

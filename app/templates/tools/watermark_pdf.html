@@ -1,0 +1,80 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div id="wmDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 text-center transition">
+    <div class="text-3xl mb-2">💧</div>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop PDF to stamp Diagonal Watermark &amp; Page Numbers</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Protect Aadhaar / KYC / Notes or number academic reports offline</p>
+    <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
+      <span>Select PDF File</span>
+      <input id="wmInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+    </label>
+  </div>
+
+  <div id="wmMeta" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-xs"></div>
+
+  <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-3">
+      <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Text Watermark Settings</h2>
+      <div>
+        <label for="wmText" class="block font-bold mb-1">Watermark Phrase (leave blank to skip watermark)</label>
+        <input id="wmText" type="text" value="FOR KYC VERIFICATION ONLY" placeholder="e.g. CONFIDENTIAL / SELF ATTESTED" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold" />
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        <div>
+          <label for="wmSize" class="block font-bold mb-1">Font Size</label>
+          <input id="wmSize" type="number" min="12" max="90" value="32" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-2 font-bold" />
+        </div>
+        <div>
+          <label for="wmAngle" class="block font-bold mb-1">Angle (°)</label>
+          <input id="wmAngle" type="number" min="-85" max="85" value="-35" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-2 font-bold" />
+        </div>
+        <div>
+          <label for="wmColor" class="block font-bold mb-1">Color</label>
+          <input id="wmColor" type="color" value="#475569" class="h-9 w-full rounded-xl border border-slate-300 bg-white p-1" />
+        </div>
+      </div>
+      <div>
+        <label for="wmOpacity" class="block font-bold mb-1">Opacity: <span id="wmOpacityVal">25%</span></label>
+        <input id="wmOpacity" type="range" min="8" max="85" value="25" class="w-full accent-indigo-600" />
+      </div>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-3">
+      <div class="flex items-center justify-between">
+        <h2 class="text-sm font-extrabold text-slate-900 dark:text-white">Sequential Page Numbers</h2>
+        <label class="inline-flex items-center gap-1.5 font-bold cursor-pointer">
+          <input id="wmEnableNums" type="checkbox" checked class="accent-indigo-600" />
+          <span>Enable</span>
+        </label>
+      </div>
+      <div>
+        <label for="wmNumPos" class="block font-bold mb-1">Placement Position</label>
+        <select id="wmNumPos" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+          <option value="bottom-center" selected>Bottom Center (Page 1 of N)</option>
+          <option value="bottom-right">Bottom Right</option>
+          <option value="bottom-left">Bottom Left</option>
+          <option value="top-right">Top Right</option>
+          <option value="top-center">Top Center</option>
+        </select>
+      </div>
+      <div>
+        <label for="wmNumStart" class="block font-bold mb-1">Start Numbering From</label>
+        <input id="wmNumStart" type="number" min="1" value="1" class="w-32 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold" />
+      </div>
+    </div>
+  </div>
+
+  <button type="button" id="wmBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow transition">
+    💧 Apply Stamp &amp; Download PDF
+  </button>
+
+  <div id="wmResult" class="hidden"></div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script type="module" src="/static/js/tools/watermark_pdf.js?v={{ asset_v }}"></script>
+{% endblock %}

@@ -1,0 +1,58 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div class="flex gap-2">
+    <button type="button" id="fdrdTabFd" class="flex-1 rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 py-2 text-xs font-extrabold">🏦 Fixed Deposit (FD)</button>
+    <button type="button" id="fdrdTabRd" class="flex-1 rounded-xl border border-slate-300 dark:border-slate-700 py-2 text-xs font-bold">📆 Recurring Deposit (RD)</button>
+  </div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-12 gap-5 items-center">
+    <div class="lg:col-span-6 space-y-3 text-xs">
+      <div>
+        <label id="fdrdAmtLabel" for="fdrdAmt" class="block font-bold mb-1">Fixed Deposit Principal (₹)</label>
+        <input id="fdrdAmt" type="number" min="100" step="1000" value="100000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-extrabold" />
+      </div>
+      <div class="grid grid-cols-2 gap-3">
+        <div>
+          <label for="fdrdRate" class="block font-bold mb-1">Base Rate (% p.a.)</label>
+          <input id="fdrdRate" type="number" min="0.5" max="15" step="0.1" value="7.1" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-extrabold" />
+        </div>
+        <div>
+          <label for="fdrdYears" class="block font-bold mb-1">Duration (Years)</label>
+          <input id="fdrdYears" type="number" min="0.25" max="30" step="0.25" value="3" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2.5 text-sm font-extrabold" />
+        </div>
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 items-center">
+        <div>
+          <label for="fdrdFreq" class="block font-bold mb-1">Compounding Frequency</label>
+          <select id="fdrdFreq" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
+            <option value="4" selected>Quarterly (Standard India Bank)</option>
+            <option value="12">Monthly</option>
+            <option value="2">Half-Yearly</option>
+            <option value="1">Annually</option>
+          </select>
+        </div>
+        <label class="inline-flex items-center gap-2 font-bold cursor-pointer pt-4">
+          <input id="fdrdSenior" type="checkbox" class="accent-indigo-600" />
+          <span>Senior Citizen (+0.50% bonus)</span>
+        </label>
+      </div>
+    </div>
+
+    <div class="lg:col-span-6 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-5 space-y-2.5 text-xs">
+      <div class="text-slate-500 font-bold">Total Maturity Amount</div>
+      <div id="fdrdMatOut" class="text-3xl font-extrabold text-indigo-600 dark:text-indigo-400">₹0</div>
+      <div id="fdrdEffOut" class="text-[11px] font-bold text-slate-500"></div>
+      <div class="pt-2 space-y-1.5 border-t border-slate-200 dark:border-slate-800">
+        <div class="flex justify-between"><span>Total Deposited:</span><strong id="fdrdInvOut">₹0</strong></div>
+        <div class="flex justify-between text-emerald-600 dark:text-emerald-400"><span>Interest Earned:</span><strong id="fdrdIntOut">₹0</strong></div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/calc_fdrd.js?v={{ asset_v }}"></script>
+{% endblock %}

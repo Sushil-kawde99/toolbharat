@@ -1,0 +1,64 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div id="p2jDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 text-center transition">
+    <div class="text-3xl mb-2">🖼️</div>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop PDF file to render every page into crisp JPG or PNG images</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">100% Client-Side PDF.js Rendering &bull; Download Single Page or ZIP</p>
+    <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
+      <span>Select PDF File</span>
+      <input id="p2jInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+    </label>
+  </div>
+
+  <div id="p2jMeta" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-xs"></div>
+
+  <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+    <div>
+      <label for="p2jFormat" class="block font-bold mb-1">Image Format</label>
+      <select id="p2jFormat" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+        <option value="jpg" selected>JPEG (.jpg) — Compact</option>
+        <option value="png">PNG (.png) — Lossless</option>
+      </select>
+    </div>
+    <div>
+      <label for="p2jDpi" class="block font-bold mb-1">Output Resolution (DPI)</label>
+      <select id="p2jDpi" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold">
+        <option value="100">100 DPI (Fast / Small KB)</option>
+        <option value="150" selected>150 DPI (Standard Portal Clarity)</option>
+        <option value="200">200 DPI (High Clarity)</option>
+        <option value="300">300 DPI (Print Quality)</option>
+      </select>
+    </div>
+    <div>
+      <label for="p2jQuality" class="block font-bold mb-1">JPG Quality: <span id="p2jQualityVal">90%</span></label>
+      <input id="p2jQuality" type="range" min="45" max="100" value="90" class="w-full accent-indigo-600 mt-2" />
+    </div>
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    <button type="button" id="p2jBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow transition">
+      🖼️ Convert Pages Locally
+    </button>
+    <button type="button" id="p2jZipBtn" class="hidden rounded-xl bg-slate-900 dark:bg-white text-white dark:text-slate-950 px-5 py-2.5 text-xs sm:text-sm font-extrabold shadow transition">
+      📦 Download All Pages as ZIP
+    </button>
+  </div>
+
+  <div id="p2jProgressWrap" class="hidden space-y-1">
+    <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">
+      <div id="p2jProgressBar" class="h-full bg-indigo-600 transition-all duration-150" style="width: 0%"></div>
+    </div>
+    <div id="p2jProgressLabel" class="text-[11px] font-bold text-slate-500">0%</div>
+  </div>
+
+  <div id="p2jGallery" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3"></div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/jszip@3.10.1/dist/jszip.min.js"></script>
+<script type="module" src="/static/js/tools/pdf_to_jpg.js?v={{ asset_v }}"></script>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-5">
+  <div id="atsDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-5 sm:p-7 text-center transition">
+    <div class="text-3xl mb-1.5">✅</div>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop your PDF Resume (text extracted 100% locally via PDF.js)</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Phone, email &amp; salary info never leave your browser</p>
+    <label class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
+      <span>Upload PDF Resume</span>
+      <input id="atsInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+    </label>
+  </div>
+
+  <div id="atsPdfMeta" class="hidden rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 px-4 py-2.5 text-xs"></div>
+
+  <div class="grid grid-cols-1 lg:grid-cols-2 gap-4 text-xs">
+    <div class="space-y-1.5">
+      <label for="atsResumeText" class="block font-extrabold text-slate-900 dark:text-white">Extracted Resume Text (or paste manually)</label>
+      <textarea id="atsResumeText" rows="8" placeholder="Upload a PDF above or paste resume text here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-xs leading-relaxed focus:border-indigo-500 focus:outline-none"></textarea>
+    </div>
+    <div class="space-y-1.5">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <label for="atsJdText" class="font-extrabold text-slate-900 dark:text-white">Target Job Description (JD)</label>
+        <div class="flex gap-1.5">
+          <button type="button" data-jd="python" class="ats-sample-jd rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-[11px] font-bold hover:border-indigo-500">Sample: Python Dev</button>
+          <button type="button" data-jd="analyst" class="ats-sample-jd rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 text-[11px] font-bold hover:border-indigo-500">Sample: Data Analyst</button>
+        </div>
+      </div>
+      <textarea id="atsJdText" rows="8" placeholder="Paste the job requirements / skills section here..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-3 text-xs leading-relaxed focus:border-indigo-500 focus:outline-none"></textarea>
+    </div>
+  </div>
+
+  <div class="flex flex-wrap items-center justify-between gap-3">
+    <button type="button" id="atsAnalyzeBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-xs sm:text-sm font-extrabold text-white shadow transition">
+      🔍 Analyze ATS Score Locally
+    </button>
+    <a href="{{ settings.jobs_portal_url }}/resume-builder" target="_blank" rel="noopener noreferrer" class="rounded-xl border border-indigo-500/40 bg-indigo-500/10 px-4 py-2.5 text-xs font-extrabold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-500/20 transition">
+      📝 Open Free ATS Resume Builder on All India Jobs &rarr;
+    </a>
+  </div>
+
+  <div id="atsResultBox" class="hidden"></div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script type="module" src="/static/js/tools/resume_ats.js?v={{ asset_v }}"></script>
+{% endblock %}

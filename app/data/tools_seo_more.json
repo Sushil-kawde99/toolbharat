@@ -1,0 +1,618 @@
+{
+  "merge-pdf": {
+    "steps": [
+      "Drop or select two or more PDF documents from your phone or computer.",
+      "Arrange documents in the exact order required using Up/Down move buttons.",
+      "Click 'Merge PDFs Locally' to combine pages inside browser memory.",
+      "Download your single combined PDF immediately without server uploads."
+    ],
+    "article_paragraphs": [
+      "Indian students, job seekers, chartered accountants, and office teams constantly need to combine multiple separate PDF files—such as joining a 10th marksheet, 12th certificate, caste validity, domicile certificate, and application form—into one clean single PDF for admission portals, e-district applications, DigiLocker submissions, or HR onboarding emails.",
+      "Conventional online PDF combiners force you to upload highly confidential personal documents to external servers located abroad, burning valuable mobile data and exposing sensitive Aadhaar details, salary slips, and identity certificates to third-party storage queues.",
+      "ToolBharat solves this completely by executing full PDF structural assembly right inside your own web browser powered by the battle-tested pdf-lib engine. Every page, crisp vector font, embedded signature, and clickable link is preserved faithfully in its original resolution without pixelation or forced watermarks.",
+      "Our touch-friendly queue lets you verify exact page counts on every attached file, move certificates up or down into official document order, or remove an unwanted file in one tap before merging everything cleanly within seconds—even across dozens of pages on budget Android smartphones.",
+      "When assembling complete recruitment verification dossiers for central agencies, state scholarships, railway cells, or engineering counseling rounds, portal instructions often ask applicants to stack proof sheets strictly in a fixed chronological order starting from application printout down to marksheets and category certificates. Our Up/Down queue handles mixed portrait and landscape page dimensions seamlessly without rotating text unexpectedly or cropping margins.",
+      "Before emailing or uploading a multi-certificate dossier to portals like MahaDBT, NTA, UPSC, SSC, or university admission dashboards, always confirm the combined file size matches the portal ceiling. If the final merged PDF exceeds 1 MB or 200 KB, pair this tool immediately with our offline Compress PDF utility to squeeze every page under strict size thresholds cleanly on your own device without repeating scanning or cyber cafe visits.",
+      "Whether filing college admissions in Maharashtra or sending verified client contracts nationwide, keeping PDFs joined cleanly in one sequence saves email confusion."
+    ],
+    "faqs": [
+      {
+        "q": "Does Merge PDF reduce text clarity?",
+        "a": "No. Pages are copied structurally inside pdf-lib so vector fonts, crisp tables, and scan sharpness remain 100% identical to your original PDFs."
+      },
+      {
+        "q": "Is there a limit on how many PDF files I can join?",
+        "a": "There are no server limits or daily paywalls. You can merge multiple files effortlessly depending only on your device memory."
+      }
+    ],
+    "related": [
+      "split-pdf",
+      "compress-pdf",
+      "organize-pdf",
+      "jpg-to-pdf"
+    ]
+  },
+  "split-pdf": {
+    "steps": [
+      "Upload any multi-page PDF document privately inside your browser.",
+      "Inspect page count and choose Extract Page Range or Split All Pages.",
+      "Type exact ranges like 1-3, 5, 8-10 or split every single page.",
+      "Download your extracted PDF or a complete ZIP archive offline."
+    ],
+    "article_paragraphs": [
+      "Government exam notifications, university syllabus booklets, consolidated bank statements, and legal gazettes often arrive bundled inside 40-to-200 page PDFs when you actually only need two or three specific pages to upload or forward cleanly.",
+      "Printing specific pages simply to re-scan them wastes paper and lowers sharpness, while random server websites demand waiting for large multi-megabyte uploads over slow 4G mobile data. ToolBharat's Split PDF tool opens your PDF instantaneously inside local browser memory and extracts only the exact pages you pick.",
+      "Two practical modes cover every daily Indian workflow. First, 'Extract Custom Page Range' lets you enter ranges like 1-3, 6, 9-12 to pull targeted pages into a fresh lightweight PDF ready for scholarship or KYC portals. Second, 'Split Every Page' slices an entire multi-page file into individual numbered PDF documents bundled neatly inside one convenient ZIP download.",
+      "Because zero bytes ever travel to remote servers, you can split sensitive monthly bank statements, salary annexures, medical bills, or tax challans safely at home or work with zero privacy worries.",
+      "Engineering students, CA articles, and office administrators also appreciate structural preservation during page extraction: unlike screenshot tools that turn selectable documents into heavy pictures, splitting with pdf-lib keeps digital signatures, crisp searchable text, bookmarks, and original print geometry 100% intact across every selected page range.",
+      "Quick pro tip for applicants: when official recruitment boards publish a 60-page notification containing an offline undertaking or medical fitness proforma on pages 54–56, extract just those pages here, fill them using our offline PDF Editor, and archive cleanly—keeping everything tidy, fast, private, and ₹0 free forever on mobile or desktop.",
+      "Students preparing selective chapter PDFs from large reference books can extract exact study units quickly offline on mobile Chrome or Edge without third-party apps.",
+      "Whether separating academic question papers by section or extracting signed affidavit pages before bank upload, offline browser extraction runs fast on standard smartphones with zero file queues, zero watermarks, and total confidentiality for financial records."
+    ],
+    "faqs": [
+      {
+        "q": "How do I write page ranges for splitting?",
+        "a": "Separate individual pages or dash ranges with commas, for example: 1, 3-5, 9 will extract pages 1, 3, 4, 5, and 9 in clean order."
+      },
+      {
+        "q": "Can I download every single page as separate PDFs at once?",
+        "a": "Yes! Switch to Split Every Page mode and ToolBharat packages every single page PDF into one organized ZIP download client-side."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "organize-pdf",
+      "compress-pdf",
+      "pdf-to-jpg"
+    ]
+  },
+  "compress-pdf": {
+    "steps": [
+      "Select a bulky scanned PDF document from your device storage.",
+      "Pick a quick Indian portal ceiling (100 KB, 200 KB, 500 KB, 1 MB) or Custom KB.",
+      "Click 'Compress PDF Locally' to optimize page clarity within target size.",
+      "Verify the compressed KB readout and download cleanly onto your device."
+    ],
+    "article_paragraphs": [
+      "Indian scholarship systems like MahaDBT, Passport Seva, PF/EPFO portals, bank home-loan uploads, and central exam forms enforce brutally tight PDF limits—frequently capping entire multi-page certificates under 100 KB, 200 KB, or 1 MB while scanner apps export bloated 4 MB to 15 MB files.",
+      "Simple metadata strippers rarely shrink bulky mobile-camera PDFs enough to satisfy a 200 KB portal rule. ToolBharat tackles this accurately by providing a balanced client-side target-KB compression engine powered by PDF.js rendering, intelligent adaptive scaling, binary-search JPEG quantization, and clean pdf-lib re-packing—executing strictly inside your browser without uploading a single kilobyte of private data.",
+      "Choose instant one-click presets tuned specifically for Indian portals (Under 100 KB, Under 200 KB, Under 500 KB, or Under 1 MB) or dial in your own custom KB budget. Our algorithm calculates per-page byte allocations intelligently across your document so multi-page marksheets and affidavits remain readable while finishing securely below your portal cutoff.",
+      "Unlike trial software that stops working after two documents or plasters promotional logos across important educational certificates, every single kilobyte reduction runs cleanly offline on Chrome, Edge, Firefox, or mobile Android browsers with instant byte-count feedback before saving.",
+      "Honest engineering transparency matters: compressing toward aggressive KB targets works by rasterizing vector/mixed pages into optimized JPEG page images before wrapping them cleanly back into standard PDF pages. Always review your output before final portal submission to confirm roll numbers and barcodes stay sharp.",
+      "Keep master high-resolution archival PDFs saved safely on your device, and use this fast client-side compressor whenever portals demand strict file-size compliance within tight deadline minutes without spending money at printing kiosks.",
+      "Testing once with our target KB presets ensures smooth portal green checkmarks on first submission attempt across university, scholarship, and recruitment websites nationwide.",
+      "Because compressed output preserves readable table borders and roll digits across Maharashtra scholarship, passport renewal, and UPSC/SSC document boxes, candidates avoid repeated cyber-cafe charges while meeting strict KB rules on mobile connections anywhere."
+    ],
+    "faqs": [
+      {
+        "q": "How does Target Size compression reach under 100 KB or 200 KB?",
+        "a": "It renders each PDF page onto an optimized HTML5 canvas and binary-searches JPEG quality and resolution within your target KB budget before repacking cleanly with pdf-lib."
+      },
+      {
+        "q": "Does my PDF stay private during heavy compression?",
+        "a": "100% private. Every page stays inside your browser RAM and nothing is uploaded anywhere."
+      }
+    ],
+    "related": [
+      "compress-to-kb",
+      "merge-pdf",
+      "jpg-to-pdf",
+      "pdf-editor"
+    ]
+  },
+  "jpg-to-pdf": {
+    "steps": [
+      "Drop or select multiple JPG, PNG, or WEBP document photos from gallery.",
+      "Drag or click Up/Down buttons to sort marksheets and IDs cleanly.",
+      "Pick Page Size (A4 / Letter / Fit Image), Margins, and optional size optimization.",
+      "Click 'Build PDF Locally' and save your multi-page PDF instantly."
+    ],
+    "article_paragraphs": [
+      "Whenever you photograph your 10th/12th marksheet, Aadhaar front-and-back, degree certificate, or handwritten assignment on your smartphone, Android and iPhone save separate JPG/PNG images—whereas almost every Indian college portal, internship recruiter, and government office requires a single consolidated A4 PDF document.",
+      "ToolBharat transforms phone photos cleanly into standard A4 or US Letter PDFs completely offline inside your browser using pdf-lib and smart Canvas normalization. Even mixed portrait and landscape PNG/WEBP/JPG photographs automatically respect EXIF orientation, normalize transparent PNG layers onto clean white paper backgrounds, and fit neatly inside crisp printable margins.",
+      "Reordering pages takes one click with clear Up, Down, and Remove buttons next to every thumbnail preview. Need compact file weight for WhatsApp or admission uploads under 1 MB? Toggle our Image Optimization quality control to shrink hefty 5 MB camera shots cleanly right during PDF assembly without installing bloated scanning apps filled with advertisements or forced watermarks.",
+      "Zero cloud upload means personal banking checks, property receipts, PAN scans, medical prescriptions, and examination admit cards remain locked securely on your own hardware across every step of document compilation.",
+      "Teachers, small shop owners, and remote college students particularly benefit when assembling multi-page lab journals, handwritten exam answer scripts during online university examinations, or GST vendor bill batches—turning random phone camera snapshots into one structured paginated booklet ready to share instantly over slow 3G/4G connections.",
+      "For best document clarity before converting photos to PDF, shoot documents in bright indirect daylight against a flat table surface, crop dark table borders cleanly with our offline Crop & Rotate tool first, then assemble everything cleanly onto uniform A4 pages here in seconds.",
+      "Whether combining receipts for CA audit season or assembling assignment scans, clean offline A4 pagination guarantees crisp printouts and fast portal approvals.",
+      "Students submitting multi-sheet exam answer scripts or KYC verification proofs benefit from fast orientation auto-detection, tidy printable margins, and instant compact PDF downloads stored directly inside phone Downloads folders."
+    ],
+    "faqs": [
+      {
+        "q": "Which page size should I select for Indian portals?",
+        "a": "Select 'A4 (Standard India)' for university assignments, scholarship proofs, office documents, and government applications."
+      },
+      {
+        "q": "Can I combine PNG screenshots and JPG camera photos in one PDF?",
+        "a": "Yes! ToolBharat seamlessly converts JPG, PNG, and WEBP images together into clean uniform PDF pages locally."
+      }
+    ],
+    "related": [
+      "pdf-to-jpg",
+      "compress-pdf",
+      "crop-rotate-flip",
+      "merge-pdf"
+    ]
+  },
+  "pdf-to-jpg": {
+    "steps": [
+      "Choose any PDF document from your smartphone or PC storage.",
+      "Select output image format (JPG or PNG) and clarity preset (100–300 DPI).",
+      "Click 'Render Pages Locally' to rasterize every page on screen.",
+      "Save individual page images directly or download all pages in a single ZIP."
+    ],
+    "article_paragraphs": [
+      "Many Indian govt portals, bank KYC upload boxes, and WhatsApp Business workflows only accept crisp JPG or PNG image uploads when you currently only hold a downloaded PDF e-certificate, e-Aadhaar slip, or digital hall ticket.",
+      "Taking a manual phone screenshot crops important margins and yields blurry pixelated text. ToolBharat solves this professionally by rendering every PDF page natively through Mozilla's PDF.js engine directly onto high-precision HTML5 canvases inside your browser—preserving sharp fonts, crisp QR codes, and tiny tabular numbers without sending confidential files across the internet.",
+      "Select 150 DPI for fast compact JPG sharing on WhatsApp and forms, or boost up to 200–300 DPI lossless PNG for sharp printing, academic slides, and document archiving. Each rendered page appears immediately in an interactive preview grid with exact pixel dimensions and individual file size badges so you can pick a single page or download the entire multipage bundle cleanly inside one JSZip archive.",
+      "Students exporting timetable pages, design portfolio sheets, or receipt screenshots enjoy complete client-side privacy—meaning bank account numbers, student roll sheets, and legal agreements never touch external cloud queues.",
+      "Need that exported certificate image squeezed under 50 KB or 100 KB for a tight registration portal? Download the crisp page JPG here and pass it straight into our Image Compress to Exact KB tool in one tap, or crop out white margins cleanly inside Crop, Rotate & Flip.",
+      "Zero watermarks, zero per-page fees, zero account logins, and instant client-side processing make PDF-to-Image effortless across budget Android devices, tablets, and desktop browsers alike.",
+      "Exporting crisp clean images directly from PDF circulars also simplifies sharing announcements cleanly on coaching Telegram channels and WhatsApp student groups.",
+      "Every converted JPG or PNG image scales crisply for admission portals, WhatsApp student announcements, slide decks, and social previews—without transmitting confidential e-certificates or hall tickets to external third-party servers."
+    ],
+    "faqs": [
+      {
+        "q": "What DPI setting works best for forms vs printing?",
+        "a": "150 DPI creates lightweight readable JPGs for web forms and WhatsApp, whereas 200–300 DPI produces crisp high-detail prints."
+      },
+      {
+        "q": "How do I save a 10-page PDF as JPGs without clicking 10 times?",
+        "a": "Click 'Download All as ZIP' after rendering to save every page neatly numbered in a single archive."
+      }
+    ],
+    "related": [
+      "jpg-to-pdf",
+      "compress-to-kb",
+      "split-pdf",
+      "pdf-editor"
+    ]
+  },
+  "organize-pdf": {
+    "steps": [
+      "Drop your multi-page PDF to load crisp local thumbnail previews.",
+      "Rotate sideways or upside-down pages left/right 90° individually.",
+      "Reorder pages left/right, duplicate key pages, or delete blank scans.",
+      "Click 'Save Organized PDF' to rebuild and download locally via pdf-lib."
+    ],
+    "article_paragraphs": [
+      "Scanning multi-page rental agreements, signed internship letters, or bulky university forms frequently introduces annoying glitches: page three ends up rotated upside-down, page five is accidentally an empty blank page, or pages are scanned out of sequence.",
+      "Re-scanning the entire stack at a cyber cafe just to rotate two pages or swap page order wastes both money and time. ToolBharat provides an interactive visual PDF Page Organizer completely inside your browser window—zero software installs required and zero cloud uploads.",
+      "Once loaded, every page renders as a clean thumbnail card displaying its live page number and cumulative rotation angle. One tap rotates any stubborn landscape certificate upright (90°, 180°, 270°), shifts a misplaced annexure forward or backward in sequence, duplicates a template sheet, or deletes blank separator pages cleanly—with instant Undo/Reset safety.",
+      "Candidates compiling multiple semester marksheets and transfer certificates appreciate visual side-by-side thumbnail verification before locking applications on university admission sites or PSU recruitment dashboards, catching upside-down scans long before verification officers reject improperly oriented uploads.",
+      "When you hit Save, pdf-lib copies your chosen pages directly in native vector quality with the updated rotation and sequence matrix—meaning zero re-compression loss and crisp vector typography preserved faithfully across all remaining pages.",
+      "Whether preparing clean legal bundles, well-ordered semester project reports, property tax files, or neatly sorted admission certificates before submitting online forms, organizing PDFs locally keeps sensitive personal documents 100% private under your complete control from start to finish.",
+      "Cyber cafes, lawyers, and students gain instant visual reassurance knowing upside-down scans and unwanted blank filler sheets vanish in seconds without software fees.",
+      "Cyber cafes, CA offices, legal assistants, and university applicants can verify every sheet visually side by side, correct rotated scans cleanly, strip duplicate blank pages, and download an error-free PDF ready for immediate submission.",
+      "Because zero watermarks or page limits ever restrict reordering, deleting, or rotating documents here, every student and small business saves recurring printing and software costs effortlessly."
+    ],
+    "faqs": [
+      {
+        "q": "Will rotating or deleting pages blur my PDF text?",
+        "a": "No! ToolBharat updates page orientation and page references structurally using pdf-lib without rasterizing or degrading existing text quality."
+      },
+      {
+        "q": "Can I fix only one upside-down page inside a 20-page PDF?",
+        "a": "Yes! Click Rotate directly on that specific page card while leaving all other 19 pages untouched."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "split-pdf",
+      "watermark-page-numbers",
+      "pdf-editor"
+    ]
+  },
+  "watermark-page-numbers": {
+    "steps": [
+      "Upload any PDF document locally inside your browser.",
+      "Configure custom text watermark (text, opacity, rotation angle, color).",
+      "Toggle sequential Page Numbers (bottom/top position & starting index).",
+      "Click 'Apply & Download PDF' to stamp cleanly offline via pdf-lib."
+    ],
+    "article_paragraphs": [
+      "Sharing photocopies or PDF scans of Aadhaar cards, PAN cards, driving licences, rental proofs, proprietary coaching notes, or draft business quotations carries real misuse risk when documents circulate unlabelled. Stamping a clean self-attestation or ownership watermark—such as 'FOR KYC PURPOSE ONLY — 30 NOV 2026' or your coaching institute brand name—helps protect identity records and intellectual property cleanly.",
+      "At the same time, students compiling 50-page university project reports, dissertation chapters, and legal annexures regularly need uniform page numbering ('Page 1 of 24') across merged certificates generated from multiple separate apps.",
+      "ToolBharat brings both Diagonal Text Watermarking and Sequential Page Numbering together inside one intuitive client-side studio backed by pdf-lib vector font drawing. You have complete control over watermark phrase, font size, semi-transparent opacity slider (keeping underlying text perfectly readable), color swatches, and clean bottom/top corner placement for page counters.",
+      "Every character is stamped directly as genuine vector PDF text inside browser memory—so your file stays lightweight, razor sharp at any zoom level, and never touches an external server during watermarking.",
+      "Tuition teachers, small law offices, MSME suppliers sharing confidential product price lists, and competitive-exam study groups rely on crisp diagonal watermarks to discourage unauthorized redistribution without obstructing diagrams or handwritten annotations on the underlying pages.",
+      "Always verify subtle opacity levels like 18%–30% on official KYC documents so sensitive QR codes, photographs, and serial numbers remain clearly visible during bank or portal verification, and keep an unwatermarked master copy backed up safely offline.",
+      "Combined neatly with sequential page footers, multi-chapter project reports and legal exhibits look polished, traceable, and ready for formal submission anywhere.",
+      "Protect sensitive KYC photocopies, coaching PDF modules, and confidential draft invoices in one pass while adding uniform headers or footers across long academic theses, internship reports, and legal annexures effortlessly inside browser memory.",
+      "Having clean page numbers and ownership watermarks bundled together lets solo legal clerks, educators, and corporate teams finalize client PDFs in under thirty seconds."
+    ],
+    "faqs": [
+      {
+        "q": "What text should I put as a KYC identity watermark?",
+        "a": "A clear purpose note like 'ONLY FOR BANK KYC - SELF ATTESTED' at 20–30% opacity protects documents without hiding critical details."
+      },
+      {
+        "q": "Can I add only page numbers without a watermark?",
+        "a": "Yes! Leave the watermark text field empty and enable only the Page Numbers section."
+      }
+    ],
+    "related": [
+      "pdf-editor",
+      "merge-pdf",
+      "organize-pdf",
+      "protect-unlock-pdf"
+    ]
+  },
+  "protect-unlock-pdf": {
+    "steps": [
+      "Choose 'Protect PDF (Add Password)' or 'Unlock PDF (Remove Known Password)'.",
+      "Load your PDF document privately inside local browser memory.",
+      "Enter the desired new open password (Protect) or known password (Unlock).",
+      "Process locally with zero server upload and download your secured or unlocked PDF."
+    ],
+    "article_paragraphs": [
+      "Downloading monthly bank e-statements, e-Aadhaar cards, salary slips, DEMAT CDSL/NSDL holdings, or insurance policies in India almost always delivers PDFs locked with frustrating date-of-birth or PAN passwords that block automated PDF mergers and print kiosks.",
+      "Conversely, before emailing confidential salary certificates, rental contracts, client proposals, or financial ledgers over shared office inboxes, adding a basic open password prevents casual unauthorized viewing on synced cloud backups or forwarded threads.",
+      "ToolBharat solves both scenarios transparently and safely 100% inside your own browser with zero server uploads. In Unlock Mode, supply the legitimate password you already hold: Mozilla PDF.js decrypts and renders the document strictly inside browser memory, letting you save an unrestricted unlocked PDF copy that merges and prints smoothly anywhere without typing the PAN/DOB passcode every single time.",
+      "In Protect Mode, ToolBharat locally renders high-resolution crisp pages into a password-encrypted PDF via jsPDF encryption—requiring your chosen open password before any PDF viewer displays page contents cleanly.",
+      "When sharing bank statements with housing societies, loan DSAs, or university scholarship verification panels, removing repetitive passwords offline ensures you never accidentally email a plain unencrypted PDF to suspicious online 'PDF unlocker' websites that log both your uploaded file and typed date-of-birth passphrase.",
+      "Important honest engineering note: client-side Unlock strictly requires your valid known password and never attempts brute-force bypassing of forgotten passwords, while browser-based Protect flattens pages into encrypted image layers to guarantee rock-solid offline compatibility without external backend servers.",
+      "Managing both locking and legitimate password removal inside browser memory saves critical deadline minutes while guaranteeing zero server exposure of sensitive personal PDF files nationwide.",
+      "Avoid risky third-party unlocker sites when opening bank e-statements, e-Aadhaar PDFs, or CDSL/NSDL DEMAT statements—keeping both your personal PAN/DOB password and document contents 100% locked inside local browser RAM from start to finish.",
+      "Whether securing salary PDFs with a confidential open passphrase before sharing or stripping repetitive DOB/PAN passwords locally for easier archiving, privacy remains completely intact on your device."
+    ],
+    "faqs": [
+      {
+        "q": "Can this tool unlock a forgotten PDF password?",
+        "a": "No. You must enter the valid existing password (such as your bank/e-Aadhaar password) to locally generate an unlocked copy for easy printing or merging."
+      },
+      {
+        "q": "Is it safe to type my e-Aadhaar or bank statement password here?",
+        "a": "Yes—100% safe. Your PDF and typed password never leave browser memory; zero network requests are ever made during decryption."
+      }
+    ],
+    "related": [
+      "merge-pdf",
+      "pdf-editor",
+      "watermark-page-numbers",
+      "compress-pdf"
+    ]
+  },
+  "pdf-editor": {
+    "steps": [
+      "Open any PDF document inside the local browser canvas with thumbnail sidebar.",
+      "Pick a tool: Text, Whiteout Erase, Signature (Draw/Type/Upload), Highlight, Draw, Image, or Shape.",
+      "Click or drag on the page canvas; adjust colors, sizes, zoom, and Undo/Redo anytime.",
+      "Rotate/Duplicate/Delete pages as needed and click 'Download Edited PDF' via pdf-lib."
+    ],
+    "article_paragraphs": [
+      "Filling out flat government PDF forms, signing college undertaking declarations, masking outdated dates with whiteout, stamping company seals or passport photos onto application sheets, and highlighting revision PDFs traditionally requires expensive desktop suites or risky upload-based websites.",
+      "ToolBharat puts a comprehensive, responsive browser-native PDF Editor right at your fingertips at ₹0 cost. Powered by PDF.js high-DPI page rendering and pdf-lib vector output assembly, every edit—whether crisp typed text fields, translucent yellow highlights, underlines, strikethroughs, freehand ink annotations, PNG logos, or clean pure-white whiteout boxes—executes completely inside device memory.",
+      "Our built-in 3-mode Signature Studio deserves special mention: sign cleanly with your finger or mouse on the smooth Signature Pad, generate a typed cursive signature effortlessly, or attach a cropped transparent PNG/JPG signature scan—then drag, resize, and place it accurately over any declaration block without printing and re-scanning.",
+      "You can also manage full document structure inside the live page sidebar: rotate sideways pages, duplicate blank template pages, reorder sequences, or remove extra sheets cleanly alongside full Undo/Redo history and smooth multi-level Zoom controls tailored for both laptop tracks and mobile touchscreens.",
+      "Accountants approving vendor invoices, freshers signing HR NDA packets on short notice, and parents completing school admission declarations no longer need printers or paid annual subscriptions just to check checkboxes, stamp a date, and affix a clean signature.",
+      "We believe in complete engineering honesty: ToolBharat is a fast overlay PDF annotation and form-filling editor, not a Word-style text-reflow editor. Placing a Whiteout box over existing text and typing fresh text neatly on top lets you fix dates, names, and form boxes effortlessly while keeping every private page safely on your own device.",
+      "Try annotating, signing, and filling PDF documents confidently anytime knowing every stroke, whiteout mask, logo, and keystroke finishes locally on your own hardware without cloud tracking.",
+      "Designed smoothly for touchscreen tablets, phones, and desktop mice alike, this zero-cost overlay annotation suite handles last-minute admission forms and offer sign-offs reliably anytime."
+    ],
+    "faqs": [
+      {
+        "q": "How do I erase wrong text on a scanned PDF?",
+        "a": "Choose the 'Whiteout' tool, drag a clean white box over the wrong text, then pick the 'Text' tool to type accurate updated text cleanly on top."
+      },
+      {
+        "q": "Can I sign a PDF on my Android phone touchscreen?",
+        "a": "Yes! Open Signature Mode -> Draw Tab and sign smoothly with your finger before dragging your signature directly onto the form line."
+      }
+    ],
+    "related": [
+      "watermark-page-numbers",
+      "organize-pdf",
+      "merge-pdf",
+      "compress-pdf"
+    ]
+  },
+  "exam-age-calculator": {
+    "steps": [
+      "Select an Indian exam preset (SSC CGL, UPSC, MPSC, Police Bharti) or Custom Age Rule.",
+      "Enter your exact Date of Birth and official Exam Cut-Off Date.",
+      "Choose reservation category (General, OBC-NCL, SC/ST, EWS, PwBD, Ex-Servicemen).",
+      "Inspect your exact Years-Months-Days age and clear Eligibility Verdict."
+    ],
+    "article_paragraphs": [
+      "Every Indian government recruitment notification evaluates candidate age against a strict fixed reference point—known as the Cut-Off Date or Crucial Date (such as 1st January or 1st August of the exam year), rather than today's calendar date. Calculating exact eligibility manually across leap years, 30-day vs 31-day months, and varying category age relaxations easily causes costly mistakes right before application fee payments.",
+      "ToolBharat's Govt Exam Cut-Off Age Calculator eliminates guesswork by computing exact calendar years, months, and days between your Date of Birth and the official crucial cut-off date in milliseconds directly inside your browser.",
+      "Pick a quick preset covering popular benchmarks like SSC CGL (18–30/32), UPSC CSE (21–32), IBPS PO (20–30), MPSC Combine (19–38), or Maharashtra Police Bharti (18–28/33 Open/Reserved), or enter custom min/max age limits straight from any new recruitment PDF. Then choose your reservation category (General/EWS, OBC-NCL +3 yrs, SC/ST +5 yrs, PwBD relaxations, or Ex-Servicemen rules) to immediately preview your relaxed upper age ceiling and a crisp Eligible / Over-Age / Under-Age verdict banner.",
+      "Along with age verification, the tool prints exact qualifying born-between boundary dates and highlights how many remaining months or attempts you hold under current cut-off thresholds—helping coaching centers, cyber cafe operators, and serious aspirants counsel candidates cleanly.",
+      "Maharashtra and central applicants should remember that upper age rules frequently carry special state domicile, female quota, sports, project-affected, or temporary post-COVID age relaxation clauses inside specific circulars.",
+      "Always pair calculated results here with our 1-Click Exam Photo & Signature Resizer and verify exact cut-off birth date strings printed inside the official recruitment advertisement before locking your online form.",
+      "Bookmark this eligibility checker ahead of upcoming 2026–2027 SSC, Railway, UPSC, Banking, and MPSC calendars to plan target attempts clearly without surprise cut-off disappointments.",
+      "Verify age eligibility quickly before paying non-refundable application fees across UPSC, SSC, Banking, Railway, MPSC Combine, Police Bharti, and State PSC notifications—keeping full birth-window checks offline and transparent."
+    ],
+    "faqs": [
+      {
+        "q": "Why does an exam ask for age as on 01 August or 01 January?",
+        "a": "Commissions fix one universal Cut-Off Date per recruitment cycle so all applicants across India are judged on one fair baseline."
+      },
+      {
+        "q": "Does OBC +3 or SC/ST +5 relaxation apply automatically everywhere?",
+        "a": "Standard central govt relaxations are +3 years (OBC-NCL) and +5 years (SC/ST), though specific exams and states vary—always confirm inside the official PDF."
+      }
+    ],
+    "related": [
+      "exam-photo-resizer",
+      "exam-presets-directory",
+      "percentage-cgpa-calculator",
+      "passport-photo-maker"
+    ]
+  },
+  "emi-calculator": {
+    "steps": [
+      "Pick a quick preset (Home, Car, or Personal Loan) or enter custom Loan Amount in ₹.",
+      "Adjust Annual Interest Rate (% p.a.) and Loan Tenure in Years or Months.",
+      "View instant Monthly EMI, Total Interest Paid, and Principal vs Interest donut chart.",
+      "Inspect the complete Year-by-Year Amortization schedule below."
+    ],
+    "article_paragraphs": [
+      "Whether planning a home loan from SBI or HDFC, financing a two-wheeler or car in Pune, or comparing personal/education loan offers, looking only at monthly installment quotes hides how heavily compounding interest multiplies your total repayment cost across 10 to 25 years.",
+      "ToolBharat's Indian Loan EMI Calculator computes mathematically exact Equated Monthly Installments using the standard reducing-balance banking formula [P × r × (1+r)^n / ((1+r)^n - 1)], formatting every figure cleanly using familiar Indian Lakhs and Crores comma grouping (₹1,25,000) directly inside your browser.",
+      "Adjust Principal Amount, Interest Rate per annum, and Loan Tenure interactively to witness immediately how shaving even 0.50% off interest rate—or choosing a 15-year tenure instead of 20 years—saves lakhs in interest outgo. An integrated SVG visual donut chart clearly compares your original Principal borrowed against Cumulative Interest payable, paired cleanly with an expandable Year-by-Year Amortization breakdown showing yearly Principal repaid, Interest paid, and Ending Loan Balance.",
+      "Notice visually inside early amortization years how almost 70%–80% of every home loan EMI pays pure bank interest before principal amortization gradually overtakes later—explaining clearly why modest early principal prepayments create huge long-term savings.",
+      "Practical advice for Indian homebuyers: compare both EMI affordability (ideally keeping total EMIs under 35%–40% of net monthly in-hand salary) and zero-prepayment-penalty floating rate rules before finalizing processing fees.",
+      "Everything runs instantaneously offline with zero account signup, phone OTP forms, or aggressive third-party loan telemarketer spam calls—pure transparent arithmetic on your screen.",
+      "Comparing multiple loan tenures and interest rates side by side before walking into a bank branch gives borrowers stronger negotiation confidence and healthier monthly family budgets.",
+      "Review principal vs interest proportions across 5-year auto loans, 3-year personal loans, and 20-year housing loans in Indian Lakhs and Crores formatting before finalizing banking paperwork or processing fee schedules.",
+      "Bookmark this zero-registration EMI planner when shopping across public-sector and private housing finance lenders so hidden tenure trade-offs remain transparent at a glance."
+    ],
+    "faqs": [
+      {
+        "q": "How is EMI calculated by Indian banks like SBI and HDFC?",
+        "a": "Banks use monthly reducing balance compounding where monthly rate r = Annual Rate / (12 × 100) across n monthly installments."
+      },
+      {
+        "q": "Does prepayment reduce my total loan interest?",
+        "a": "Yes! Even one extra EMI per year toward principal significantly shortens tenure and cuts total interest."
+      }
+    ],
+    "related": [
+      "sip-calculator",
+      "fd-rd-calculator",
+      "ctc-inhand-salary",
+      "income-tax-calculator"
+    ]
+  },
+  "sip-calculator": {
+    "steps": [
+      "Select Monthly SIP (with optional Annual Step-Up %) or One-Time Lumpsum mode.",
+      "Enter investment amount (₹), expected annual return %, and horizon in years.",
+      "View Total Invested Capital, Estimated Wealth Gain, and Total Maturity Value.",
+      "Explore year-by-year compounding milestones in the breakdown table."
+    ],
+    "article_paragraphs": [
+      "Systematic Investment Plans (SIPs) inside Indian equity and hybrid mutual funds empower salaried professionals and first-time earners to build long-term financial independence cleanly from ₹500 or ₹5,000 monthly without timing stock market swings.",
+      "Real-world wealth creation accelerates dramatically when investors increase their monthly SIP every year alongside annual salary increments—a powerful discipline called Step-Up SIP (or Top-Up SIP). ToolBharat builds BOTH standard flat SIP, Step-Up Annual Increase %, and Lumpsum mutual fund compounding right inside one fast browser tool formatted seamlessly in ₹ Lakhs and Crores.",
+      "Move sliders smoothly to compare 10-year vs 20-year horizons at conservative 10% to historical 12%–14% annualized return scenarios. Notice visually how during early years most portfolio value reflects your own contributions, whereas past year 10–12 compounding wealth gains overtake total principal invested exponentially.",
+      "Students starting even a modest ₹2,000 monthly SIP right after their first fresher placement—especially with a steady 10% annual Step-Up—can compare directly on screen how time in the market beats late heavy lump-sum catch-up deposits.",
+      "The integrated year-by-year portfolio table lets young engineers, families, and planners map exact college education, house down-payment, or retirement corpus goals realistically—reminding users cleanly that mutual fund returns remain market-linked and subject to equity volatility rather than bank-guaranteed.",
+      "Combined cleanly with our In-Hand Salary and Income Tax calculators, building a disciplined automated monthly wealth plan stays 100% private and ad-light directly on your phone.",
+      "Tracking how disciplined yearly Step-Up increases compound dramatically across 10, 15, and 20 years encourages steady wealth habits even starting from modest fresher monthly salaries.",
+      "Test conservative, moderate, and aggressive return assumptions alongside realistic annual salary step-ups so long-term retirement, house down-payment, and education goals stay grounded in compounding discipline without sharing income details.",
+      "Pairing consistent monthly mutual fund investments with disciplined annual step-ups turns modest salary savings into substantial inflation-beating retirement or education funds comfortably over time."
+    ],
+    "faqs": [
+      {
+        "q": "What does Step-Up SIP % mean?",
+        "a": "Annual Step-Up automatically increases your monthly SIP contribution by a fixed percentage (like 10% every year) as your salary grows, multiplying final corpus substantially."
+      },
+      {
+        "q": "Are mutual fund SIP calculators guaranteed?",
+        "a": "No. Calculations reflect constant compound rate illustrations; actual equity/debt mutual fund returns fluctuate with market performance."
+      }
+    ],
+    "related": [
+      "fd-rd-calculator",
+      "emi-calculator",
+      "income-tax-calculator",
+      "ctc-inhand-salary"
+    ]
+  },
+  "fd-rd-calculator": {
+    "steps": [
+      "Switch between Fixed Deposit (FD) lump sum or Recurring Deposit (RD) monthly savings.",
+      "Enter Deposit Amount (₹), Annual Bank Interest Rate %, and Duration.",
+      "Toggle Senior Citizen (+0.50% bonus) or Indian Quarterly Compounding setting.",
+      "Inspect Maturity Value, Total Interest Earned, and Annual Growth Schedule."
+    ],
+    "article_paragraphs": [
+      "Fixed Deposits (FDs) and Recurring Deposits (RDs) across Indian scheduled commercial banks (SBI, HDFC, ICICI, Bank of Maharashtra) and India Post remain top choices for guaranteed capital protection, emergency funds, and senior citizen regular income.",
+      "However, simple mental math miscalculates exact maturity figures because Indian commercial banks compound FD/RD interest quarterly (four times a year), making Effective Annual Yield meaningfully higher than headline nominal interest percentages.",
+      "ToolBharat implements standard Indian banking quarterly compounding cleanly across both Fixed Deposit and Recurring Deposit calculators. Enable the one-click Senior Citizen (+0.50%) toggle to instantly simulate retiree deposit rates, adjust compounding intervals (Quarterly Standard / Monthly / Yearly) when matching specific Post Office or NBFC schemes, and inspect exact Rupee maturity alongside total taxable interest earned.",
+      "Small savers building short-term goal funds for wedding expenses, exam coaching fees, or emergency liquidity reserve 6–36 months ahead can compare RD monthly installment totals directly against lumpsum FD yields with full yearly schedules generated offline in zero seconds.",
+      "Knowing your annual FD/RD interest total also prepares you smartly for TDS (Tax Deducted at Source) limits under Indian Income Tax rules and lets you decide whether splitting deposits or submitting Form 15G/15H makes sense.",
+      "Bookmark this zero-upload financial utility alongside EMI and SIP calculators to compare risk-free guaranteed bank yields cleanly against long-term wealth creation targets anytime without sharing bank balances.",
+      "Comparing cumulative quarterly-compounded maturity across senior citizen bonus slabs and varying lock-in periods empowers savers across India to choose smarter safe-yield deposits without confusing branch brochures.",
+      "Evaluate Senior Citizen extra interest benefits, post-office quarterly compounding rules, and monthly recurring deposit yields effortlessly before locking family savings into cumulative vs non-cumulative bank deposits.",
+      "Checking compounded maturity tables side by side across quarterly bank slabs vs monthly RD deposits guarantees confident fixed-income goal planning without visiting multiple bank websites."
+    ],
+    "faqs": [
+      {
+        "q": "Which compounding frequency do Indian banks use for FD?",
+        "a": "Indian banks like SBI and HDFC standardly compound Fixed Deposit interest Quarterly (every 3 months)."
+      },
+      {
+        "q": "Is FD interest taxable in India?",
+        "a": "Yes, FD and RD interest is added to your annual income under 'Income from Other Sources' and taxed at your applicable income tax slab rate."
+      }
+    ],
+    "related": [
+      "sip-calculator",
+      "income-tax-calculator",
+      "emi-calculator",
+      "gst-calculator"
+    ]
+  },
+  "gst-calculator": {
+    "steps": [
+      "Choose calculation mode: Exclusive (Add GST on Net Price) or Inclusive (Extract GST from MRP).",
+      "Enter Amount in ₹ and click any standard Indian slab (3%, 5%, 12%, 18%, 28%) or custom %.",
+      "Select Intra-State (CGST + SGST split) or Inter-State (IGST full).",
+      "Copy clean tax invoice breakdown numbers in one click."
+    ],
+    "article_paragraphs": [
+      "Freelancers, kirana store owners, D2C founders, digital agencies, and B2B traders across India constantly need exact Goods and Services Tax (GST) splits—both when quoting a fresh service invoice (+18% GST added on top) and when extracting net taxable value backward from an all-inclusive ₹1,180 customer MRP receipt.",
+      "Dividing an inclusive price blindly by subtracting 18% produces the wrong tax invoice amount! Mathematically extracting inclusive GST requires Base Price = Gross Amount ÷ (1 + GST_Rate/100), followed by splitting total tax cleanly down the middle into equal Central GST (CGST) and State GST (SGST) halves for intra-state billing—or keeping 100% under Integrated GST (IGST) for interstate supplies.",
+      "ToolBharat executes both GST Exclusive and GST Inclusive calculations instantly inside your browser using official Indian slab buttons (0%, 3% Jewellery/Gold, 5%, 12%, 18% Services/IT, 28% Luxury) defined transparently in our central configuration.",
+      "Retailers issuing quick customer quotes over WhatsApp Business or software contractors billing Indian agencies save repeated calculator errors every single day thanks to crisp rounded two-decimal paise accuracy and visual Net Base vs Tax breakdown bars.",
+      "Every output row displays Net Base Value, CGST %, SGST % (or IGST %), Total Tax Amount, and Final Payable Invoice Value cleanly formatted in ₹ Rupees with a convenient Copy Breakdown button ready to paste straight into WhatsApp quotes or accounting vouchers.",
+      "Always verify product-specific HSN/SAC codes and latest CBIC council circulars for exempt or composite schemes before filing monthly GSTR-1 and GSTR-3B returns.",
+      "Keep this lightweight zero-upload GST helper pinned for daily retail counter invoices, freelance SAC service estimates, and fast CA reconciliation checks throughout every quarter.",
+      "Handle inclusive MRP back-calculations and exclusive B2B billing splits (CGST+SGST vs IGST) cleanly across all official Indian GST tax slabs (0%, 3%, 5%, 12%, 18%, 28%) without opening complex spreadsheets or billing software.",
+      "Save minutes on every customer billing interaction while avoiding expensive inclusive-vs-exclusive rounding discrepancies across intra-state Maharashtra bills and inter-state IGST supply invoices."
+    ],
+    "faqs": [
+      {
+        "q": "What is the formula for removing GST from an Inclusive MRP price?",
+        "a": "Base Value = Total Price / (1 + GST% / 100), and GST Amount = Total Price - Base Value."
+      },
+      {
+        "q": "When do I charge CGST + SGST vs IGST?",
+        "a": "Charge equal CGST + SGST (e.g., 9% + 9%) when buyer and seller are in the same state (such as both in Maharashtra), and full IGST (18%) across state borders."
+      }
+    ],
+    "related": [
+      "emi-calculator",
+      "income-tax-calculator",
+      "ctc-inhand-salary",
+      "fd-rd-calculator"
+    ]
+  },
+  "percentage-cgpa-calculator": {
+    "steps": [
+      "Pick calculator tab: Marks Percentage, Multi-Subject Adder, or CGPA to %.",
+      "Choose university conversion rule (CBSE ×9.5, SPPU Pune, Mumbai Uni, or Custom).",
+      "Enter obtained marks/CGPA and total maximum scale.",
+      "View instant Percentage, Class/Distinction classification, and equivalent grade."
+    ],
+    "article_paragraphs": [
+      "Filling college scholarship forms, MahaDBT portals, TCS/Infosys campus registration drives, GATE/CAT applications, or job resume headers frequently stalls on one notorious requirement: university transcripts report Semester SGPA/CGPA (like 8.42 CGPA) while application portals strictly demand equivalent Percentage out of 100.",
+      "Across India, different boards and universities mandate distinct official conversion rules. CBSE schools widely apply [CGPA × 9.5], AICTE/VTU style scales often use [(CGPA - 0.75) × 10] or [CGPA × 10], Savitribai Phule Pune University (SPPU) applies specific grading brackets/formulas, and Mumbai University follows its classic 10-point conversion formula [7.1 × CGPA + 11] across engineering/CBCS results.",
+      "ToolBharat unites three student-essential calculators cleanly under one mobile-first page: Direct Marks Percentage (with automatic Distinction / First Class / Second Class tags), an 8-row Multi-Subject Total Marks Adder for quick 10th/12th/semester aggregate calculation, and a dedicated University CGPA-to-Percentage & Percentage-to-CGPA converter.",
+      "Students calculating qualifying aggregate criteria like 'Minimum 60% in PCM' or 'First Class with Distinction' across SSC, HSC, Diploma, and Engineering semesters avoid tedious manual sums and fraction mistakes right inside registration deadlines.",
+      "Every formula clearly displays the exact math used on screen so engineering, B.Sc., B.Com, and HSC students can cross-verify transparently against the printed back side of their official university marksheet.",
+      "Always attach official university conversion certificate PDFs alongside your marksheets during document verification rounds for SSC, MPSC, PSU interviews, or MNC campus placements.",
+      "Whether filling campus placement trackers, scholarship renewals, or postgraduate admissions, verified transparent percentage math eliminates last-minute calculation anxiety completely.",
+      "Convert university 10-point SGPA/CGPA transcripts using CBSE, SPPU Pune University, Mumbai University, or AICTE rules cleanly while tallying multi-subject board aggregates accurately before scholarship or TCS/Infosys campus deadlines.",
+      "Bookmark this quick academic calculator for seamless aggregate tallies across semester scorecards, engineering CGPA conversions, scholarship eligibility verifications, and job portal profile updates anytime on mobile or laptop."
+    ],
+    "faqs": [
+      {
+        "q": "How does SPPU (Pune University) or CBSE convert CGPA to percentage?",
+        "a": "CBSE standardly multiplies CGPA by 9.5, whereas universities like SPPU and Mumbai University follow board-specific circulars shown inside our selector dropdown. Always verify against your printed marksheet back note."
+      },
+      {
+        "q": "Can I compute aggregate percentage across multiple exam subjects?",
+        "a": "Yes! Use the Multi-Subject Adder tab to enter marks obtained and max marks per paper for instant aggregate percentage."
+      }
+    ],
+    "related": [
+      "exam-age-calculator",
+      "ats-resume-checker",
+      "ctc-inhand-salary",
+      "exam-photo-resizer"
+    ]
+  },
+  "ctc-inhand-salary": {
+    "steps": [
+      "Enter your Annual CTC package offered (₹) and variable bonus % if applicable.",
+      "Choose EPF calculation mode (Capped ₹1,800/month vs 12% of Basic) and Professional Tax.",
+      "Pick Tax Regime (New Regime Default FY 2025-26 or Old Regime).",
+      "View Monthly Gross, Deductions, TDS, and Net Monthly Take-Home Salary."
+    ],
+    "article_paragraphs": [
+      "Receiving a fresher software engineer or management graduate offer letter reading '₹6,00,000 CTC' or '₹12,00,000 Annual Package' often brings a genuine surprise on the first payday—because Cost To Company (CTC) bundles employer Provident Fund contributions, gratuity reserves, variable performance bonuses, and gross pay rather than pure cash deposited into your bank account.",
+      "ToolBharat's In-Hand Salary from CTC Calculator strips away offer-letter confusion cleanly in seconds. Starting from your Annual CTC, it neatly separates Employer EPF & Variable Bonus to compute Fixed Gross Salary, then deducts Employee EPF (standard 12% of basic capped at ₹1,800/month or full uncapped 12%), State Professional Tax (e.g., Maharashtra ₹2,500/year — ₹200/month + ₹300 in Feb), and estimated Monthly Income Tax TDS calculated straight from our configurable latest tax slabs.",
+      "You immediately receive an itemized Monthly Take-Home card alongside a clean Annual Salary Component breakdown table—helping freshers and job-switchers negotiate realistically, plan Pune/Bengaluru/Mumbai PG rent and SIP goals accurately, and compare two competing job offers fairly on true bank cashflow.",
+      "Switch dynamically between capped ₹1,800 statutory EPF vs full 12% Basic EPF deductions to match actual MNC vs startup payroll policies cleanly before accepting an offer letter.",
+      "Paired transparently with disclaimer notes matching our rates file, every salary calculation runs locally inside browser JavaScript so confidential offer CTC numbers never touch third-party HR trackers or remote databases.",
+      "Ready to prepare your resume for better-paying IT & Govt openings? Check your resume score cleanly with our offline ATS Checker or visit our sister All India Jobs portal.",
+      "Inspecting clear monthly payslip estimates empowers job seekers and freshers across Pune, Mumbai, Bengaluru, Hyderabad, and Delhi NCR to evaluate packages realistically beyond headline CTC numbers.",
+      "Compare competing fresher and experienced job offers realistically after Employer EPF, Employee EPF, State Professional Tax, and Income Tax TDS rather than guessing take-home pay from headline package figures alone."
+    ],
+    "faqs": [
+      {
+        "q": "Why is monthly in-hand salary lower than Annual CTC divided by 12?",
+        "a": "CTC includes Employer PF contribution and annual variable pay, and monthly take-home deducts Employee PF, Professional Tax (e.g., ₹2,500/yr in Maharashtra), and Income Tax TDS."
+      },
+      {
+        "q": "Are New Regime tax rebates automatically applied in TDS?",
+        "a": "Yes! Standard Deduction (₹75,000) and Section 87A tax rebates configured in our rates file are automatically factored into estimated monthly TDS."
+      }
+    ],
+    "related": [
+      "income-tax-calculator",
+      "ats-resume-checker",
+      "sip-calculator",
+      "emi-calculator"
+    ]
+  },
+  "income-tax-calculator": {
+    "steps": [
+      "Enter your Gross Annual Salary / Income and Taxpayer Age Category.",
+      "In Old Regime Deductions, fill applicable 80C (PPF/ELSS), 80D, HRA, and Home Loan interest.",
+      "Inspect the live side-by-side comparison card for New vs Old Tax Regime.",
+      "See immediately which regime saves you more money in exact ₹ Rupees."
+    ],
+    "article_paragraphs": [
+      "Every financial year, Indian salaried professionals and self-employed taxpayers face a crucial payroll choice: stay with the default simplified New Tax Regime offering lower slab rates, a ₹75,000 standard deduction, and generous Section 87A tax rebate relief—or opt into the Old Tax Regime to claim heavy Section 80C, 80D health insurance, HRA house rent exemption, NPS 80CCD(1B), and Home Loan Section 24(b) deductions.",
+      "Picking blindly without computing exact taxable income under both regimes easily costs ₹15,000 to ₹60,000+ in avoidable tax outgo. ToolBharat solves this cleanly with an instant side-by-side Old vs New Tax Regime Comparison Calculator powered by centrally maintained Indian Income Tax rates stored transparently inside our configuration with a visible Last Updated date.",
+      "Type your Gross Annual Income alongside your real investment proofs (PPF, ELSS, LIC, PF under 80C capped cleanly at ₹1.5L, Medical Insurance under 80D, Rent HRA exemption, extra NPS ₹50,000, and Home Loan Interest up to ₹2L). In real time, two crisp side-by-side summary cards compare Taxable Income, Slab-wise Income Tax, Section 87A Rebate benefit, Marginal Relief, 4% Health & Education Cess, and Net Tax Payable—highlighting the winning option and exact Annual Savings banner automatically.",
+      "Salaried employees also discover their break-even deduction threshold immediately—understanding cleanly whether purchasing extra tax-saving ELSS/LIC policies purely to beat New Regime actually makes financial sense or whether sticking with New Regime leaves more cash freely available for flexible investments.",
+      "Zero income slips, PAN data, or salary figures leave your browser device. Remember to cross-check latest Finance Act circulars on incometaxindia.gov.in or consult a qualified Chartered Accountant before final ITR filing.",
+      "Revisit this comparison tool whenever salary appraisals, housing rent switches, or ELSS/NPS planning decisions arise before March financial year-end investment deadlines.",
+      "Evaluate how much total Section 80C, 80D health insurance, HRA exemption, and home-loan deductions you need before Old Regime surpasses New Tax Regime benefits—always verify final filing figures against incometaxindia.gov.in circulars."
+    ],
+    "faqs": [
+      {
+        "q": "How do I decide quickly between Old vs New Tax Regime?",
+        "a": "Simply enter your total 80C, 80D, HRA, and Home Loan claims above—ToolBharat instantly compares net final tax after cess under both regimes and points out your higher-saving choice."
+      },
+      {
+        "q": "Is 4% Health & Education Cess included in the final tax shown?",
+        "a": "Yes! Both base slab tax (after applicable 87A rebate) and mandatory 4% Health & Education Cess are itemized cleanly."
+      }
+    ],
+    "related": [
+      "ctc-inhand-salary",
+      "sip-calculator",
+      "fd-rd-calculator",
+      "gst-calculator"
+    ]
+  },
+  "ats-resume-checker": {
+    "steps": [
+      "Upload your PDF Resume (text extracted 100% locally via PDF.js) or paste resume text.",
+      "Paste the target Job Description (JD) you want to apply for—or load a sample JD.",
+      "Click 'Analyze ATS Match Locally' to score keyword coverage and section structure.",
+      "Review missing JD keywords in red, fix weak bullets, or build a fresh clean resume."
+    ],
+    "article_paragraphs": [
+      "Nearly every major IT employer, campus recruiter, and private company portal in India filters incoming job applications using Applicant Tracking Systems (ATS) before a human recruiter ever reads a resume. Qualified freshers and experienced engineers frequently get auto-rejected simply because their PDF uses unreadable text-box graphics, misses key technical skills phrased inside the Job Description, or omits clear structured sections.",
+      "Uploading your personal resume containing phone numbers, home addresses, academic grades, and employer names onto random paid scanner sites risks selling your contact list to spam recruiters. ToolBharat runs an end-to-end ATS Resume Checker 100% locally inside your web browser: Mozilla PDF.js extracts raw selectable text directly from your PDF inside device RAM without uploading a single byte.",
+      "Paste any software developer, analyst, marketing, or govt/PSU contract Job Description beside your extracted resume text (or load one of our built-in sample JDs to test immediately). Within one second, the analyzer scores your match across three transparent pillars: Relevant JD Keyword Match Percentage (highlighting exact Matched Skills in green and crucial Missing Skills in red), Essential Structural Section Presence (Contact Info, Skills, Experience/Projects, Education, Action Verbs & Quantified Metrics), and Scannable Text Length / Page Count.",
+      "Students tailoring applications separately for backend Python roles, frontend React openings, or banking aptitude analysts quickly discover which domain terminology needs explicit mention inside bullet points and skills summaries instead of vague generic buzzwords.",
+      "If PDF.js detects zero selectable text inside your PDF, it flags right away that your PDF was saved as a flat image scan—an instant ATS failure signal! Fix keywords right away or jump directly to our free All India Jobs ATS Resume Builder to craft a crisp single-page resume ready for hiring portals.",
+      "Pair your refined ATS-ready PDF with clean photo, signature, and salary estimation utilities across ToolBharat to accelerate every job hunt across India confidentially and free of cost."
+    ],
+    "faqs": [
+      {
+        "q": "Why does ATS Checker flag a PDF as unselectable or low text?",
+        "a": "If you created your resume in Canva/Photoshop and exported as flat image graphics instead of selectable text PDF, Applicant Tracking Systems cannot read words cleanly. Export selectable text PDFs only."
+      },
+      {
+        "q": "Are my resume contact details sent anywhere during analysis?",
+        "a": "Never. Text extraction via PDF.js and keyword matching run completely locally inside browser JavaScript with zero server upload."
+      }
+    ],
+    "related": [
+      "ctc-inhand-salary",
+      "percentage-cgpa-calculator",
+      "pdf-editor",
+      "compress-pdf"
+    ]
+  }
+}

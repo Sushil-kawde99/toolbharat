@@ -1,0 +1,136 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-4">
+  <div id="edDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-5 sm:p-7 text-center transition">
+    <div class="text-3xl mb-1.5">✏️</div>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop a PDF to Open Full Client-Side Overlay Editor</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
+      ℹ️ Honest Overlay Editor: add text, whiteout masks, signatures (Draw/Type/Upload), logos, highlights &amp; shapes cleanly on top of PDF pages.
+    </p>
+    <label class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
+      <span>Open PDF in Editor</span>
+      <input id="edInput" type="file" accept=".pdf,application/pdf" class="hidden" />
+    </label>
+  </div>
+
+  <!-- Hidden file picker for Image tool -->
+  <input id="edAddImageInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/*" class="hidden" />
+
+  <div id="edWorkspace" class="hidden space-y-3">
+    <!-- Sticky Editor Toolbar -->
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-2.5">
+      <div class="flex flex-wrap items-center gap-1.5 text-xs">
+        <button type="button" data-tool="select" class="ed-tool-btn rounded-lg border border-indigo-600 bg-indigo-600 text-white px-2.5 py-1.5 font-bold">🖱️ Select</button>
+        <button type="button" data-tool="text" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🔤 Text</button>
+        <button type="button" data-tool="whiteout" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">⬜ Whiteout</button>
+        <button type="button" data-tool="signature" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">✍️ Signature</button>
+        <button type="button" data-tool="highlight" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🖍️ Highlight</button>
+        <button type="button" data-tool="underline" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">U̲ Underline</button>
+        <button type="button" data-tool="strike" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">S̶ Strike</button>
+        <button type="button" data-tool="draw" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">✏️ Draw</button>
+        <button type="button" data-tool="rect" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">▭ Box</button>
+        <button type="button" data-tool="circle" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">◯ Circle</button>
+        <button type="button" data-tool="image" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🖼️ Logo/Img</button>
+      </div>
+
+      <!-- Color, Undo/Redo, Zoom, Page Ops & Save -->
+      <div class="flex flex-wrap items-center justify-between gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+        <div class="flex flex-wrap items-center gap-2">
+          <label class="inline-flex items-center gap-1 font-bold">Color:
+            <input id="edActiveColor" type="color" value="#0f172a" class="h-7 w-8 rounded border border-slate-300 p-0.5 bg-white" />
+          </label>
+          <label class="inline-flex items-center gap-1 font-bold">Width:
+            <input id="edStrokeWidth" type="number" min="1" max="12" value="2" class="w-12 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-1.5 py-1 font-bold" />
+          </label>
+          <button type="button" id="edUndoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40">↶ Undo</button>
+          <button type="button" id="edRedoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40">↷ Redo</button>
+          <button type="button" id="edDeleteSelBtn" disabled class="rounded-lg border border-rose-300 text-rose-600 px-2.5 py-1 font-bold disabled:opacity-40">🗑️ Delete Selected</button>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-1.5">
+          <button type="button" id="edZoomOut" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">&minus;</button>
+          <span id="edZoomLabel" class="font-extrabold min-w-[3rem] text-center">100%</span>
+          <button type="button" id="edZoomIn" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">+</button>
+          <span class="mx-1 text-slate-300">|</span>
+          <button type="button" id="edRotLeftBtn" title="Rotate Left" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">↺</button>
+          <button type="button" id="edRotRightBtn" title="Rotate Right" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">↻</button>
+          <button type="button" id="edDupPageBtn" title="Duplicate Page" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">⧉ Dup</button>
+          <button type="button" id="edMoveUpBtn" title="Move Page Up" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">&uarr;</button>
+          <button type="button" id="edMoveDownBtn" title="Move Page Down" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">&darr;</button>
+          <button type="button" id="edDelPageBtn" title="Delete Page" class="rounded-lg border border-rose-300 text-rose-600 px-2 py-1 font-bold">✕ Page</button>
+          <button type="button" id="edDownloadBtn" class="ml-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-1.5 text-xs font-extrabold text-white shadow">
+            💾 Download Edited PDF
+          </button>
+        </div>
+      </div>
+
+      <!-- Inline Selected Text Properties -->
+      <div id="edTextPropsBar" class="hidden flex flex-wrap items-center gap-2 pt-2 border-t border-slate-200 dark:border-slate-800 text-xs">
+        <span class="font-extrabold text-indigo-600">Selected Text:</span>
+        <input id="edSelTextInput" type="text" class="flex-1 min-w-[200px] rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2.5 py-1.5 font-bold" />
+        <label class="inline-flex items-center gap-1 font-bold">Size:
+          <input id="edSelFontSize" type="number" min="8" max="72" value="16" class="w-16 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-2 py-1 font-bold" />
+        </label>
+        <button type="button" id="edSelBoldBtn" class="rounded-lg border border-slate-300 dark:border-slate-700 px-3 py-1 font-extrabold">B</button>
+      </div>
+    </div>
+
+    <!-- Main Editor Canvas + Thumbnails Sidebar -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 items-start">
+      <div class="lg:col-span-2 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-2.5 max-h-[640px] overflow-y-auto space-y-2">
+        <div id="edPageStatus" class="text-center text-[11px] font-extrabold text-slate-500 pb-1 border-b border-slate-200 dark:border-slate-800">Page 1 of 1</div>
+        <div id="edThumbs" class="space-y-2"></div>
+      </div>
+
+      <div class="lg:col-span-10 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-200/70 dark:bg-slate-950 p-4 overflow-auto max-h-[680px] flex justify-center">
+        <div id="edStage" class="relative shadow-lg bg-white shrink-0" style="touch-action: none;">
+          <canvas id="edPdfCanvas" class="block"></canvas>
+          <canvas id="edOverlayCanvas" class="absolute inset-0 block" style="touch-action: none;"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- 3-Mode Signature Studio Modal -->
+<div id="edSigModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
+  <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-2xl space-y-4">
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">✍️ Add Signature to PDF</h3>
+      <button type="button" id="edSigCloseBtn" class="text-sm font-bold text-slate-500 hover:text-slate-900">✕</button>
+    </div>
+
+    <div class="flex gap-1.5 text-xs">
+      <button type="button" data-sigtab="draw" class="ed-sig-tab flex-1 rounded-lg bg-slate-900 text-white py-1.5 font-extrabold">Draw</button>
+      <button type="button" data-sigtab="type" class="ed-sig-tab flex-1 rounded-lg border border-slate-300 dark:border-slate-700 py-1.5 font-bold">Type</button>
+      <button type="button" data-sigtab="upload" class="ed-sig-tab flex-1 rounded-lg border border-slate-300 dark:border-slate-700 py-1.5 font-bold">Upload PNG/JPG</button>
+    </div>
+
+    <div id="edSigDrawPane" class="space-y-2">
+      <canvas id="edSigPad" width="420" height="160" class="w-full rounded-xl border border-slate-300 bg-white cursor-crosshair" style="touch-action: none;"></canvas>
+      <button type="button" id="edSigClearBtn" class="text-xs font-bold text-rose-600 hover:underline">Clear Signature Pad</button>
+    </div>
+
+    <div id="edSigTypePane" class="hidden space-y-2 text-xs">
+      <label for="edSigTypeInput" class="block font-bold">Type Your Name</label>
+      <input id="edSigTypeInput" type="text" placeholder="Rahul Patil" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 text-lg italic font-serif" />
+    </div>
+
+    <div id="edSigUploadPane" class="hidden space-y-2 text-xs">
+      <p class="text-slate-500">Pick a photo/scan of your paper signature. White paper is cleaned automatically.</p>
+      <input id="edSigUploadInput" type="file" accept=".png,.jpg,.jpeg,.webp,image/*" class="w-full text-xs" />
+    </div>
+
+    <button type="button" id="edSigInsertBtn" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-xs font-extrabold text-white">
+      Insert Signature onto Page
+    </button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/pdfjs-dist@3.11.174/build/pdf.min.js"></script>
+<script type="module" src="/static/js/tools/pdf_editor.js?v={{ asset_v }}"></script>
+{% endblock %}

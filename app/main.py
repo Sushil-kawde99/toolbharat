@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 from fastapi import FastAPI, Request
+from fastapi.middleware.gzip import GZipMiddleware
 from fastapi.responses import FileResponse, JSONResponse
 from fastapi.staticfiles import StaticFiles
 
@@ -14,6 +15,9 @@ app = FastAPI(
     description=settings.site_tagline,
     version="1.0.0",
 )
+
+# Compress HTML, JSON, CSS, JS, and XML payloads (~70-80% smaller over 4G / Render free tier)
+app.add_middleware(GZipMiddleware, minimum_size=500)
 
 
 @app.middleware("http")
@@ -31,11 +35,11 @@ async def cache_and_security_headers(request: Request, call_next):
             response.headers["Cache-Control"] = "no-store, no-cache, must-revalidate"
     else:
         if path.startswith("/static"):
-            response.headers["Cache-Control"] = "public, max-age=3600"
+            response.headers["Cache-Control"] = "public, max-age=86400, stale-while-revalidate=3600"
         elif path in {"/sitemap.xml", "/robots.txt"}:
             response.headers["Cache-Control"] = "public, max-age=1800"
         elif not path.startswith("/api"):
-            response.headers["Cache-Control"] = "public, max-age=300"
+            response.headers["Cache-Control"] = "public, max-age=600, stale-while-revalidate=300"
 
     return response
 
@@ -53,7 +57,7 @@ async def service_worker():
     return FileResponse(STATIC_DIR / "sw.js", media_type="application/javascript")
 
 
-@app.get("/health")
+@app.api_route("/health", methods=["GET", "HEAD"])
 async def health_check():
     return {
         "status": "ok",
