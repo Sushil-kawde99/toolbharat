@@ -1,0 +1,169 @@
+{
+  "compress-to-kb": {
+    "steps": [
+      "Upload or drop your JPG, PNG, or WEBP photograph from your phone or PC.",
+      "Pick a quick preset (20 KB, 50 KB, 100 KB, 200 KB) or type your exact required KB.",
+      "Click 'Compress Image' — binary search optimizes JPEG quality purely inside your browser.",
+      "Compare original vs final KB side-by-side and download instantly."
+    ],
+    "article_paragraphs": [
+      "Indian scholarship portals, university admission websites, MahaDBT, PAN/Aadhaar correction portals, and central or state government recruitment forms enforce tight file size limits such as strictly under 20 KB, 50 KB, 100 KB, or 200 KB. Modern Android and iPhone cameras capture multi-megabyte photos that fail validation immediately upon upload, leaving students scrambling on cyber-cafe machines or ad-filled apps.",
+      "Unlike server-based image websites that require sending your sensitive identity photos, signatures, and certificates over the internet to third-party servers, ToolBharat's Exact KB Image Compressor performs all image processing strictly inside your own browser using HTML5 Canvas encoding. Zero bytes ever leave your phone or laptop, making it completely safe for personal identity paperwork while working effortlessly even on slow 3G/4G connections.",
+      "What sets this utility apart from naive quality sliders is our 12-iteration binary search compression loop. Instead of shrinking a 2 MB photo randomly down to 9 KB and turning text or facial features blurry, ToolBharat tests upper and lower quality bounds rapidly to find the highest possible JPEG quality whose exact byte count lands safely under your target KB limit.",
+      "Whenever a huge 4000×3000 smartphone scan still exceeds tiny boundaries like 15 KB or 20 KB even at minimal JPEG quality, enabling our smart 'Auto-scale px if huge' toggle carefully steps down image dimensions iteratively while re-running binary search until your image sits comfortably below the ceiling with sharp, distortion-free readability. Choose JPEG output for almost all government portals, or modern WEBP when optimizing website speed cleanly for free.",
+      "Pro tip for Maharashtra and All India applicants: always inspect the preview thumbnail side-by-side before saving, keep your original high-resolution photo backed up safely in a separate folder, avoid re-compressing already tiny images multiple times, and pair this compressor with our Exam Photo Resizer whenever a recruitment form also mandates fixed pixel width and height."
+    ],
+    "faqs": [
+      {"q": "How accurate is the Exact KB Image Compressor?", "a": "It runs a 12-iteration binary search on JPEG/WEBP compression quality to land just under your exact target KB (usually within 1–3 KB below your ceiling) without guessing."},
+      {"q": "Are my passport photos uploaded to ToolBharat?", "a": "Never. Compression uses your own device's Canvas engine offline—zero bytes are uploaded to our servers."},
+      {"q": "Which format works best for under 20 KB or 50 KB government forms?", "a": "Always select JPEG (.jpg) when uploading to SSC, UPSC, MPSC, IBPS, Police Bharti, or DigiLocker portals."}
+    ],
+    "related": ["exam-photo-resizer", "image-resizer", "passport-photo-maker", "photo-signature-joiner"]
+  },
+  "image-resizer": {
+    "steps": [
+      "Drop any JPG, PNG, or WEBP image into the tool above.",
+      "Choose your preferred measurement unit: Pixels (px), Centimeters (cm), Inches (in), or Percentage (%).",
+      "Enter desired DPI (default 200 or 300 DPI for crisp physical/exam prints) and adjust Width & Height.",
+      "Click 'Apply Resize' and download the exact resized copy."
+    ],
+    "article_paragraphs": [
+      "Government recruitment notifications, passport forms, university registration portals, and professional printing shops routinely state image size specifications in different measurement units—some specify pixels like 200×230 px or 1080×1080 px, while others demand physical dimensions such as 3.5 cm × 4.5 cm at 300 DPI or 2 × 2 inches for visa and OCI uploads.",
+      "Converting physical centimeters into digital pixels by hand frequently causes incorrect math, stretched portraits, or strict server validation failures during form submission. ToolBharat removes that friction by letting you switch seamlessly between Pixels (px), Centimeters (cm), Inches (in), and Percentage (%) right inside your browser with live DPI conversion (cm ÷ 2.54 × DPI).",
+      "Before applying any resize, our Aspect Ratio Lock toggle protects portraits, marksheets, and handwritten signatures from squishing or unnatural stretching. Whenever you type a custom width, the height updates automatically in exact proportion, and one-click presets instantly configure standard Indian 3.5×4.5 cm (300 DPI -> 413×531 px), 4×2 cm signature, 1080×1080 Instagram square, and Full HD dimensions.",
+      "Because all HTML5 Canvas resizing runs directly inside client-side memory on your phone or desktop without uploading heavy files over mobile networks, even multi-megabyte scans resize within milliseconds at zero bandwidth cost. Combine this resizer with our Exact KB Compressor whenever a recruitment form enforces both strict pixel sizes and a maximum KB ceiling simultaneously.",
+      "Students across Maharashtra and India preparing documents for engineering or medical counseling, DigiLocker KYC verification, and scholarship portals can pick JPG for color photographs, lossless PNG for sharp text diagrams or certificates, or modern WEBP for fast web blogs—always completely free, private, and watermark-free.",
+      "Before finalizing an application upload, remember to double-check whether your destination portal requires landscape or portrait orientation, avoid upscaling small blurry thumbnails beyond 150% unless preparing draft layouts, and save a clean copy directly into your device Downloads folder."
+    ],
+    "faqs": [
+      {"q": "How are cm and inches converted into pixels?", "a": "We multiply inches by your selected DPI (or divide centimeters by 2.54 then multiply by DPI). For example, 3.5 × 4.5 cm at 300 DPI yields 413 × 531 pixels."},
+      {"q": "Does locking aspect ratio prevent distortion?", "a": "Yes. Keeping Aspect Ratio Locked automatically adjusts height when you change width so your photo never looks stretched."}
+    ],
+    "related": ["compress-to-kb", "crop-rotate-flip", "exam-photo-resizer", "passport-photo-maker"]
+  },
+  "crop-rotate-flip": {
+    "steps": [
+      "Select an image from your gallery or desktop.",
+      "Drag or adjust the interactive crop frame (use 3.5:4.5 Passport, 1:1 Square, or Freeform presets).",
+      "Use Rotate 90° Left/Right or Flip Horizontal/Vertical buttons to fix tilted camera scans.",
+      "Click 'Crop & Download Image' to save your clean result locally."
+    ],
+    "article_paragraphs": [
+      "Scanning physical documents, marksheets, Aadhaar cards, or handwritten ink signatures with a smartphone camera almost always introduces excess table background, upside-down orientation, or mirrored front-camera text. Automated recruitment portals and KYC verification systems immediately reject sideways signatures or portraits with excessive empty margins.",
+      "ToolBharat gives you a snappy, touch- and mouse-friendly interactive Canvas Crop, Rotate & Flip tool that works smoothly on both Android mobile screens and desktops. Drag cleanly on the image to highlight exactly the region you want to preserve, or switch to locked aspect ratio guides like 3.5:4.5 Passport Photo, 1:1 Profile Square, 3:1 Handwritten Signature Box, 4:3, and 16:9 widescreen.",
+      "If your phone saved a sideways document scan, single-tap Rotate -90° and Rotate +90° buttons orient the canvas cleanly without blurry re-encoding artifacts. Similarly, Flip Horizontal instantly repairs mirrored text from front-facing selfie cameras, while Flip Vertical corrects inverted flat-bed scanner feeds.",
+      "Every crop pixel calculation executes purely inside your device RAM—keeping personal photographs and legal paperwork 100% private and free from third-party server storage. Export cleanly in JPEG, PNG, or WEBP format right away with zero watermarks and zero file caps.",
+      "For best results when cropping candidate signatures or photographs ahead of SSC, UPSC, MPSC, Banking, or Police Bharti form filling, trim distracting desk shadows tightly around the subject, keep both ears visible for passport photos, and inspect the live pixel readout at the top of the crop box before downloading your finished scan.",
+      "If you need to further adjust file size in KB after cropping out unwanted margins, simply switch over to our Exact KB Compressor or 1-Click Govt Exam Resizer using the related links right below—saving mobile data while ensuring your Indian application forms accept the document cleanly on the very first attempt without extra apps, watermark banners, slow cloud queues, or paid desktop editing suites."
+    ],
+    "faqs": [
+      {"q": "Can I fix mirrored selfie signatures?", "a": "Yes! One click on Flip Horizontal restores mirrored text cleanly without quality loss."},
+      {"q": "Does cropping reduce image quality?", "a": "Cropping only trims outer unwanted pixels; export as PNG or high-quality JPEG to keep crisp detail."}
+    ],
+    "related": ["image-resizer", "compress-to-kb", "photo-signature-joiner", "jpg-to-pdf"]
+  },
+  "image-converter": {
+    "steps": [
+      "Upload one JPG, PNG, WEBP, or BMP image from your device.",
+      "Select your target format: JPG (.jpg), PNG (.png), or modern WEBP (.webp).",
+      "Adjust background fill (pure white for PNG-to-JPG transparency) and compression quality.",
+      "Click 'Convert Image' and download the converted file locally."
+    ],
+    "article_paragraphs": [
+      "Modern mobile browsers and messaging apps frequently store images as WEBP or lossless PNG screenshots, whereas almost every Indian banking KYC system, college admission website, scholarship portal, and government recruitment application strictly requires classic JPEG (.jpg / .jpeg) uploads.",
+      "A common frustration when converting transparent PNG signatures or scanned stamps directly into JPG on naive online tools is that empty transparent pixels get encoded as pitch black (#000000), making dark-ink signatures completely unreadable and causing rejection. ToolBharat handles this intelligently: keeping 'Fill transparency with Pure White' checked paints a crisp clean #FFFFFF backdrop underneath transparent graphics prior to JPEG encoding.",
+      "On the flip side, web developers, bloggers, and e-commerce store owners in India increasingly need WEBP images to boost Google PageSpeed and Lighthouse scores while keeping images fast over 4G mobile data. Simply select WEBP (.webp) and dial in your desired visual quality percentage to shrink heavy PNG/JPG graphics by 30% to 60%.",
+      "All encoding runs cleanly inside your local browser Canvas engine with zero file transmission, zero daily usage limits, and no watermarks attached—protecting sensitive marksheets and personal identity images at all times.",
+      "Whether converting scanned school certificates to standard JPG before assembling a PDF submission or transforming screenshots from WhatsApp into clean WEBP web assets, ToolBharat completes conversion offline within one second on desktop laptops and budget Android smartphones alike.",
+      "Practical advice for portal uploads: if an admission website specifies .jpg strictly even when you already have a valid .png signature or logo, convert cleanly at 90% quality with Pure White background enabled, verify sharpness in the preview box above, double-check that the converted file falls within your portal's KB limit, rename clearly without special characters, and keep a master lossless PNG copy safely archived offline on your own device."
+    ],
+    "faqs": [
+      {"q": "Why does PNG to JPG turn black in some tools and how does ToolBharat prevent it?", "a": "JPEG has no alpha transparency channel. ToolBharat paints a clean pure-white backdrop underneath before encoding so dark ink signatures remain clear."},
+      {"q": "Should I pick JPG or PNG for exam forms?", "a": "Choose JPEG (.jpg) for almost all Indian exam forms like SSC, IBPS, UPSC, MPSC, and NTA."}
+    ],
+    "related": ["compress-to-kb", "image-resizer", "exam-photo-resizer", "jpg-to-pdf"]
+  },
+  "passport-photo-maker": {
+    "steps": [
+      "Upload a clear front-facing portrait photo taken in bright even lighting.",
+      "Choose India standard 3.5×4.5 cm (or 2×2 inch Visa), backdrop tint, and optional Name + Date strip.",
+      "Preview your single passport cut AND ready-to-print sheet (4 or 8 photos on 4×6 inch paper, or 20 photos on A4).",
+      "Download single softcopy for online forms or download the print sheet for a ₹10 studio print!"
+    ],
+    "article_paragraphs": [
+      "Urgent admissions, passport appointments, KYC mandates, job interviews, and competitive entrance forms constantly require physical passport-size prints as well as clean 3.5×4.5 cm softcopies. Neighborhood photo studios frequently charge ₹100 to ₹200 simply to crop your portrait and arrange multiple copies onto a 4×6 postcard layout.",
+      "ToolBharat's free India Passport Photo Maker empowers anyone with a smartphone camera and plain wall backdrop to build print-lab-ready layouts in seconds inside the browser. Select standard Indian 3.5×4.5 cm (413×531 px at 300 DPI), US/OCI 2×2 inch (600×600 px), or 3.5×3.5 cm square dimensions. Our tool cleanly center-crops your portrait, adds crisp hairline cutting borders, and preserves privacy by keeping your portrait purely on your device.",
+      "Applying to SSC CGL, CHSL, or NTA NEET/JEE exams where notifications ask for your Full Name and Date of Photograph (DOP) on the photo itself? Simply type your name and date into our optional stamp fields to attach an authentic high-contrast white footer banner neatly aligned without overlapping your chin or shoulders.",
+      "Finally, pick your print sheet layout—4 copies or 8 copies on standard 4×6 inch glossy lab paper (1800×1200 px at 300 DPI) or 20 copies across a printable A4 page—and download your high-resolution JPG sheet ready for ₹10 cyber-cafe or studio printing.",
+      "Helpful tip before clicking your smartphone selfie against a plain white or light wall: stand facing natural window light evenly so no harsh shadows fall across your ears or shoulders, avoid caps or dark tinted spectacles, keep a neutral expression looking directly at the lens, and verify every copy on the print sheet before saving.",
+      "Remember that when printing a 4×6 inch sheet at any photo lab, instruct the printer operator to print 'Borderless / Full Size Without Cropping' at 300 DPI so every single passport cutout measures true 3.5×4.5 cm after cutting along our dashed lines."
+    ],
+    "faqs": [
+      {"q": "Which print sheet size should I choose?", "a": "Pick 4 or 8 copies on a 4×6 inch sheet for instant local photo-lab glossy prints, or 20 copies on A4 Grid for home/cyber-cafe inkjet printers."},
+      {"q": "Can I add Name and Date below my passport photo?", "a": "Yes! Simply type your Name and Date of Photograph (DOP) and ToolBharat renders a clean white banner compliant with Indian exam rules."}
+    ],
+    "related": ["exam-photo-resizer", "photo-signature-joiner", "compress-to-kb", "crop-rotate-flip"]
+  },
+  "photo-signature-joiner": {
+    "steps": [
+      "Upload your Passport Photo in Box 1 and Handwritten Signature in Box 2.",
+      "Use the 'Signature White Paper Cleaner' slider to turn shadowy mobile camera backgrounds crisp pure white.",
+      "Pick layout: Photo Above Signature (Stacked) or Side-by-Side Horizontal, plus optional Name/Date stamp.",
+      "Set optional target KB limit (e.g. 50 KB or 100 KB) and download the combined image."
+    ],
+    "article_paragraphs": [
+      "Numerous Indian university registration portals, bank KYC mandates, scholarship renewals, and admit-card correction forms require applicants to submit a single combined image containing both their passport photograph and signature neatly stitched together—either vertically stacked (photo on top, signature box directly beneath) or horizontally aligned side by side.",
+      "Photographing a paper signature with a mobile phone almost always captures dull gray paper shading caused by uneven indoor tube lights. Simply pasting that dim rectangle under a bright portrait looks unprofessional and occasionally fails automated portal contrast verification checks. ToolBharat includes an adaptive Signature White Paper Cleaner slider running live per-pixel luminance thresholding inside your browser canvas, turning dingy light-gray paper shadows into crisp pure #FFFFFF white while keeping black or blue ball-pen ink sharp.",
+      "Alongside flexible stacked and side-by-side layout alignment, you can also attach optional Name and Date of Photograph text strips directly beneath the portrait frame and specify an exact maximum KB upload ceiling (such as 50 KB or 100 KB). Our built-in binary-search JPEG compressor guarantees the combined output lands safely under portal size constraints.",
+      "Every pixel stays inside your own device memory without server uploads, making it fast, safe, and free for every Indian student and applicant.",
+      "Whether merging candidate documents for state counseling forms, university hall-tickets, insurance verifications, or offline identity records, this focused single-screen utility replaces complex photo-editing software in seconds without sign-in walls, intrusive uploads, or hidden watermarks.",
+      "For cleanest signature contrast and crisp official presentation, always write your signature smoothly on plain unruled white A4 paper using a dark black ballpoint or gel pen, photograph under even daylight without hand shadows, crop tightly around the edges first if needed, choose stacked or side-by-side layout per portal guidelines, and start with 45% Signature Cleaner strength before verifying the final KB readout."
+    ],
+    "faqs": [
+      {"q": "How does the Signature Cleaner work?", "a": "It adjusts brightness threshold inside your browser canvas so grey smartphone paper turns pure #FFFFFF white while keeping black or blue ink dark and sharp."},
+      {"q": "Can I compress the joined image under 50 KB?", "a": "Yes, set your desired Max KB before downloading and our binary-search compressor handles it automatically."}
+    ],
+    "related": ["passport-photo-maker", "compress-to-kb", "exam-photo-resizer", "crop-rotate-flip"]
+  },
+  "exam-photo-resizer": {
+    "steps": [
+      "Select your target recruitment exam (SSC CGL, MPSC, Maharashtra Police Bharti, IBPS, UPSC, NEET, JEE, etc.).",
+      "Upload your Passport Photo and Signature (plus Left Thumb Impression if required by the selected exam).",
+      "Optionally stamp Name & Date of Photograph cleanly onto the bottom white strip if required.",
+      "Click 'Auto-Resize & Compress' and verify the green PASS badge before downloading!"
+    ],
+    "article_paragraphs": [
+      "Every major Central and State recruitment body in India enforces unique, unforgiving file rules for online application uploads. For instance, IBPS and SBI banking forms require 200×230 px photographs (20–50 KB), 140×60 px signatures (10–20 KB), plus left thumb impressions (240×240 px); SSC asks for 3.5×4.5 cm (20–50 KB); UPSC OTR checks a minimum 350×350 px floor; while Maharashtra Police Bharti frequently restricts photo and signature uploads strictly under 20 KB.",
+      "On deadline evenings, mismatched pixel ratios or files slightly over 50 KB lead to repeated timeout failures. ToolBharat eliminates guesswork with our curated 1-Click Govt Exam Photo & Signature Resizer loaded from verified exam presets across 15+ top All India and Maharashtra recruitments—including SSC CGL, CHSL, GD, IBPS PO/Clerk, SBI, RRB NTPC, UPSC CSE, MPSC Rajyaseva/Combine, Maharashtra Police Bharti, Talathi/ZP, NEET UG, JEE Main, GATE, and CTET.",
+      "Each uploaded photograph is smoothly center-cropped to the exam's exact dimensions, enhanced with optional clean Name & Date banners, while handwritten signatures benefit from automatic white-paper shadow removal. Finally, our binary-search JPEG compressor hits the exact [min_kb..max_kb] sweet spot—even neatly padding tiny clean signatures above strict minimum KB floors using standard ISO JPEG metadata—and shows a green 'PASS' badge confirming compliance.",
+      "Everything executes locally in your browser without sending candidate portraits or thumb scans to any remote cloud server—saving mobile data while protecting identity privacy.",
+      "After preparing your photo, signature, and thumb files cleanly at zero cost, remember to double-check live Government & IT vacancies across India and generate an ATS-friendly single-page resume at our partner portal All India Jobs (naukri-jobs-india.onrender.com).",
+      "Always keep your downloaded JPEG files clearly named with your target exam slug (for example ssc-cgl-photo.jpg and ssc-cgl-signature.jpg), verify how both files look in your phone gallery without zoom blurriness, and attach them smoothly inside official application steps ahead of crowded final deadline hours."
+    ],
+    "faqs": [
+      {"q": "What if my exam requires Name & Date on the photo?", "a": "Just enter your Name and Photo Date in the optional fields—our tool renders a crisp white bottom band without covering your face."},
+      {"q": "How do I know my output won't be rejected for file size?", "a": "Each processed preview shows the exact output KB and pixel dimensions alongside a green 'PASS' badge confirming it sits inside the allowed [min–max] KB range."}
+    ],
+    "related": ["exam-presets-directory", "compress-to-kb", "passport-photo-maker", "exam-age-calculator"]
+  },
+  "exam-presets-directory": {
+    "steps": [
+      "Search or filter exams by All India (SSC, IBPS, UPSC, NEET, JEE) or Maharashtra (MPSC, Police Bharti, Talathi).",
+      "Compare exact photograph pixel dimensions, centimeter sizing, KB limits, and signature rules side by side.",
+      "Click any exam card to open its dedicated 1-Click Resizer tool pre-configured for that exam."
+    ],
+    "article_paragraphs": [
+      "Filling multiple government and entrance examination applications simultaneously means keeping track of dozens of conflicting pixel widths, heights, ink guidelines, and KB limits. Uploading a 100 KB GATE photo into an IBPS Clerk form or an SSC signature into a Maharashtra Police Bharti form results in instant rejection before payment submission.",
+      "ToolBharat's Govt Exam Size Presets Directory brings verified photograph, signature, thumb impression, and age relaxation guidelines for 15 major Indian recruitment and competitive exams onto one clean searchable board. You can instantly filter presets between All India exams (SSC CGL, CHSL, GD, IBPS PO, IBPS Clerk, SBI PO, RRB NTPC, UPSC CSE, NEET UG, JEE Main, GATE, CTET) and Maharashtra State recruitments (MPSC Rajyaseva/Combine, Maharashtra Police Bharti, Maharashtra Talathi / Zilla Parishad).",
+      "Clicking any exam card launches its dedicated SEO page equipped with an active, pre-configured 1-Click Browser Resizer. There is no need to memorize pixel dimensions or run separate compressor tools—simply upload your photo and signature, preview the green KB verification badge, and download compliant JPEGs directly onto your phone.",
+      "While we maintain presets carefully against published exam bulletins, authorities periodically amend upload specifications (such as live webcam photo capture guidelines on SSC portals or specific white/grey contrast rules). Always verify final instructions against your latest official recruitment PDF notification.",
+      "Pair these formatted exam files with our upcoming Cut-Off Age Calculator to verify category age relaxations for OBC, SC, ST, EWS, Ex-Servicemen, and PwBD candidates cleanly before completing online registration and fee payment.",
+      "You can also bookmark this complete directory page directly onto your smartphone home screen via our fast progressive web app shell so verified pixel dimensions, KB limits, ink guidelines, age relaxation notes, and Maharashtra state or central recruitment specifications stay instantly reachable offline whenever any new government recruitment notice goes live."
+    ],
+    "faqs": [
+      {"q": "Are these exam presets free to use?", "a": "Yes! Every exam guide and 1-Click Resizer is completely free and works offline in your browser."},
+      {"q": "Does Maharashtra Police Bharti really require under 20 KB?", "a": "Yes, many state police & portal uploads limit photo/signature JPEG files to 5–20 KB; click the Maharashtra Police Bharti card to auto-hit 15–18 KB cleanly."}
+    ],
+    "related": ["exam-photo-resizer", "compress-to-kb", "passport-photo-maker", "exam-age-calculator"]
+  }
+}

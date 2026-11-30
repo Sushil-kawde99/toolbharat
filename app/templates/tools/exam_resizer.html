@@ -1,0 +1,111 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-5">
+  <!-- Exam Selector -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-end">
+    <div class="sm:col-span-2">
+      <label for="examPresetSelect" class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Select Recruitment / Entrance Exam Preset</label>
+      <select id="examPresetSelect" class="w-full rounded-xl border-2 border-indigo-500/40 bg-white dark:bg-slate-950 px-3.5 py-2.5 text-sm font-extrabold text-slate-900 dark:text-white">
+        {% for ex in exams %}
+        <option value="{{ ex.slug }}" {% if selected_exam and selected_exam.slug == ex.slug %}selected{% endif %}>
+          {{ ex.name }} — Photo {{ ex.photo.min_kb }}–{{ ex.photo.max_kb }} KB | Sign {{ ex.signature.min_kb }}–{{ ex.signature.max_kb }} KB
+        </option>
+        {% endfor %}
+      </select>
+    </div>
+
+    <label class="flex items-center gap-2 text-xs font-semibold text-slate-700 dark:text-slate-300 pb-2.5 cursor-pointer">
+      <input id="cleanSignCheck" type="checkbox" checked class="accent-indigo-600" />
+      <span>✨ Clean Signature White Paper</span>
+    </label>
+  </div>
+
+  <!-- Live Exam Spec Summary -->
+  <div id="selectedExamSpecs"></div>
+
+  <!-- Upload Boxes: Photo, Signature, Optional Thumb -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+    <label id="examPhotoZone" for="examPhotoInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 text-center hover:border-indigo-500 transition">
+      <span class="text-2xl mb-1">📸</span>
+      <span class="text-xs font-extrabold text-slate-900 dark:text-white">Upload Photograph</span>
+      <span id="photoFileStatus" class="mt-1 text-[11px] text-slate-500">Tap or drag JPG/PNG</span>
+      <input id="examPhotoInput" type="file" accept="image/*" class="hidden" />
+    </label>
+
+    <label id="examSignZone" for="examSignInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 text-center hover:border-indigo-500 transition">
+      <span class="text-2xl mb-1">✍️</span>
+      <span class="text-xs font-extrabold text-slate-900 dark:text-white">Upload Signature</span>
+      <span id="signFileStatus" class="mt-1 text-[11px] text-slate-500">Tap or drag JPG/PNG</span>
+      <input id="examSignInput" type="file" accept="image/*" class="hidden" />
+    </label>
+
+    <div id="thumbUploadWrap" class="hidden">
+      <label id="examThumbZone" for="examThumbInput" class="h-full flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-amber-400/60 bg-amber-50/40 dark:bg-amber-950/20 p-4 text-center hover:border-indigo-500 transition">
+        <span class="text-2xl mb-1">👍</span>
+        <span class="text-xs font-extrabold text-slate-900 dark:text-white">Left Thumb Impression</span>
+        <span id="thumbFileStatus" class="mt-1 text-[11px] text-slate-500">Required for this exam</span>
+        <input id="examThumbInput" type="file" accept="image/*" class="hidden" />
+      </label>
+    </div>
+  </div>
+
+  <!-- Optional Name + DOP Stamp & Action Button -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 items-center text-xs">
+    <input id="stampName" type="text" placeholder="Optional Photo Name Stamp" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+    <input id="stampDate" type="text" placeholder="Optional DOP Date (DD/MM/YYYY)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+    <button type="button" id="processExamBtn" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 py-2.5 px-4 font-extrabold text-white shadow">🎯 Auto-Resize &amp; Compress</button>
+  </div>
+
+  <!-- Output Cards -->
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+    <div id="result-photo" class="hidden rounded-xl border border-emerald-500/35 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 text-center space-y-2">
+      <div class="flex items-center justify-between text-xs"><span class="font-bold">Photo Output</span><span id="outBadge-photo"></span></div>
+      <div id="outMeta-photo" class="text-[11px] text-slate-500"></div>
+      <img id="outImg-photo" alt="Resized exam photo" class="mx-auto max-h-44 rounded border bg-white" />
+      <button type="button" id="dlExamPhoto" class="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 py-2 text-xs font-extrabold text-white">⬇ Download Photo</button>
+    </div>
+
+    <div id="result-sign" class="hidden rounded-xl border border-emerald-500/35 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 text-center space-y-2">
+      <div class="flex items-center justify-between text-xs"><span class="font-bold">Signature Output</span><span id="outBadge-sign"></span></div>
+      <div id="outMeta-sign" class="text-[11px] text-slate-500"></div>
+      <img id="outImg-sign" alt="Resized exam signature" class="mx-auto max-h-44 rounded border bg-white" />
+      <button type="button" id="dlExamSign" class="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 py-2 text-xs font-extrabold text-white">⬇ Download Signature</button>
+    </div>
+
+    <div id="result-thumb" class="hidden rounded-xl border border-emerald-500/35 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 text-center space-y-2">
+      <div class="flex items-center justify-between text-xs"><span class="font-bold">Thumb Output</span><span id="outBadge-thumb"></span></div>
+      <div id="outMeta-thumb" class="text-[11px] text-slate-500"></div>
+      <img id="outImg-thumb" alt="Resized thumb impression" class="mx-auto max-h-44 rounded border bg-white" />
+      <button type="button" id="dlExamThumb" class="w-full rounded-lg bg-emerald-600 hover:bg-emerald-500 py-2 text-xs font-extrabold text-white">⬇ Download Thumb</button>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block tool_extra_before_seo %}
+{% if selected_exam %}
+<section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-4">
+  <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">{{ selected_exam.full_name }} — Official Guidelines &amp; Age Relaxation</h2>
+  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+    <strong>Age Relaxation Note:</strong> {{ selected_exam.age_relaxation_note }}
+  </p>
+  <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 leading-relaxed">
+    <strong>Expert Verification Tip:</strong> {{ selected_exam.tips }} Always cross-verify with the latest official PDF released by {{ selected_exam.authority }} before final form submission.
+  </p>
+  <div class="pt-2">
+    <h3 class="text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-2">Other Govt Exam Size Guides</h3>
+    <div class="flex flex-wrap gap-2 text-xs">
+      {% for ex in exams if ex.slug != selected_exam.slug %}
+      <a href="/photo-signature-size/{{ ex.slug }}" class="rounded-lg border border-slate-200 dark:border-slate-700 px-2.5 py-1 font-semibold hover:border-indigo-500">{{ ex.name }}</a>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endif %}
+{% endblock %}
+
+{% block scripts_extra %}
+<script id="examsDataset" type="application/json">{{ exams | tojson }}</script>
+<script type="module" src="/static/js/tools/exam_resizer.js?v={{ asset_v }}"></script>
+{% endblock %}

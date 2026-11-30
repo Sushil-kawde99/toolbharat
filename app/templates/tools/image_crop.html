@@ -1,0 +1,51 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-5">
+  <label id="dropZone" for="fileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-6 text-center hover:border-indigo-500 transition">
+    <span class="text-3xl mb-1.5">✂️</span>
+    <span class="text-sm font-extrabold text-slate-800 dark:text-white">Select or Drop Image to Crop, Rotate or Flip</span>
+    <span class="mt-1 text-xs text-slate-500">Touch &amp; mouse friendly interactive Canvas editor</span>
+    <input id="fileInput" type="file" accept="image/*" class="hidden" />
+  </label>
+
+  <div id="toolWorkspace" class="hidden space-y-4">
+    <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+      <div class="flex flex-wrap gap-1.5">
+        <button type="button" id="rotLeftBtn" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 font-bold hover:border-indigo-500">↺ Rotate -90°</button>
+        <button type="button" id="rotRightBtn" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 font-bold hover:border-indigo-500">↻ Rotate +90°</button>
+        <button type="button" id="flipHBtn" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 font-bold hover:border-indigo-500">↔ Flip H</button>
+        <button type="button" id="flipVBtn" class="rounded-lg border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-800 px-3 py-1.5 font-bold hover:border-indigo-500">↕ Flip V</button>
+        <button type="button" id="resetCropBtn" class="rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-1.5 font-bold text-slate-500">Reset</button>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <select id="cropAspect" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 font-bold">
+          <option value="free">Free Crop</option>
+          <option value="3.5:4.5">3.5:4.5 Passport</option>
+          <option value="1:1">1:1 Square</option>
+          <option value="3:1">3:1 Signature</option>
+          <option value="4:3">4:3 Standard</option>
+          <option value="16:9">16:9 Wide</option>
+        </select>
+        <select id="outputFormat" class="rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-2.5 py-1.5 font-bold">
+          <option value="image/jpeg">JPG</option>
+          <option value="image/png">PNG</option>
+          <option value="image/webp">WEBP</option>
+        </select>
+      </div>
+    </div>
+
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-900 p-3 flex flex-col items-center gap-2">
+      <span id="cropMeta" class="text-xs font-mono font-bold text-amber-300"></span>
+      <canvas id="cropCanvas" class="max-w-full rounded cursor-crosshair touch-none"></canvas>
+    </div>
+
+    <button type="button" id="downloadBtn" class="w-full sm:w-auto rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 text-xs font-extrabold text-white shadow">⬇ Crop &amp; Download Image</button>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/image_crop.js?v={{ asset_v }}"></script>
+{% endblock %}

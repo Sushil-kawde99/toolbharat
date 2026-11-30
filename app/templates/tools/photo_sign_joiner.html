@@ -1,0 +1,58 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-5">
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+    <label id="photoDropZone" for="photoFileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-5 text-center hover:border-indigo-500 transition">
+      <span class="text-2xl mb-1">📸</span>
+      <span class="text-xs font-extrabold text-slate-900 dark:text-white">1. Upload Passport Photo</span>
+      <span id="photoStatus" class="mt-1 text-[11px] text-slate-500">JPG, PNG, WEBP</span>
+      <input id="photoFileInput" type="file" accept="image/*" class="hidden" />
+    </label>
+
+    <label id="signDropZone" for="signFileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-5 text-center hover:border-indigo-500 transition">
+      <span class="text-2xl mb-1">✍️</span>
+      <span class="text-xs font-extrabold text-slate-900 dark:text-white">2. Upload Signature Scan</span>
+      <span id="signStatus" class="mt-1 text-[11px] text-slate-500">Paper shadows auto-cleaned to white</span>
+      <input id="signFileInput" type="file" accept="image/*" class="hidden" />
+    </label>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs items-end">
+    <div>
+      <label class="block font-bold mb-1">Combined Layout</label>
+      <select id="joinLayout" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
+        <option value="stacked" selected>Photo Above Signature (Vertical)</option>
+        <option value="side_by_side">Side-by-Side (Horizontal)</option>
+      </select>
+    </div>
+    <div>
+      <div class="flex justify-between font-bold mb-1"><span>Signature White Paper Cleaner</span><span id="cleanStrengthVal">45%</span></div>
+      <input id="signCleanStrength" type="range" min="0" max="85" value="45" class="w-full accent-indigo-600" />
+    </div>
+    <div>
+      <label class="block font-bold mb-1">Max Output Size (KB)</label>
+      <input id="targetKbInput" type="number" min="15" max="2000" value="100" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+  </div>
+
+  <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+    <input id="stampName" type="text" placeholder="Optional Name Stamp on Photo" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+    <input id="stampDate" type="text" placeholder="Optional Photo Date (DOP)" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+  </div>
+
+  <div class="flex flex-wrap gap-3">
+    <button type="button" id="joinGenerateBtn" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white shadow">✍️ Combine Photo + Signature</button>
+    <button type="button" id="downloadBtn" class="hidden rounded-xl bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 text-xs font-extrabold text-white shadow">⬇ Download Combined File</button>
+  </div>
+
+  <div id="resultSection" class="hidden rounded-xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 text-center space-y-2">
+    <div id="outMeta" class="text-xs font-bold text-emerald-700 dark:text-emerald-300"></div>
+    <img id="outPreview" alt="Combined photo and signature" class="mx-auto max-h-72 rounded border border-slate-300 bg-white" />
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/photo_sign_joiner.js?v={{ asset_v }}"></script>
+{% endblock %}

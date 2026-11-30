@@ -10,10 +10,12 @@ from fastapi.responses import HTMLResponse
 from fastapi.templating import Jinja2Templates
 
 from app.config import (
+    LIVE_MAX_PHASE,
     STATIC_DIR,
     TEMPLATES_DIR,
     get_exams_data,
     get_i18n_bundle,
+    get_phase2_seo,
     get_tools_catalog,
     settings,
 )
@@ -140,8 +142,10 @@ STATIC_PAGES_CONTENT: dict[str, dict[str, Any]] = {
 
 
 def _asset_version() -> str:
-    js_file = STATIC_DIR / "js" / "core" / "app.js"
-    return str(int(js_file.stat().st_mtime)) if js_file.exists() else "1"
+    js_files = list((STATIC_DIR / "js").rglob("*.js"))
+    if not js_files:
+        return "1"
+    return str(max(int(p.stat().st_mtime) for p in js_files))
 
 
 def _build_schemas(
@@ -220,10 +224,31 @@ def _base_context(
         "canonical_url": canonical_url,
         "base_url": base_url,
         "asset_v": _asset_version(),
+        "live_max_phase": LIVE_MAX_PHASE,
         "breadcrumbs": breadcrumbs,
         "faqs": faqs or [],
         "schemas_json": _build_schemas(base_url, canonical_url, title, description, breadcrumbs, faqs),
     }
+
+
+PHASE2_TEMPLATE_MAP: dict[str, str] = {
+    "compress-to-kb": "tools/image_compress.html",
+    "image-resizer": "tools/image_resizer.html",
+    "crop-rotate-flip": "tools/image_crop.html",
+    "image-converter": "tools/image_converter.html",
+    "passport-photo-maker": "tools/passport_photo.html",
+    "photo-signature-joiner": "tools/photo_sign_joiner.html",
+    "exam-photo-resizer": "tools/exam_resizer.html",
+    "exam-presets-directory": "tools/exam_directory.html",
+}
+
+
+def _resolve_related_tools(tool_slug: str, seo_doc: dict[str, Any], catalog: dict[str, Any]) -> list[dict[str, Any]]:
+    by_id = {t["id"]: t for t in catalog.get("tools", [])}
+    out = [by_id[rid] for rid in seo_doc.get("related", []) if rid in by_id]
+    if not out:
+        out = [t for t in catalog.get("tools", []) if t["id"] != tool_slug][:4]
+    return out[:4]
 
 
 @router.get("/", response_class=HTMLResponse)
@@ -300,34 +325,77 @@ async def static_or_category_page(request: Request, static_slug: str):
 
 
 @router.get("/photo-signature-size/{exam_slug}", response_class=HTMLResponse)
-async def exam_preset_phase1_route(request: Request, exam_slug: str):
-    exam = next((e for e in get_exams_data() if e["slug"] == exam_slug), None)
+async def exam_preset_page(request: Request, exam_slug: str):
+    exams = get_exams_data()
+    exam = next((e for e in exams if e["slug"] == exam_slug), None)
     if not exam:
         raise HTTPException(status_code=404, detail="Exam preset not found")
+
+    catalog = get_tools_catalog()
+    seo_map = get_phase2_seo()
+    base_seo = seo_map.get("exam-photo-resizer", {})
+    p = exam["photo"]
+    s = exam["signature"]
+
+    exam_faqs = [
+        {
+            "q": f"What is the exact photo size for {exam['name']}?",
+            "a": f"{exam['full_name']} requires photograph size between {p['min_kb']} KB and {p['max_kb']} KB in {p['format']} format around {p['width_px']}×{p['height_px']} px ({p['cm_hint']}). {p['bg_note']}.",
+        },
+        {
+            "q": f"What is the signature KB limit for {exam['name']}?",
+            "a": f"Scanned signature must be {s['min_kb']}–{s['max_kb']} KB in {s['format']} format ({s['width_px']}×{s['height_px']} px). {s['ink_note']}.",
+        },
+        {
+            "q": f"Are my {exam['name']} documents uploaded to your server?",
+            "a": "No! ToolBharat resizes and compresses your photo, signature, and thumb impression 100% locally inside your browser with zero file uploads.",
+        },
+    ]
+
+    exam_seo_doc = {
+        "steps": [
+            f"Verify {exam['name']} requirements above (Photo {p['min_kb']}–{p['max_kb']} KB, Sign {s['min_kb']}–{s['max_kb']} KB).",
+            "Upload your Photograph and Signature inside the above-the-fold dropzones.",
+            "Optionally enter your Name & DOP if required by the notification banner.",
+            f"Click 'Auto-Resize & Compress' to generate {exam['name']}-compliant files and download locally.",
+        ],
+        "article_paragraphs": [
+            f"Candidates applying for {exam['full_name']} ({exam['authority']}) frequently run into frustrating portal validation errors when uploading raw smartphone photographs or uncropped white-paper signature scans. Most modern Android and iPhone cameras capture photos weighing 3 MB to 8 MB at 3000×4000 pixels, whereas recruitment websites strictly mandate lightweight {p['format']} uploads measuring {p['width_px']}×{p['height_px']} pixels ({p['cm_hint']}) within an exact window of {p['min_kb']} KB to {p['max_kb']} KB for photograph and {s['width_px']}×{s['height_px']} pixels ({s['min_kb']}–{s['max_kb']} KB) for handwritten signature.",
+            f"Visiting cyber cafes simply to resize and compress a single passport photograph and signature costs both extra fees and repeated last-minute rush on exam deadline nights. Even worse, random free compressor apps on the web transmit your sensitive face photo, signature, and left thumb impression to remote cloud servers without privacy guarantees.",
+            f"ToolBharat solves this completely with our dedicated {exam['name']} 1-Click Browser Resizer. Everything executes strictly inside your device memory using HTML5 Canvas rendering—zero files ever leave your phone or laptop. When you drop your photograph, signature, or thumb scan above, the tool automatically crops to exact exam aspect ratio, applies pure white paper background cleanup behind black or blue ink signatures when enabled, and executes a 12-iteration binary search on JPEG compression quality to hit your safe middle target (~{p['target_kb']} KB photo and ~{s['target_kb']} KB signature).",
+            f"After processing, always look for the green 'PASS' size verification pill confirming your output bytes sit comfortably inside the {exam['name']} portal limits before saving. You can also optionally add a crisp bottom Name & Date of Photograph (DOP) strip whenever required by the official notification. Regarding age eligibility: {exam['age_relaxation_note']} Additional practical tip: {exam['tips']} Always double-check the latest official {exam['authority']} PDF circular and keep backup originals safely stored on your device.",
+        ],
+        "related": base_seo.get("related", []),
+    }
+
     ctx = _base_context(
         request,
-        title=f"{exam['name']} Photo & Signature Size ({exam['photo']['min_kb']}–{exam['photo']['max_kb']} KB) — {settings.site_name}",
-        description=f"Official photo dimensions ({exam['photo']['width_px']}×{exam['photo']['height_px']} px, {exam['photo']['min_kb']}–{exam['photo']['max_kb']} KB) and signature requirements for {exam['full_name']}.",
+        title=f"Resize Photo & Signature for {exam['name']} ({p['min_kb']}–{p['max_kb']} KB) — {settings.site_name}",
+        description=f"1-Click browser resizer & verified size guide for {exam['full_name']}: Photo {p['width_px']}×{p['height_px']} px ({p['min_kb']}–{p['max_kb']} KB), Signature {s['min_kb']}–{s['max_kb']} KB.",
         canonical_path=f"/photo-signature-size/{exam_slug}",
         breadcrumbs=[("Home", "/"), ("Govt Exams", "/exam-tools"), (exam["name"], f"/photo-signature-size/{exam_slug}")],
+        faqs=exam_faqs,
     )
     ctx.update(
         {
-            "exam": exam,
+            "exams": exams,
+            "selected_exam": exam,
+            "seo_doc": exam_seo_doc,
+            "related_tools": _resolve_related_tools("exam-photo-resizer", exam_seo_doc, catalog),
             "tool": {
-                "name": f"{exam['name']} Photo & Signature Resizer",
-                "description": f"Verified dimensions & interactive browser resizer for {exam['full_name']}.",
+                "name": f"Resize Photo & Signature for {exam['name']}",
+                "description": f"Pre-configured {exam['full_name']} ({p['min_kb']}–{p['max_kb']} KB photo, {s['min_kb']}–{s['max_kb']} KB sign) — 100% browser client-side.",
                 "phase": 2,
                 "category_slug": "exam-tools",
                 "category_name": "Govt Exam Tools",
             },
         }
     )
-    return templates.TemplateResponse(request=request, name="tool_placeholder.html", context=ctx)
+    return templates.TemplateResponse(request=request, name="tools/exam_resizer.html", context=ctx)
 
 
 @router.get("/{category_slug}/{tool_slug}", response_class=HTMLResponse)
-async def tool_route_placeholder(request: Request, category_slug: str, tool_slug: str):
+async def tool_route_handler(request: Request, category_slug: str, tool_slug: str):
     catalog = get_tools_catalog()
     tool = next(
         (t for t in catalog["tools"] if not t.get("external") and t["category_slug"] == category_slug and t["slug"] == tool_slug),
@@ -336,12 +404,39 @@ async def tool_route_placeholder(request: Request, category_slug: str, tool_slug
     if not tool:
         raise HTTPException(status_code=404, detail="Tool not found")
     cat = next((c for c in catalog["categories"] if c["slug"] == category_slug), None)
+    cat_name = cat["name"] if cat else category_slug
+
+    template_name = PHASE2_TEMPLATE_MAP.get(tool_slug)
+    if template_name:
+        seo_map = get_phase2_seo()
+        seo_doc = seo_map.get(tool_slug, {})
+        faqs = seo_doc.get("faqs", [])
+        ctx = _base_context(
+            request,
+            title=f"{tool['name']} Free Online (Client-Side) — {settings.site_name}",
+            description=tool["description"],
+            canonical_path=tool["url"],
+            breadcrumbs=[("Home", "/"), (cat_name, f"/{category_slug}"), (tool["name"], tool["url"])],
+            faqs=faqs,
+        )
+        exams = get_exams_data()
+        ctx.update(
+            {
+                "tool": {**tool, "category_name": cat_name},
+                "seo_doc": seo_doc,
+                "related_tools": _resolve_related_tools(tool_slug, seo_doc, catalog),
+                "exams": exams,
+                "selected_exam": None,
+            }
+        )
+        return templates.TemplateResponse(request=request, name=template_name, context=ctx)
+
     ctx = _base_context(
         request,
         title=f"{tool['name']} Free Online (Client-Side) — {settings.site_name}",
         description=tool["description"],
         canonical_path=tool["url"],
-        breadcrumbs=[("Home", "/"), (cat["name"] if cat else category_slug, f"/{category_slug}"), (tool["name"], tool["url"])],
+        breadcrumbs=[("Home", "/"), (cat_name, f"/{category_slug}"), (tool["name"], tool["url"])],
     )
-    ctx.update({"tool": {**tool, "category_name": cat["name"] if cat else category_slug}, "exam": None})
+    ctx.update({"tool": {**tool, "category_name": cat_name}, "exam": None})
     return templates.TemplateResponse(request=request, name="tool_placeholder.html", context=ctx)

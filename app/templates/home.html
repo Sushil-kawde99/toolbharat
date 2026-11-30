@@ -129,7 +129,7 @@
       </div>
       <div class="mt-3 pt-2 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-[11px]">
         <span class="font-bold text-indigo-600 dark:text-indigo-400">Open &rarr;</span>
-        {% if tool.phase > 1 %}
+        {% if tool.phase > live_max_phase | default(1) %}
         <span class="text-slate-400">Phase {{ tool.phase }}</span>
         {% else %}
         <span class="text-emerald-600 dark:text-emerald-400 font-bold">Live</span>

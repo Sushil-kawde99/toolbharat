@@ -70,3 +70,11 @@ def get_i18n_bundle(lang: str = "en") -> dict[str, str]:
     """Return UI translations for 'en', 'mr', or 'hi'."""
     safe_lang = lang if lang in {"en", "mr", "hi"} else "en"
     return _load_json(str(DATA_DIR / "i18n" / f"{safe_lang}.json"))
+
+
+def get_phase2_seo() -> dict[str, Any]:
+    """Return SEO articles, steps, FAQs, and related links for Phase 2 tools."""
+    return _load_json(str(DATA_DIR / "phase2_seo.json"))
+
+
+LIVE_MAX_PHASE = 2

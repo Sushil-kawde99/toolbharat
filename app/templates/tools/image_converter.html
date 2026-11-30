@@ -1,0 +1,47 @@
+{% extends "tools/tool_shell.html" %}
+
+{% block tool_ui %}
+<div class="space-y-5">
+  <label id="dropZone" for="fileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-7 text-center hover:border-indigo-500 transition">
+    <span class="text-3xl mb-2">🔁</span>
+    <span class="text-sm font-extrabold text-slate-800 dark:text-white">Select Image to Convert Between JPG, PNG &amp; WEBP</span>
+    <span class="mt-1 text-xs text-slate-500">Clean white background fill prevents black signatures when converting PNG to JPG</span>
+    <input id="fileInput" type="file" accept="image/*" class="hidden" />
+  </label>
+
+  <div id="toolWorkspace" class="hidden space-y-4 border-t border-slate-200 dark:border-slate-800 pt-5">
+    <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 items-end text-xs">
+      <div>
+        <label for="outputFormat" class="block font-bold mb-1">Convert To Format</label>
+        <select id="outputFormat" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-extrabold">
+          <option value="image/jpeg" selected>JPEG (.jpg)</option>
+          <option value="image/png">PNG (.png)</option>
+          <option value="image/webp">WEBP (.webp)</option>
+        </select>
+      </div>
+      <div>
+        <div class="flex justify-between font-bold mb-1"><span>Quality (JPG / WEBP)</span><span id="qualityVal">90%</span></div>
+        <input id="qualityRange" type="range" min="15" max="100" value="90" class="w-full accent-indigo-600" />
+      </div>
+      <label class="flex items-center gap-2 font-semibold pb-2 cursor-pointer">
+        <input id="fillWhiteBg" type="checkbox" checked class="accent-indigo-600" />
+        <span>Fill transparency with Pure White</span>
+      </label>
+    </div>
+
+    <div class="flex flex-wrap gap-3">
+      <button type="button" id="convertBtn" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white">🔁 Convert Image</button>
+      <button type="button" id="downloadBtn" class="hidden rounded-xl bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 text-xs font-extrabold text-white">⬇ Download Converted File</button>
+    </div>
+
+    <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 text-center space-y-2">
+      <div id="outMeta" class="text-xs font-bold text-emerald-700 dark:text-emerald-300"></div>
+      <img id="outPreview" alt="Converted preview" class="mx-auto max-h-60 rounded-lg object-contain" />
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/image_converter.js?v={{ asset_v }}"></script>
+{% endblock %}
