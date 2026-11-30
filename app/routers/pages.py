@@ -143,10 +143,10 @@ STATIC_PAGES_CONTENT: dict[str, dict[str, Any]] = {
 
 
 def _asset_version() -> str:
-    js_files = list((STATIC_DIR / "js").rglob("*.js"))
-    if not js_files:
+    asset_files = list((STATIC_DIR / "js").rglob("*.js")) + list((STATIC_DIR / "css").rglob("*.css"))
+    if not asset_files:
         return "1"
-    return str(max(int(p.stat().st_mtime) for p in js_files))
+    return str(max(int(p.stat().st_mtime) for p in asset_files))
 
 
 def _build_schemas(
@@ -304,6 +304,18 @@ async def home_page(request: Request):
     )
     ctx.update({"popular_tools": popular_tools, "exams_preview": exams[:8]})
     return templates.TemplateResponse(request=request, name="home.html", context=ctx)
+
+
+@router.get("/offline", response_class=HTMLResponse)
+async def offline_page(request: Request):
+    ctx = _base_context(
+        request,
+        title=f"Offline Mode — {settings.site_name}",
+        description="You are currently offline. Visited tools continue to work locally in your browser.",
+        canonical_path="/offline",
+        breadcrumbs=[("Home", "/"), ("Offline", "/offline")],
+    )
+    return templates.TemplateResponse(request=request, name="offline.html", context=ctx)
 
 
 @router.get("/{static_slug}", response_class=HTMLResponse)

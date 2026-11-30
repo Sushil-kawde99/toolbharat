@@ -10,7 +10,7 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="theme-color" content="#0f172a" />
   <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin />
-  <link rel="dns-prefetch" href="https://cdn.tailwindcss.com" />
+  <link rel="dns-prefetch" href="https://cdn.jsdelivr.net" />
 
   {% if settings.google_site_verification %}
   <meta name="google-site-verification" content="{{ settings.google_site_verification }}" />
@@ -38,24 +38,8 @@
     })();
   </script>
 
-  <script src="https://cdn.tailwindcss.com"></script>
-  <script>
-    tailwind.config = {
-      darkMode: "class",
-      theme: {
-        extend: {
-          colors: {
-            brand: {
-              navy: "#0f172a",
-              saffron: "#f97316",
-              emerald: "#10b981"
-            }
-          }
-        }
-      }
-    };
-  </script>
-  <link rel="stylesheet" href="/static/css/app.css?v={{ asset_v }}" />
+  <link rel="preload" href="/static/css/app.min.css?v={{ asset_v }}" as="style" />
+  <link rel="stylesheet" href="/static/css/app.min.css?v={{ asset_v }}" />
 
   {% include "partials/schema_jsonld.html" %}
 

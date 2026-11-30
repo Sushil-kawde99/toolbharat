@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="mx-auto max-w-2xl px-4 py-16 text-center space-y-6">
+  <div class="inline-flex h-20 w-20 items-center justify-center rounded-3xl bg-amber-500/10 text-4xl">
+    📡
+  </div>
+  <h1 class="text-3xl font-extrabold text-slate-900 dark:text-white">
+    You Are Offline &bull; तुम्ही ऑफलाइन आहात
+  </h1>
+  <p class="text-sm leading-relaxed text-slate-600 dark:text-slate-300">
+    It looks like your internet connection is unavailable. The good news is: all previously visited ToolBharat tools run <strong>100% inside your browser</strong> without needing an active connection!
+  </p>
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-6 text-xs text-left space-y-3">
+    <div class="font-extrabold text-slate-900 dark:text-white">Tips for Offline Use:</div>
+    <ul class="list-disc pl-5 space-y-1.5 text-slate-600 dark:text-slate-400">
+      <li>All file processing (PDF editing, resizing, compression, calculators) stays 100% local in your browser memory.</li>
+      <li>Cached pages and tools continue to work smoothly on your phone or laptop.</li>
+      <li>Once your internet is restored, refresh to get the latest updates.</li>
+    </ul>
+  </div>
+  <div class="pt-2">
+    <a href="/" class="inline-flex rounded-xl bg-indigo-600 hover:bg-indigo-500 px-6 py-3 text-xs font-extrabold text-white transition">
+      &larr; Return to Home / सर्व टूल्स
+    </a>
+  </div>
+</div>
+{% endblock %}

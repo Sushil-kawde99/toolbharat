@@ -28,6 +28,28 @@ async def cache_and_security_headers(request: Request, call_next):
     # Security & privacy hygiene
     response.headers["X-Content-Type-Options"] = "nosniff"
     response.headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
+    response.headers["X-Frame-Options"] = "SAMEORIGIN"
+    response.headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+
+    # Strict Content Security Policy
+    csp_directives = [
+        "default-src 'self'",
+        "script-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net https://pagead2.googlesyndication.com https://adservice.google.com",
+        "style-src 'self' 'unsafe-inline' https://cdn.jsdelivr.net",
+        "img-src 'self' data: blob: https://pagead2.googlesyndication.com https://*.google.com https://*.doubleclick.net",
+        "font-src 'self' data: https://cdn.jsdelivr.net",
+        "connect-src 'self' blob: data: https://cdn.jsdelivr.net",
+        "worker-src 'self' blob:",
+        "frame-src 'self' https://googleads.g.doubleclick.net https://*.google.com",
+        "object-src 'none'",
+        "base-uri 'self'",
+        "form-action 'self'",
+    ]
+    response.headers["Content-Security-Policy"] = "; ".join(csp_directives)
+
+    # HSTS if served over HTTPS
+    if request.url.scheme == "https" or request.headers.get("x-forwarded-proto") == "https":
+        response.headers["Strict-Transport-Security"] = "max-age=31536000; includeSubDomains; preload"
 
     # Cache strategy: zero stale dev cache locally; fast edge caching on Render free tier
     if settings.debug:

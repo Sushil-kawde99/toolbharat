@@ -3,6 +3,7 @@
  */
 
 import { showToast } from "./helpers.js";
+import { initWebVitals } from "./vitals.js";
 
 function initThemeToggle() {
   const btn = document.getElementById("themeToggleBtn");
@@ -155,4 +156,5 @@ document.addEventListener("DOMContentLoaded", () => {
   initLanguageSwitcher();
   initHomeToolSearchAndFilter();
   registerServiceWorker();
+  initWebVitals();
 });
