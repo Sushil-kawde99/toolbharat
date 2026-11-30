@@ -35,6 +35,14 @@ async def robots_txt(request: Request) -> str:
     )
 
 
+@router.get("/ads.txt", response_class=PlainTextResponse, include_in_schema=False)
+async def ads_txt() -> str:
+    if settings.adsense_publisher_id:
+        clean_pub = settings.adsense_publisher_id.replace("ca-", "")
+        return f"google.com, {clean_pub}, DIRECT, f08c47fec0942fa0\n"
+    return "# google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0\n"
+
+
 @router.get("/sitemap.xml", include_in_schema=False)
 async def sitemap_xml(request: Request) -> Response:
     base = resolve_base_url(request)

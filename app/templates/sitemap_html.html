@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-8 max-w-4xl mx-auto py-4">
+  <!-- Page Header -->
+  <div class="text-center space-y-2 border-b border-slate-200 dark:border-slate-800 pb-6">
+    <h1 class="text-2xl sm:text-3xl font-black text-slate-900 dark:text-white">🗺️ ToolBharat HTML Sitemap</h1>
+    <p class="text-sm text-slate-600 dark:text-slate-400 max-w-2xl mx-auto">
+      Complete, human-readable directory of all 34 free client-side utility tools, 15 Indian government exam photo presets, category hubs, and statutory policy pages.
+    </p>
+  </div>
+
+  <!-- Categories & Tools Grid -->
+  <div class="space-y-8">
+    {% for cat in categories %}
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm">
+      <div class="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">
+        <span class="text-2xl">{{ cat.icon }}</span>
+        <div>
+          <a href="/{{ cat.slug }}" class="text-base sm:text-lg font-black text-slate-900 dark:text-white hover:text-indigo-600 transition">
+            {{ cat.name }} Hub ➔
+          </a>
+          <p class="text-xs text-slate-500">{{ cat.description }}</p>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-bold">
+        {% for t in tools %}
+          {% if t.category_slug == cat.slug %}
+          <li>
+            <a href="{{ t.url }}" class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-indigo-50 dark:hover:bg-indigo-950/50 text-slate-800 dark:text-slate-200 hover:text-indigo-600 transition border border-slate-200/60 dark:border-slate-800">
+              <span>{{ t.icon }}</span>
+              <span class="truncate">{{ t.name }}</span>
+            </a>
+          </li>
+          {% endif %}
+        {% endfor %}
+      </ul>
+    </div>
+    {% endfor %}
+
+    <!-- Govt Exam Specific Resizer Pages -->
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm">
+      <div class="flex items-center gap-2 mb-4 pb-2 border-b border-slate-100 dark:border-slate-800">
+        <span class="text-2xl">🏛️</span>
+        <div>
+          <h2 class="text-base sm:text-lg font-black text-slate-900 dark:text-white">Govt Exam Photo &amp; Signature Resizers</h2>
+          <p class="text-xs text-slate-500">Programmatic 1-click resizers for major Indian competitive examinations.</p>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-2.5 text-xs font-bold">
+        {% for exam in exams %}
+        <li>
+          <a href="/photo-signature-size/{{ exam.slug }}" class="flex items-center gap-2 p-2 rounded-xl bg-slate-50 dark:bg-slate-950 hover:bg-emerald-50 dark:hover:bg-emerald-950/50 text-slate-800 dark:text-slate-200 hover:text-emerald-600 transition border border-slate-200/60 dark:border-slate-800">
+            <span>🎯</span>
+            <span class="truncate">{{ exam.name }} Photo Resizer</span>
+          </a>
+        </li>
+        {% endfor %}
+      </ul>
+    </div>
+
+    <!-- Statutory & Legal Pages -->
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm">
+      <h2 class="text-sm font-black text-slate-900 dark:text-white mb-3">Statutory &amp; Policy Pages</h2>
+      <div class="flex flex-wrap gap-4 text-xs font-bold text-indigo-600 dark:text-indigo-400">
+        <a href="/about" class="hover:underline">About Us</a>
+        <a href="/contact" class="hover:underline">Contact</a>
+        <a href="/privacy-policy" class="hover:underline">Privacy Policy</a>
+        <a href="/terms" class="hover:underline">Terms of Service</a>
+        <a href="/disclaimer" class="hover:underline">Disclaimer</a>
+        <a href="/sitemap.xml" class="hover:underline">XML Sitemap</a>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}

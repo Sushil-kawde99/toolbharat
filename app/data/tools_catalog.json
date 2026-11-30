@@ -54,6 +54,17 @@
       "description": "100% client-side PDF Resume ATS Keyword Checker plus direct access to our free Indian Resume Builder & latest Govt/IT jobs.",
       "seo_title": "Free Resume ATS Checker Client-Side & Resume Builder India",
       "seo_description": "Check your PDF resume ATS score privately in your browser against any job description and build a clean single-page ATS resume for free."
+    },
+    {
+      "slug": "text-tools",
+      "id": "text",
+      "name": "Text & Language Tools",
+      "short_name": "Text",
+      "icon": "✍️",
+      "color": "purple",
+      "description": "Kruti Dev 010 to Unicode converter, Marathi/Hindi typing speed test, Word Counter, Case Converter, and PDF to Word extraction.",
+      "seo_title": "Free Kruti Dev Converter, Typing Speed Test & Marathi Unicode Tools",
+      "seo_description": "Convert Kruti Dev 010 font to Unicode Devanagari, test typing speed in WPM for GCC-TBC, and analyze word count client-side."
     }
   ],
   "tools": [
@@ -435,6 +446,118 @@
       "badge": "All India Jobs",
       "phase": 1,
       "keywords": "build single page ats resume fresher developer india"
+    },
+    {
+      "id": "kruti-dev-converter",
+      "category_slug": "text-tools",
+      "category_id": "text",
+      "slug": "kruti-dev-converter",
+      "url": "/text-tools/kruti-dev-converter",
+      "name": "Kruti Dev 010 to Unicode Converter",
+      "description": "Convert Kruti Dev legacy font to Devanagari Unicode Marathi & Hindi instant offline.",
+      "icon": "🔤",
+      "popular": true,
+      "badge": "Typing Exams",
+      "phase": 3,
+      "keywords": "kruti dev 010 to unicode devanagari marathi hindi font converter typing mpsc"
+    },
+    {
+      "id": "number-to-words",
+      "category_slug": "calculators",
+      "category_id": "calculator",
+      "slug": "number-to-words",
+      "url": "/calculators/number-to-words",
+      "name": "Number to Words & Rupees Converter",
+      "description": "Convert amounts to Indian Lakhs, Crores & Cheque writing format with paise.",
+      "icon": "💰",
+      "popular": true,
+      "badge": "Cheque Format",
+      "phase": 3,
+      "keywords": "number to words indian rupees cheque converter lakhs crores paise"
+    },
+    {
+      "id": "typing-test",
+      "category_slug": "text-tools",
+      "category_id": "text",
+      "slug": "typing-test",
+      "url": "/text-tools/typing-test",
+      "name": "Typing Speed Test (English & Marathi)",
+      "description": "Test WPM speed & accuracy for GCC-TBC 30/40, MPSC Clerk and Court typist exams.",
+      "icon": "⌨️",
+      "popular": true,
+      "badge": "GCC-TBC 30/40",
+      "phase": 3,
+      "keywords": "typing speed test wpm accuracy marathi english typing gcc tbc mpsc clerk"
+    },
+    {
+      "id": "gst-invoice-generator",
+      "category_slug": "calculators",
+      "category_id": "calculator",
+      "slug": "gst-invoice-generator",
+      "url": "/calculators/gst-invoice-generator",
+      "name": "GST Invoice Maker with UPI QR",
+      "description": "Create B2B/B2C GST invoices with auto CGST/SGST/IGST split & dynamic UPI payment QR.",
+      "icon": "🧾",
+      "popular": true,
+      "badge": "UPI QR Code",
+      "phase": 3,
+      "keywords": "gst invoice maker upi qr code generator bill billmaker freelance india"
+    },
+    {
+      "id": "hr-calculators",
+      "category_slug": "calculators",
+      "category_id": "calculator",
+      "slug": "hr-calculators",
+      "url": "/calculators/hr-calculators",
+      "name": "HRA Exemption & Gratuity Calculator",
+      "description": "Calculate HRA tax exemption under Sec 10(13A), Gratuity Act 1972 & Notice Buyout.",
+      "icon": "💼",
+      "popular": false,
+      "badge": "Income Tax",
+      "phase": 3,
+      "keywords": "hra tax exemption gratuity calculation notice period buyout sec 10 13a india"
+    },
+    {
+      "id": "pdf-to-text",
+      "category_slug": "pdf-tools",
+      "category_id": "pdf",
+      "slug": "pdf-to-text",
+      "url": "/pdf-tools/pdf-to-text",
+      "name": "PDF to Word (DOC) / Text & Text to PDF",
+      "description": "Extract text from PDF pages client-side, export to MS Word (.doc), or convert Text to PDF.",
+      "icon": "📄",
+      "popular": false,
+      "badge": "Export Word",
+      "phase": 3,
+      "keywords": "pdf to text pdf to word doc extract text convert text to pdf client side"
+    },
+    {
+      "id": "image-to-text",
+      "category_slug": "image-tools",
+      "category_id": "image",
+      "slug": "image-to-text",
+      "url": "/image-tools/image-to-text",
+      "name": "Image to Text (OCR) English & Marathi",
+      "description": "Extract text from photos and scanned documents locally via Tesseract OCR.",
+      "icon": "👁️",
+      "popular": false,
+      "badge": "OCR",
+      "phase": 3,
+      "keywords": "image to text ocr photo to text tesseract marathi hindi english document"
+    },
+    {
+      "id": "word-counter",
+      "category_slug": "text-tools",
+      "category_id": "text",
+      "slug": "word-counter",
+      "url": "/text-tools/word-counter",
+      "name": "Word Counter & Case Converter",
+      "description": "Count words, characters, sentences, reading time, and convert UPPER/lower/Title case.",
+      "icon": "📝",
+      "popular": false,
+      "badge": "Case Formatter",
+      "phase": 3,
+      "keywords": "word counter character count reading time uppercase lowercase title case slugify"
     }
   ]
 }

@@ -264,6 +264,15 @@ TOOL_TEMPLATE_MAP: dict[str, str] = {
     "income-tax-calculator": "tools/calc_tax.html",
     # Resume & Career Tools
     "ats-resume-checker": "tools/resume_ats.html",
+    # Text & Language Tools (New Indian Utilities)
+    "kruti-dev-converter": "tools/kruti_converter.html",
+    "number-to-words": "tools/num_to_words.html",
+    "typing-test": "tools/typing_test.html",
+    "gst-invoice-generator": "tools/gst_invoice.html",
+    "hr-calculators": "tools/hr_calcs.html",
+    "pdf-to-text": "tools/pdf_to_text.html",
+    "image-to-text": "tools/image_ocr.html",
+    "word-counter": "tools/text_tools.html",
 }
 
 
@@ -316,6 +325,25 @@ async def offline_page(request: Request):
         breadcrumbs=[("Home", "/"), ("Offline", "/offline")],
     )
     return templates.TemplateResponse(request=request, name="offline.html", context=ctx)
+
+
+@router.get("/sitemap.html", response_class=HTMLResponse)
+async def sitemap_html_page(request: Request):
+    catalog = get_tools_catalog()
+    exams = get_exams_data()
+    ctx = _base_context(
+        request,
+        title=f"HTML Sitemap — Complete Directory of All Tools & Exams | {settings.site_name}",
+        description=f"Browse all 34 client-side utility tools, 15 Indian competitive exam photo/signature resizers, categories, and legal pages on {settings.site_name}.",
+        canonical_path="/sitemap.html",
+        breadcrumbs=[("Home", "/"), ("HTML Sitemap", "/sitemap.html")],
+    )
+    ctx.update({
+        "categories": catalog.get("categories", []),
+        "tools": [t for t in catalog.get("tools", []) if not t.get("external")],
+        "exams": exams,
+    })
+    return templates.TemplateResponse(request=request, name="sitemap_html.html", context=ctx)
 
 
 @router.get("/{static_slug}", response_class=HTMLResponse)

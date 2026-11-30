@@ -1,0 +1,122 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm">
+    <div class="flex flex-wrap items-center justify-between gap-4 pb-4 border-b border-slate-100 dark:border-slate-800">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">🧾 GST Tax Invoice Maker with UPI QR Code</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">100% Free Client-Side GST Invoice Generator for Small Businesses, Freelancers &amp; Traders</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="invPrintBtn" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition">
+          🖨️ Print / Save PDF
+        </button>
+      </div>
+    </div>
+
+    <!-- Company Details and Client Details -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <!-- Seller Details -->
+      <div class="space-y-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <h3 class="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-400">Seller / Your Business</h3>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Company / Trade Name</label>
+          <input id="invMyCompany" type="text" value="ToolBharat Enterprises" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold" />
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">GSTIN</label>
+            <input id="invMyGst" type="text" placeholder="27AAAAA0000A1Z5" value="27AAAAA0000A1Z5" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono font-bold" />
+          </div>
+          <div>
+            <label class="block text-[11px] font-bold text-slate-500 mb-1">UPI ID for Payment</label>
+            <input id="invUpiId" type="text" placeholder="merchant@upi" value="merchant@upi" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold text-indigo-600" />
+          </div>
+        </div>
+      </div>
+
+      <!-- Buyer Details -->
+      <div class="space-y-3 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <div class="flex items-center justify-between">
+          <h3 class="text-xs font-black uppercase tracking-wider text-slate-600 dark:text-slate-400">Billed To / Buyer</h3>
+          <label class="flex items-center gap-1.5 text-xs font-bold text-indigo-600 dark:text-indigo-400 cursor-pointer">
+            <input type="checkbox" id="invIsInterstate" class="rounded text-indigo-600" />
+            <span>Inter-State (IGST)</span>
+          </label>
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Client Name / Business</label>
+          <input id="invClientName" type="text" placeholder="Acme Solutions Pvt Ltd" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-bold" />
+        </div>
+        <div>
+          <label class="block text-[11px] font-bold text-slate-500 mb-1">Client GSTIN (Optional)</label>
+          <input id="invClientGst" type="text" placeholder="Optional for B2C" class="w-full rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-1.5 text-xs font-mono font-bold" />
+        </div>
+      </div>
+    </div>
+
+    <!-- Items Table Header -->
+    <div class="mt-6">
+      <div class="grid grid-cols-12 gap-2 text-[11px] font-black uppercase tracking-wider text-slate-500 pb-2 border-b border-slate-200 dark:border-slate-800">
+        <div class="col-span-5">Item &amp; Description</div>
+        <div class="col-span-2">HSN / SAC</div>
+        <div class="col-span-1 text-center">Qty</div>
+        <div class="col-span-2">Rate (₹)</div>
+        <div class="col-span-1">GST %</div>
+        <div class="col-span-1 text-center">Action</div>
+      </div>
+
+      <!-- Items List -->
+      <div id="invItemsContainer" class="space-y-1"></div>
+
+      <button type="button" id="invAddItemBtn" class="mt-3 inline-flex items-center gap-1.5 text-xs font-extrabold text-indigo-600 hover:text-indigo-500 dark:text-indigo-400">
+        ➕ Add Line Item
+      </button>
+    </div>
+
+    <!-- Summary & QR Section -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6 pt-6 border-t border-slate-100 dark:border-slate-800 items-end">
+      <!-- UPI QR Code for instant payment -->
+      <div class="flex items-center gap-4 p-4 rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950">
+        <div id="invQrCode" class="w-[100px] h-[100px] bg-white p-1 rounded-lg flex items-center justify-center border border-slate-200"></div>
+        <div class="text-xs space-y-1">
+          <p class="font-extrabold text-slate-900 dark:text-white">Scan &amp; Pay via UPI</p>
+          <p class="text-[11px] text-slate-500">GPay, PhonePe, Paytm, BHIM</p>
+          <p class="text-[10px] text-slate-400">Dynamic QR generated with exact invoice total.</p>
+        </div>
+      </div>
+
+      <!-- Totals Summary -->
+      <div class="space-y-2 text-xs">
+        <div class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-400">
+          <span>Taxable Subtotal:</span>
+          <span id="invSubtotal" class="font-mono">₹ 0.00</span>
+        </div>
+        <div id="invCgstRow" class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-400">
+          <span>CGST:</span>
+          <span id="invCgst" class="font-mono">₹ 0.00</span>
+        </div>
+        <div id="invSgstRow" class="flex justify-between py-1 border-b border-slate-100 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-400">
+          <span>SGST:</span>
+          <span id="invSgst" class="font-mono">₹ 0.00</span>
+        </div>
+        <div id="invIgstRow" class="hidden flex justify-between py-1 border-b border-slate-100 dark:border-slate-800 font-bold text-slate-600 dark:text-slate-400">
+          <span>IGST:</span>
+          <span id="invIgst" class="font-mono">₹ 0.00</span>
+        </div>
+        <div class="flex justify-between py-2 text-sm sm:text-base font-black text-slate-900 dark:text-white border-t-2 border-slate-900 dark:border-slate-100">
+          <span>Invoice Total:</span>
+          <span id="invGrandTotal" class="text-indigo-600 dark:text-indigo-400 font-mono">₹ 0.00</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"></script>
+<script type="module" src="/static/js/tools/gst_invoice.js"></script>
+{% endblock %}

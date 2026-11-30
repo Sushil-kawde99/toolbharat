@@ -1,0 +1,71 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm">
+    <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+      <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">👁️ Image to Text (OCR) - English, Marathi &amp; Hindi</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Extract text from photos, documents &amp; screenshots client-side via Tesseract.js</p>
+    </div>
+
+    <!-- Upload & Options -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+      <div class="p-6 rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-center flex flex-col items-center justify-center">
+        <img id="ocrPreview" alt="Image preview" class="hidden max-h-48 rounded-xl object-contain mb-3 border border-slate-200 dark:border-slate-800 shadow-sm" />
+        <div class="text-3xl mb-2">📷</div>
+        <p class="text-sm font-extrabold text-slate-900 dark:text-white">Upload Image / Document Photo</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Supports JPG, PNG, WEBP. Privacy: never uploaded to server.</p>
+        <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
+          <span>Choose Image File</span>
+          <input id="ocrFileInput" type="file" accept="image/png,image/jpeg,image/webp" class="hidden" />
+        </label>
+      </div>
+
+      <div class="space-y-4 flex flex-col justify-between">
+        <div class="space-y-3">
+          <div>
+            <label for="ocrLang" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1">
+              Select OCR Language
+            </label>
+            <select id="ocrLang" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-xs font-bold">
+              <option value="eng" selected>English</option>
+              <option value="mar">Marathi (मराठी)</option>
+              <option value="hin">Hindi (हिन्दी)</option>
+            </select>
+          </div>
+          <div id="ocrStatus" class="text-xs font-bold text-indigo-600 dark:text-indigo-400 min-h-[20px]">
+            Please select an image above.
+          </div>
+        </div>
+
+        <button type="button" id="ocrStartBtn" disabled class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-3 text-xs font-extrabold text-white shadow-md transition disabled:opacity-40">
+          🔍 Extract Text from Image
+        </button>
+      </div>
+    </div>
+
+    <!-- Output Box -->
+    <div class="mt-6 space-y-3">
+      <div class="flex items-center justify-between">
+        <label for="ocrOutput" class="text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+          Recognized OCR Text
+        </label>
+        <div class="flex items-center gap-3">
+          <button type="button" id="ocrCopyBtn" class="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-600">
+            📋 Copy Text
+          </button>
+          <button type="button" id="ocrDownloadBtn" class="text-xs font-bold text-slate-600 dark:text-slate-400 hover:text-indigo-600">
+            💾 Download .TXT
+          </button>
+        </div>
+      </div>
+      <textarea id="ocrOutput" rows="8" placeholder="Extracted text will appear here after clicking 'Extract Text'..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 p-4 text-sm font-sans text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/tesseract.js@5.1.0/dist/tesseract.min.js"></script>
+<script type="module" src="/static/js/tools/image_ocr.js"></script>
+{% endblock %}

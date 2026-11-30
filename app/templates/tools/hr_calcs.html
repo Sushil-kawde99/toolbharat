@@ -1,0 +1,103 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm">
+    <div class="pb-4 border-b border-slate-100 dark:border-slate-800">
+      <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">💼 Indian HR &amp; Employee Salary Calculators</h2>
+      <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">HRA Exemption Under Sec 10(13A), Gratuity Act 1972 &amp; Notice Period Buyout</p>
+    </div>
+
+    <!-- Tabs Nav -->
+    <div class="flex border-b border-slate-200 dark:border-slate-800 mt-4 text-xs font-black">
+      <button type="button" data-tab="tabHra" class="hr-tab-btn py-3 px-4 border-b-2 border-indigo-600 text-indigo-600 dark:text-indigo-400">
+        🏠 HRA Exemption (Sec 10(13A))
+      </button>
+      <button type="button" data-tab="tabGratuity" class="hr-tab-btn py-3 px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+        🎖️ Gratuity Calculator
+      </button>
+      <button type="button" data-tab="tabNotice" class="hr-tab-btn py-3 px-4 border-b-2 border-transparent text-slate-500 hover:text-slate-800 dark:hover:text-slate-200">
+        📅 Notice Period Buyout
+      </button>
+    </div>
+
+    <!-- Tab 1: HRA Exemption -->
+    <div id="tabHra" class="hr-panel space-y-4 pt-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Basic Salary + DA (Annual / ₹)</label>
+          <input id="hraBasic" type="number" value="600000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">HRA Received from Employer (Annual / ₹)</label>
+          <input id="hraReceived" type="number" value="240000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Actual Rent Paid (Annual / ₹)</label>
+          <input id="hraRent" type="number" value="180000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+        </div>
+        <div class="flex items-center pt-5">
+          <label class="flex items-center gap-2 text-xs font-bold text-slate-800 dark:text-slate-200 cursor-pointer">
+            <input type="checkbox" id="hraMetro" class="rounded text-indigo-600" />
+            <span>Living in Metro City (Mumbai, Delhi, Kolkata, Chennai - 50% Basic)</span>
+          </label>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center">
+        <div>
+          <span class="block text-[11px] font-bold text-emerald-600 dark:text-emerald-400 uppercase">HRA Tax Exempt Amount</span>
+          <span id="hraExempt" class="text-xl font-black text-emerald-700 dark:text-emerald-300">₹ 0</span>
+        </div>
+        <div>
+          <span class="block text-[11px] font-bold text-rose-500 uppercase">Taxable HRA Amount</span>
+          <span id="hraTaxable" class="text-xl font-black text-rose-600 dark:text-rose-400">₹ 0</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Tab 2: Gratuity -->
+    <div id="tabGratuity" class="hr-panel hidden space-y-4 pt-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Last Drawn Monthly Basic + DA (₹)</label>
+          <input id="gratBasic" type="number" value="50000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Total Years of Continuous Service</label>
+          <input id="gratTenure" type="number" min="5" value="7" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[11px] font-bold text-slate-500 uppercase">Total Gratuity Payable (15 * Basic * Tenure / 26)</span>
+        <span id="gratResult" class="text-2xl font-black text-indigo-600 dark:text-indigo-400">₹ 0</span>
+        <p class="text-[10px] text-slate-400 mt-1">Note: Minimum 5 years of continuous service required. Tax-free ceiling up to ₹20,00,000.</p>
+      </div>
+    </div>
+
+    <!-- Tab 3: Notice Period -->
+    <div id="tabNotice" class="hr-panel hidden space-y-4 pt-6">
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Monthly Gross Salary (₹)</label>
+          <input id="npGross" type="number" value="60000" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+        </div>
+        <div>
+          <label class="block text-xs font-bold text-slate-700 dark:text-slate-300 mb-1">Unserved Notice Period (in Days)</label>
+          <input id="npDays" type="number" value="30" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-3 py-2 text-sm font-bold" />
+        </div>
+      </div>
+
+      <div class="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[11px] font-bold text-slate-500 uppercase">Notice Period Buyout Amount</span>
+        <span id="npResult" class="text-2xl font-black text-rose-600 dark:text-rose-400">₹ 0</span>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/hr_calcs.js"></script>
+{% endblock %}

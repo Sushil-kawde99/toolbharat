@@ -614,5 +614,272 @@
       "pdf-editor",
       "compress-pdf"
     ]
+  },
+  "kruti-dev-converter": {
+    "steps": [
+      "Paste your legacy Kruti Dev 010 font text or Unicode Devanagari text into the left input box.",
+      "Click 'Convert to Unicode' to convert into standard Marathi / Hindi Unicode (Mangal font).",
+      "Or click 'Convert to Kruti Dev 010' to reverse convert Unicode text for legacy desktop software.",
+      "Click 'Copy Output' to use the converted text in Govt portals, WhatsApp, Word, or PageMaker."
+    ],
+    "article_paragraphs": [
+      "Thousands of government typists, court clerks, and competitive exam aspirants across Maharashtra and India prepare daily using the traditional Remington layout with Kruti Dev 010 or Chanakya fonts. When preparing notices, affidavits, application letters, or examination projects in desktop applications like Adobe PageMaker or CorelDraw, legacy font encodings are still widely used. However, modern government websites, MPSC online portals, court e-filing systems, and mobile messaging apps like WhatsApp demand standard Unicode Devanagari (Mangal font).",
+      "If you copy raw Kruti Dev text directly into modern web browsers or official government admission portals, it appears as illegible gibberish characters such as 'Hkkjr' instead of the Marathi / Hindi word 'भारत'. Manually re-typing long paragraphs, government circulars, legal petitions, or historical documents wastes valuable hours and introduces unnecessary typing errors.",
+      "ToolBharat's Kruti Dev 010 to Unicode Converter solves this problem instantly and 100% free of charge right inside your web browser. Our client-side conversion engine accurately maps all complex conjuncts (जोडाक्षरे), pre-fixed 'ि' matras (ह्रस्व वेलांटी), reph characters ('र्'), halant modifiers, half-letters, and numerals without uploading your confidential legal drafts or office correspondence to external servers.",
+      "The tool also supports bidirectional conversion: paste Unicode Marathi or Hindi text and convert it backwards into Kruti Dev 010 font codes ready for legacy printing presses, flex banner design, or GCC-TBC typing practice software.",
+      "In Maharashtra, government circulars issued by the General Administration Department (GAD) recommend the use of Unicode fonts for all official inter-departmental communications and public notices. Typists who have mastered the Remington keyboard layout can continue typing in their preferred Kruti Dev environment and simply use this tool to transform their text for official e-tendering portals, Mahaswayam, or MahaDBT scholarship applications.",
+      "Whether you are preparing for Maharashtra GCC-TBC 30/40 WPM examinations, District Court clerk typist exams, Talathi Bharti documentation, or government department circulars, this fast, client-side utility ensures seamless Marathi and Hindi font interoperability on mobile phones and desktop computers."
+    ],
+    "faqs": [
+      {
+        "q": "Why does Kruti Dev text look like English symbols on mobile phones?",
+        "a": "Kruti Dev 010 is an ASCII font that re-maps English keyboard characters to Devanagari shapes. Without the Kruti Dev font file installed, devices display raw Latin letters. Converting to Unicode makes Marathi and Hindi readable on all phones and portals without installing any fonts."
+      },
+      {
+        "q": "Does this tool support bidirectional Kruti Dev and Unicode conversion?",
+        "a": "Yes. You can convert Kruti Dev 010 to Unicode Devanagari, and also reverse convert Unicode Marathi/Hindi text back into Kruti Dev font codes for legacy software like PageMaker."
+      }
+    ],
+    "related": [
+      "typing-test",
+      "word-counter",
+      "pdf-to-text",
+      "image-to-text"
+    ]
+  },
+  "number-to-words": {
+    "steps": [
+      "Enter any financial amount in numbers or digits (e.g., 154500.50).",
+      "The tool instantly converts the number into Indian numbering format (Lakhs & Crores).",
+      "Review the formal Sentence Case cheque format with Rupees and Paise Only.",
+      "Copy the text in one click for Bank Cheques, Invoices, Receipts, or Accounting entries."
+    ],
+    "article_paragraphs": [
+      "Writing cheques, issuing GST tax invoices, preparing promissory notes, and filling bank deposit or RTGS/NEFT slips requires writing exact currency amounts in words. In India, financial institutions and banks strictly follow the Indian Numbering System—using Lakhs (1,00,00,000) and Crores (1,00,00,000)—rather than Western Millions and Billions.",
+      "A minor spelling mistake or discrepancy between figures and words on a bank cheque can result in cheque dishonor under the Negotiable Instruments Act, bank penalty charges, and delayed business transactions. Section 18 of the Negotiable Instruments Act states that if there is a discrepancy between the amount expressed in words and figures, the amount stated in words shall be the amount undertaken or ordered to be paid. Having an instant, reliable number-to-words converter prevents expensive clerical errors.",
+      "ToolBharat's Number to Words & Indian Rupees Converter provides instant, client-side conversion with dedicated cheque writing formatting. Type any numerical figure, and our engine automatically outputs the official format: 'One Lakh Fifty-Four Thousand Five Hundred Rupees and Fifty Paise Only'.",
+      "We also generate an official UPPERCASE format specifically required on corporate invoices, rent receipts, legal contracts, and statutory compliance vouchers. The tool accurately handles decimals up to two decimal places (paise) and supports numbers well into hundreds of Crores.",
+      "Under the Reserve Bank of India's Cheque Truncation System (CTS-2010), high-resolution scanners capture cheque images during clearing. Clear, standardized wording without overwriting or corrections ensures swift clearing through national clearing houses.",
+      "Because calculations occur completely inside your device browser using lightweight JavaScript, your financial figures, salary payouts, and transaction values remain completely private without tracking or network latency. Bookmark this tool for smooth daily banking and accounting workflows across India.",
+      "For chartered accountants and tax consultants filing audit reports, having accurate words representations for high-value tax audit transactions, TDS certificates, and advance tax challans avoids notices from the Central Board of Direct Taxes (CBDT). Our converter provides exact, verifiable currency conversions compliant with the Indian Currency Act."
+    ],
+    "faqs": [
+      {
+        "q": "Does this converter use the Indian numbering system or Western millions?",
+        "a": "It strictly uses the official Indian numbering system with Lakhs, Crores, and Arab, matching RBI banking standards and Indian accounting practices."
+      },
+      {
+        "q": "Can I convert paise and decimal amounts for cheque writing?",
+        "a": "Yes. Decimal values are accurately converted into 'Rupees and [X] Paise Only', perfectly suited for cheque leaves and payment vouchers."
+      }
+    ],
+    "related": [
+      "gst-invoice-generator",
+      "gst-calculator",
+      "emi-calculator",
+      "sip-calculator"
+    ]
+  },
+  "typing-test": {
+    "steps": [
+      "Choose your test language (English, Marathi, or Hindi) and test duration (1, 2, or 5 minutes).",
+      "Click 'Start Test' and begin typing the displayed passage inside the input box.",
+      "Watch your live WPM speed, accuracy percentage, and timer update in real-time.",
+      "Review your performance scorecard with Net WPM, Gross WPM, and error breakdown."
+    ],
+    "article_paragraphs": [
+      "Computer typing proficiency is an essential requirement for government employment in India, particularly across state and central recruitment boards. In Maharashtra, qualifying in the Maharashtra State Council of Examination (MSCE) GCC-TBC (Government Commercial Certificate in Computer Typing Basic Course) at 30 WPM or 40 WPM in Marathi, English, or Hindi is mandatory for Clerk Typist positions in MPSC, District Courts, Talathi, Zilla Parishad, and Mantralaya recruitment.",
+      "Similarly, central examinations conducted by the Staff Selection Commission (SSC CHSL, SSC CGL), Railway Recruitment Boards (RRB NTPC), and High Courts require candidates to clear rigorous speed tests with stringent accuracy thresholds (typically 95% or higher). In SSC CHSL, for instance, candidates must maintain a minimum speed of 35 words per minute in English or 30 words per minute in Hindi, corresponding to 10,500 key depressions per hour.",
+      "ToolBharat's Online Typing Speed Test is built specifically for Indian students and exam aspirants. It features official examination-style passages in English, Marathi (Devanagari), and Hindi with real-time feedback. As you type, correct characters light up in green while incorrect strokes are highlighted in red with an error counter.",
+      "Our scoring algorithm calculates both Gross Words Per Minute and Net Words Per Minute by deducting errors according to standard government evaluation criteria. The test includes flexible 1-minute, 2-minute, and 5-minute timed sessions so you can build stamina and rhythm gradually.",
+      "Regular keyboard practice using correct finger positioning on the home row (ASDF JKL;) reduces typographical errors and hand fatigue. By testing yourself daily against standard administrative passages, you can track incremental improvements in speed and eliminate excessive backspacing before your scheduled exam date.",
+      "Because the entire engine runs offline client-side inside your browser, there are zero interruptions, zero registration paywalls, and ultra-low latency response on budget laptops and mobile keyboards. Practice daily to conquer your typing exam goals with total confidence."
+    ],
+    "faqs": [
+      {
+        "q": "What is the speed requirement for GCC-TBC and government exams in Maharashtra?",
+        "a": "For GCC-TBC, the primary benchmarks are 30 WPM (English/Marathi/Hindi) and 40 WPM (English). Candidates must maintain at least 95% accuracy to qualify."
+      },
+      {
+        "q": "How is Net WPM calculated on ToolBharat?",
+        "a": "Net WPM is calculated as Gross WPM minus (Errors / Elapsed Minutes). This formula matches official government typing evaluation standards."
+      }
+    ],
+    "related": [
+      "kruti-dev-converter",
+      "word-counter",
+      "pdf-to-text",
+      "ats-resume-checker"
+    ]
+  },
+  "gst-invoice-generator": {
+    "steps": [
+      "Enter your business name, GSTIN, and UPI ID (PhonePe/GPay/Paytm) for payment.",
+      "Enter client details and check 'Inter-State' if billing outside your home state.",
+      "Add invoice line items with Description, HSN/SAC code, Quantity, Rate, and GST %.",
+      "The tool auto-calculates CGST/SGST or IGST and creates a scannable UPI QR code to print or save as PDF."
+    ],
+    "article_paragraphs": [
+      "Small business owners, freelance professionals, consultants, and traders in India need to generate compliant GST tax invoices for clients without paying expensive monthly subscriptions for heavy ERP or accounting software. Under the Goods and Services Tax framework, an invoice must clearly specify the supplier's GSTIN, invoice number, date, HSN/SAC codes, taxable value, and appropriate tax heads in accordance with Rule 46 of the CGST Rules, 2017.",
+      "For sales within the same state (intra-state transactions), GST must be split equally between Central GST (CGST) and State GST (SGST). For sales to clients in another state (inter-state transactions), Integrated GST (IGST) applies at the full rate. Calculating these tax splits manually on multiple line items often leads to rounding errors, incorrect GSTR-1 filings, and customer disputes.",
+      "ToolBharat's GST Tax Invoice Maker with UPI QR Code simplifies this entire process into a single, intuitive interface that runs 100% locally in your web browser. You can customize line items across standard GST slabs (0%, 5%, 12%, 18%, and 28%) with automatic tax calculations.",
+      "A unique feature of this tool is the built-in dynamic UPI QR Code generator. By simply entering your UPI ID (VPA), the system embeds an official payment QR code directly onto the printed invoice with the exact invoice total pre-configured. Your clients can simply scan the QR code using Google Pay, PhonePe, Paytm, or BHIM to pay instantly.",
+      "Furthermore, providing accurate HSN (Harmonized System of Nomenclature) and SAC (Services Accounting Code) classifications ensures smooth Input Tax Credit (ITC) claiming for your registered business buyers. Clear invoices strengthen vendor trust and accelerate cash flow realization.",
+      "Click 'Print / Save PDF' to print physical copies or export clean digital PDF invoices directly to your device. No financial records or client details are ever sent to external servers, protecting your business confidentiality completely.",
+      "Generating clear, itemized GST tax invoices is also critical for e-way bill generation on the official NIC portal whenever the consignment value exceeds the statutory threshold limit of 50,000 Rupees. Ensuring that tax rate percentages, HSN codes, and taxable amounts tally perfectly protects small vendors against penalty notices during GST audits."
+    ],
+    "faqs": [
+      {
+        "q": "When does CGST + SGST apply versus IGST?",
+        "a": "When the seller and buyer are in the same Indian state, CGST and SGST apply (tax split 50:50). When the buyer is in a different state, IGST applies at the full GST rate."
+      },
+      {
+        "q": "Does the printed invoice include a working UPI payment QR code?",
+        "a": "Yes. The generated QR code embeds your UPI ID and the exact invoice balance so customers can scan and pay seamlessly from any Indian UPI app."
+      }
+    ],
+    "related": [
+      "number-to-words",
+      "gst-calculator",
+      "ctc-inhand-salary",
+      "income-tax-calculator"
+    ]
+  },
+  "hr-calculators": {
+    "steps": [
+      "Select your desired calculator tab: HRA Tax Exemption, Gratuity, or Notice Period Buyout.",
+      "Enter your salary components: Basic Pay + DA, HRA received, rent paid, and city type.",
+      "The tool calculates your exact tax-exempt HRA amount under Section 10(13A).",
+      "Switch tabs to compute statutory gratuity or notice period buyout in one click."
+    ],
+    "article_paragraphs": [
+      "Navigating Indian employment compensation, tax exemptions, and retirement benefits requires understanding statutory labor laws and Income Tax Act provisions. Salaried employees frequently struggle to determine their tax-exempt House Rent Allowance (HRA), expected gratuity payouts upon resignation, or unserved notice period buyout deductions.",
+      "Under Section 10(13A) of the Income Tax Act, 1961 read with Rule 2A of the Income Tax Rules, HRA exemption is calculated as the minimum of three statutory conditions: 1) Actual HRA received from the employer; 2) Rent paid minus 10% of (Basic Salary + DA); or 3) 50% of Basic Salary for metro cities (Mumbai, Delhi, Kolkata, Chennai) or 40% for non-metro cities. Computing this manually often causes employees to under-claim tax exemptions during annual declaration submissions.",
+      "Similarly, the Payment of Gratuity Act, 1972 mandates that employees who complete 5 or more continuous years of service with an organization are entitled to gratuity upon separation. The statutory formula is: (15 * Last Drawn Basic Pay * Completed Years of Service) / 26, subject to a tax-free ceiling of ₹20 Lakhs.",
+      "For employees switching companies before serving their full contract notice period, notice period buyout calculations are necessary to estimate deductions from final settlement cheques. By dividing monthly gross compensation by 30 calendar days, the tool estimates the exact shortfall amount payable to the former employer.",
+      "ToolBharat's HR & Employee Calculators bundle all these critical formulas into a single, responsive dashboard. Whether you are negotiating a new job offer, planning tax deductions under the Old Tax Regime, or preparing for job resignation, you can calculate accurate numbers within seconds.",
+      "All calculations are computed locally in your browser memory without collecting phone numbers, salary data, or company names, ensuring 100% privacy for salaried professionals across India.",
+      "Employees who live in rented accommodation but do not receive explicit House Rent Allowance from their employers can also claim tax deductions on rent paid under Section 80GG of the Income Tax Act up to 5,000 Rupees per month. Using this calculator helps salaried individuals compare whether claiming HRA under the Old Regime or opting for the lower slab rates under the New Tax Regime delivers maximum net annual tax savings."
+    ],
+    "faqs": [
+      {
+        "q": "Is HRA exemption available under the New Tax Regime?",
+        "a": "No. HRA exemption under Section 10(13A) is only available under the Old Tax Regime. The New Tax Regime offers lower slab rates without HRA or 80C deductions."
+      },
+      {
+        "q": "What is the minimum service period required to be eligible for Gratuity?",
+        "a": "Under the Payment of Gratuity Act 1972, an employee must have completed a minimum of 5 years of continuous service with the organization to be eligible."
+      }
+    ],
+    "related": [
+      "ctc-inhand-salary",
+      "income-tax-calculator",
+      "number-to-words",
+      "ats-resume-checker"
+    ]
+  },
+  "pdf-to-text": {
+    "steps": [
+      "Choose any PDF document from your phone or PC to extract text locally via PDF.js.",
+      "Review the extracted selectable text across all pages in the text editor.",
+      "Click 'Download as Word (.doc)' or 'Download as Text (.txt)' to save your document.",
+      "Or type/paste text directly and click 'Convert Text to PDF' to create a fresh multi-page PDF."
+    ],
+    "article_paragraphs": [
+      "PDFs are ideal for preserving document formatting, but extracting and editing text from them for reports, research papers, legal petitions, and study notes can be frustrating. Many commercial online conversion websites require users to upload documents to external cloud servers, wait in processing queues, and pay subscription fees to download converted files.",
+      "For students, government job applicants, researchers, and office workers handling confidential documents like affidavits, medical certificates, and salary slips, cloud uploads present serious privacy risks.",
+      "ToolBharat's PDF to Word / Text & Text to PDF utility operates 100% client-side inside your web browser. Powered by Mozilla's PDF.js and pdf-lib, the tool extracts raw text streams directly from your PDF inside local device memory without sending a single byte across the internet.",
+      "You can export the extracted contents directly into Microsoft Word format (.doc) with layout paragraphs preserved, or download as a lightweight plain text (.txt) file for note-taking and coding workflows.",
+      "When working on university research papers, thesis references, or competitive exam notes, extracting text from multiple multi-page government reports or reference manuals allows students to summarize critical passages quickly in word processors without tedious re-typing. The extracted Word document opens cleanly in Microsoft Office, LibreOffice, and Google Docs.",
+      "The tool also features a robust reverse mode: type or paste any notes, circulars, or essays and convert them into a structured multi-page PDF document with automatic line wrapping, standard A4 margins, and crisp vector typography. It is the ultimate free, private document conversion solution for users across India.",
+      "Preserving unicode text characters and Devanagari fonts is a common challenge when extracting paragraphs from regional Marathi and Hindi circulars. ToolBharat parses underlying font encodings directly via PDF.js, making it simple to extract official notices, question papers, and government gazettes into editable text ready for further analysis.",
+      "Whether converting academic question papers, contracts, or university certificates, client-side extraction guarantees your personal documents remain 100% private and protected on your device."
+    ],
+    "faqs": [
+      {
+        "q": "Can this tool extract text from scanned image PDFs?",
+        "a": "If your PDF consists of selectable digital text, it extracts text immediately. For flat image scans without a text layer, use our free client-side Image to Text (OCR) tool."
+      },
+      {
+        "q": "Are my confidential PDF documents safe from third-party storage?",
+        "a": "Yes. 100% of the extraction and conversion logic runs inside your browser using client-side JavaScript. Files never touch any remote server."
+      }
+    ],
+    "related": [
+      "pdf-editor",
+      "merge-pdf",
+      "image-to-text",
+      "word-counter"
+    ]
+  },
+  "image-to-text": {
+    "steps": [
+      "Select any photo, document scan, or screenshot from your mobile gallery or computer.",
+      "Choose your preferred recognition language: English, Marathi (मराठी), or Hindi (हिन्दी).",
+      "Click 'Extract Text from Image' to run client-side OCR powered by Tesseract.js.",
+      "Copy the recognized text or download it as a .TXT file for your records."
+    ],
+    "article_paragraphs": [
+      "Extracting text from printed book pages, college notes, newspaper clippings, government notices, receipts, and identity documents manually by re-typing is tedious and time-consuming. Optical Character Recognition (OCR) technology automates this by recognizing printed characters from image pixels and converting them into editable, searchable digital text.",
+      "While many online OCR tools exist, almost all of them require uploading sensitive image scans to foreign servers, restrict daily file quotas, or fail completely when processing regional Indian scripts like Devanagari (Marathi and Hindi).",
+      "ToolBharat brings high-performance, client-side OCR directly to Indian users using Tesseract.js 5.1.0 running locally in WebAssembly. You can upload JPG, PNG, or WEBP images and extract text in English, Marathi, or Hindi directly on your device without server communication.",
+      "Our OCR engine provides instant confidence scoring so you can verify the accuracy of recognized text before copying or saving. It works exceptionally well on clean document scans, book chapters, typed circulars, and business receipts.",
+      "For college students transcribing library textbook passages for academic seminar presentations or office assistants digitizing physical circulars and newspaper clippings, client-side OCR saves hours of labor while keeping proprietary drafts private.",
+      "Whether you are digitizing Marathi literature, extracting references from academic textbooks, or transcribing printed notices for exam preparation, this ₹0 client-side tool delivers total privacy and convenience on both mobile phones and desktop computers.",
+      "When preparing study material or research documentation from old printed journals or rare library archives, scanning at 300 DPI and ensuring uniform lighting dramatically increases OCR accuracy. Tesseract WebAssembly engine extracts Devanagari conjuncts and complex Indian typography locally, giving you clean text without recurring API costs.",
+      "Our offline WebAssembly OCR engine eliminates expensive third-party vision API fees, making high-quality optical character recognition universally accessible for students, researchers, and small businesses throughout India.",
+      "Enjoy unlimited, private image text recognition on your smartphone or computer with zero installation and complete data security."
+    ],
+    "faqs": [
+      {
+        "q": "Which languages are supported by ToolBharat's client-side OCR?",
+        "a": "The OCR engine supports English, Marathi (मराठी), and Hindi (हिन्दी) Devanagari scripts with local language training models."
+      },
+      {
+        "q": "How can I get the best recognition accuracy from photos?",
+        "a": "Ensure good lighting, avoid heavy shadows or blurred angles, and crop closely to the printed text region before initiating OCR."
+      }
+    ],
+    "related": [
+      "pdf-to-text",
+      "kruti-dev-converter",
+      "word-counter",
+      "image-converter"
+    ]
+  },
+  "word-counter": {
+    "steps": [
+      "Type or paste your text, essay, article, or statement into the editor.",
+      "Instantly view real-time metrics: Words, Characters (with & without spaces), Sentences, and Paragraphs.",
+      "Check estimated Reading Time and Speaking Time for presentations and speeches.",
+      "Use one-click formatting buttons to convert to UPPERCASE, lowercase, Title Case, or Kebab-slug."
+    ],
+    "article_paragraphs": [
+      "Writing within strict word and character limits is a daily necessity for Indian students, researchers, content writers, job seekers, and digital marketers. College application statements of purpose (SOP), competitive exam essay sections, scholarship applications on MahaDBT, job portal cover letters, and social media captions all enforce strict length constraints.",
+      "Exceeding allowed character counts can result in submission errors or truncated text, while writing too few words can weaken application scores. Additionally, writers frequently need to standardize text formatting—such as converting headlines into Title Case or creating clean kebab-case URL slugs.",
+      "ToolBharat's Word Counter & Text Case Converter provides instantaneous, real-time linguistic analysis as you type. Our responsive counter tracks total words, characters with spaces, characters without spaces, sentences, paragraphs, and estimated reading time based on standard 200 words-per-minute comprehension speeds.",
+      "The tool also features a suite of one-click text transformers: convert raw copy into UPPERCASE, lowercase, Title Case (capitalizing every word), Sentence case, or URL slugs with hyphens. A 'Clean Extra Spaces' button instantly strips multiple spaces and tabs.",
+      "For civil service candidates writing 1,000 to 1,200-word essays for UPSC or MPSC descriptive papers, practicing timed writing with exact word counts helps calibrate thought pacing and prevents penalty marks for exceeding allocated answer sheet margins.",
+      "Everything happens instantaneously in your browser memory without storing or logging your writing, providing complete confidentiality for personal essays, academic thesis drafts, and commercial copy.",
+      "Content creators, YouTube scriptwriters, and digital journalists frequently rely on character and word limits to optimize headlines for Google SERP snippets (55-60 characters) and meta descriptions (150-160 characters). By testing drafts directly in this counter, writers ensure maximum search visibility and high click-through rates.",
+      "From competitive examination essays to corporate project proposals, maintaining precise paragraph and character discipline ensures professional presentation and optimal readability across all media.",
+      "Bookmark this free utility to quickly format text, clean multiple spaces, and verify sentence counts before submitting any important online application."
+    ],
+    "faqs": [
+      {
+        "q": "How is reading time calculated?",
+        "a": "Reading time is calculated based on the average adult reading speed of 200 words per minute, rounded to the nearest minute."
+      },
+      {
+        "q": "Can I format text into Title Case or create URL slugs?",
+        "a": "Yes. Quick action buttons let you convert text into UPPERCASE, lowercase, Title Case, Sentence case, or URL-friendly kebab-case slugs in one click."
+      }
+    ],
+    "related": [
+      "typing-test",
+      "kruti-dev-converter",
+      "pdf-to-text",
+      "ats-resume-checker"
+    ]
   }
 }

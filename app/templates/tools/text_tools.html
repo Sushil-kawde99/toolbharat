@@ -1,0 +1,69 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-7 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">📝 Word Counter &amp; Text Case Converter</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Real-time Words, Characters, Sentences, Reading Time &amp; Case Formatter</p>
+      </div>
+
+      <div class="flex items-center gap-2">
+        <button type="button" id="wtCopyBtn" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2 text-xs font-extrabold text-white shadow-sm transition">
+          📋 Copy Text
+        </button>
+        <button type="button" id="wtClearBtn" class="rounded-xl border border-slate-300 dark:border-slate-700 px-3 py-2 text-xs font-bold text-slate-600 dark:text-slate-400 hover:bg-slate-100 dark:hover:bg-slate-800 transition">
+          Clear
+        </button>
+      </div>
+    </div>
+
+    <!-- Live Metrics Grid -->
+    <div class="grid grid-cols-2 sm:grid-cols-6 gap-3 my-4">
+      <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[10px] font-bold text-slate-400 uppercase">Words</span>
+        <span id="wtWords" class="text-xl font-black text-indigo-600 dark:text-indigo-400">0</span>
+      </div>
+      <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[10px] font-bold text-slate-400 uppercase">Characters</span>
+        <span id="wtChars" class="text-xl font-black text-slate-800 dark:text-slate-200">0</span>
+      </div>
+      <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[10px] font-bold text-slate-400 uppercase">No Spaces</span>
+        <span id="wtCharsNoSpace" class="text-xl font-black text-slate-800 dark:text-slate-200">0</span>
+      </div>
+      <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[10px] font-bold text-slate-400 uppercase">Sentences</span>
+        <span id="wtSentences" class="text-xl font-black text-slate-800 dark:text-slate-200">0</span>
+      </div>
+      <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[10px] font-bold text-slate-400 uppercase">Paragraphs</span>
+        <span id="wtParagraphs" class="text-xl font-black text-slate-800 dark:text-slate-200">0</span>
+      </div>
+      <div class="p-3 bg-slate-50 dark:bg-slate-950 rounded-xl border border-slate-200 dark:border-slate-800 text-center">
+        <span class="block text-[10px] font-bold text-slate-400 uppercase">Reading Time</span>
+        <span id="wtReadingTime" class="text-xl font-black text-emerald-600 dark:text-emerald-400">0 min</span>
+      </div>
+    </div>
+
+    <!-- Quick Format Buttons -->
+    <div class="flex flex-wrap items-center gap-2 mb-3">
+      <span class="text-xs font-bold text-slate-500">Transform:</span>
+      <button type="button" id="wtUpper" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">UPPERCASE</button>
+      <button type="button" id="wtLower" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">lowercase</button>
+      <button type="button" id="wtTitle" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Title Case</button>
+      <button type="button" id="wtSentence" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Sentence case</button>
+      <button type="button" id="wtSlug" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">kebab-slug</button>
+      <button type="button" id="wtCleanSpaces" class="px-2.5 py-1.5 rounded-lg border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 text-xs font-bold hover:bg-slate-100 dark:hover:bg-slate-800">Clean Extra Spaces</button>
+    </div>
+
+    <!-- Text Area -->
+    <textarea id="wtInput" rows="12" placeholder="Type or paste your text, essay, article, or statement here to analyze word count and format case..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-4 text-sm font-sans text-slate-900 dark:text-slate-100 focus:outline-none focus:ring-2 focus:ring-indigo-500"></textarea>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/text_tools.js"></script>
+{% endblock %}

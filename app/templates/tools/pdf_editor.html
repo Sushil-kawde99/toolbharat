@@ -4,9 +4,9 @@
 <div class="space-y-4">
   <div id="edDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-5 sm:p-7 text-center transition">
     <div class="text-3xl mb-1.5">✏️</div>
-    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop a PDF to Open Full Client-Side Overlay Editor</p>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Open PDF in Full Client-Side Editor</p>
     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
-      ℹ️ Honest Overlay Editor: add text, whiteout masks, signatures (Draw/Type/Upload), logos, highlights &amp; shapes cleanly on top of PDF pages.
+      🔍 <strong>Edit Existing Text &amp; Objects</strong> (in-place text replacement &amp; eraser) &bull; 🖤 Permanent Redaction &bull; ✍️ Signatures &bull; 100% Client-Side.
     </p>
     <label class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
       <span>Open PDF in Editor</span>
@@ -22,7 +22,10 @@
     <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3 space-y-2.5">
       <div class="flex flex-wrap items-center gap-1.5 text-xs">
         <button type="button" data-tool="select" class="ed-tool-btn rounded-lg border border-indigo-600 bg-indigo-600 text-white px-2.5 py-1.5 font-bold">🖱️ Select</button>
-        <button type="button" data-tool="text" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🔤 Text</button>
+        <button type="button" data-tool="edit_text" class="ed-tool-btn rounded-lg border border-indigo-300 dark:border-indigo-700 bg-indigo-50/50 dark:bg-indigo-950/40 text-indigo-700 dark:text-indigo-300 px-2.5 py-1.5 font-extrabold">🔍 Edit Existing Text</button>
+        <button type="button" data-tool="eraser" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🧹 Object Eraser</button>
+        <button type="button" data-tool="redact" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🖤 Redact</button>
+        <button type="button" data-tool="text" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🔤 Add Text</button>
         <button type="button" data-tool="whiteout" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">⬜ Whiteout</button>
         <button type="button" data-tool="signature" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">✍️ Signature</button>
         <button type="button" data-tool="highlight" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🖍️ Highlight</button>
@@ -32,6 +35,10 @@
         <button type="button" data-tool="rect" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">▭ Box</button>
         <button type="button" data-tool="circle" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">◯ Circle</button>
         <button type="button" data-tool="image" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🖼️ Logo/Img</button>
+        <button type="button" data-tool="find_replace" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">🔎 Find &amp; Replace</button>
+        <button type="button" data-tool="flatten" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">📄 Flatten Page</button>
+        <button type="button" data-tool="metadata" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">ℹ️ Metadata</button>
+        <button type="button" data-tool="ocr" class="ed-tool-btn rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1.5 font-bold">👁️ OCR Text</button>
       </div>
 
       <!-- Color, Undo/Redo, Zoom, Page Ops & Save -->
@@ -46,6 +53,7 @@
           <button type="button" id="edUndoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40">↶ Undo</button>
           <button type="button" id="edRedoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40">↷ Redo</button>
           <button type="button" id="edDeleteSelBtn" disabled class="rounded-lg border border-rose-300 text-rose-600 px-2.5 py-1 font-bold disabled:opacity-40">🗑️ Delete Selected</button>
+          <span id="edQualityBadge" class="hidden"></span>
         </div>
 
         <div class="flex flex-wrap items-center gap-1.5">
@@ -124,6 +132,77 @@
 
     <button type="button" id="edSigInsertBtn" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 text-xs font-extrabold text-white">
       Insert Signature onto Page
+    </button>
+  </div>
+</div>
+
+<!-- Find & Replace Modal -->
+<div id="edFindModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
+  <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-2xl space-y-4 text-xs">
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">🔎 Find &amp; Replace Across All Pages</h3>
+      <button type="button" id="edFindCloseBtn" class="text-sm font-bold text-slate-500">✕</button>
+    </div>
+    <div>
+      <label for="edFindQuery" class="block font-bold mb-1">Find Text</label>
+      <input id="edFindQuery" type="text" placeholder="Enter text to find..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="edReplaceWith" class="block font-bold mb-1">Replace With</label>
+      <input id="edReplaceWith" type="text" placeholder="Enter new replacement text..." class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+    <button type="button" id="edFindReplaceBtn" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 font-extrabold text-white">
+      Replace All Occurrences
+    </button>
+  </div>
+</div>
+
+<!-- Document Metadata Modal -->
+<div id="edMetaModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
+  <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-2xl space-y-3 text-xs">
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">ℹ️ PDF Document Metadata</h3>
+      <button type="button" id="edMetaCloseBtn" class="text-sm font-bold text-slate-500">✕</button>
+    </div>
+    <div>
+      <label for="edMetaTitle" class="block font-bold mb-1">Title</label>
+      <input id="edMetaTitle" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="edMetaAuthor" class="block font-bold mb-1">Author</label>
+      <input id="edMetaAuthor" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+    <div>
+      <label for="edMetaSubject" class="block font-bold mb-1">Subject</label>
+      <input id="edMetaSubject" type="text" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold" />
+    </div>
+    <button type="button" id="edMetaSaveBtn" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 py-2.5 font-extrabold text-white">
+      Save Metadata
+    </button>
+  </div>
+</div>
+
+<!-- OCR Modal -->
+<div id="edOcrModal" class="hidden fixed inset-0 z-50 flex items-center justify-center bg-slate-950/70 p-4">
+  <div class="w-full max-w-md rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 shadow-2xl space-y-3 text-xs">
+    <div class="flex items-center justify-between">
+      <h3 class="text-base font-extrabold text-slate-900 dark:text-white">👁️ Make Text Editable (Client-Side OCR)</h3>
+      <button type="button" id="edOcrCloseBtn" class="text-sm font-bold text-slate-500">✕</button>
+    </div>
+    <p class="text-slate-600 dark:text-slate-400">
+      If this page is a flat scanned image, Tesseract OCR recognizes English, Marathi, or Hindi text locally in your browser.
+    </p>
+    <div>
+      <label for="edOcrLang" class="block font-bold mb-1">Recognition Language</label>
+      <select id="edOcrLang" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
+        <option value="eng" selected>English</option>
+        <option value="mar">Marathi (मराठी)</option>
+        <option value="hin">Hindi (हिन्दी)</option>
+      </select>
+    </div>
+    <div id="edOcrStatus" class="font-bold text-indigo-600"></div>
+    <button type="button" id="edOcrStartBtn" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 font-extrabold text-white">
+      Start Client-Side OCR
     </button>
   </div>
 </div>

@@ -1,0 +1,63 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="space-y-6">
+  <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 shadow-sm">
+    <div class="flex items-center justify-between pb-4 border-b border-slate-100 dark:border-slate-800">
+      <div>
+        <h2 class="text-base sm:text-lg font-extrabold text-slate-900 dark:text-white">💰 Number to Words &amp; Indian Rupees Converter</h2>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mt-0.5">Supports Lakhs, Crores, Cheque Writing Format &amp; Bank Slip Verification</p>
+      </div>
+      <div id="nwDigitsOutput" class="text-sm sm:text-base font-extrabold text-indigo-600 dark:text-indigo-400">₹ 0.00</div>
+    </div>
+
+    <div class="mt-4 space-y-4">
+      <div>
+        <label for="nwInput" class="block text-xs font-bold uppercase tracking-wider text-slate-700 dark:text-slate-300 mb-1.5">
+          Enter Amount in Numbers (INR / ₹)
+        </label>
+        <div class="relative">
+          <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 font-bold text-sm">₹</span>
+          <input id="nwInput" type="number" step="0.01" min="0" placeholder="e.g. 154500.50" class="w-full pl-8 pr-4 py-3 rounded-xl border border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 text-base font-bold text-slate-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-indigo-500" />
+        </div>
+      </div>
+
+      <!-- Quick Preset Chips -->
+      <div class="flex flex-wrap items-center gap-1.5 text-xs font-bold">
+        <span class="text-slate-500">Quick Amounts:</span>
+        <button type="button" data-val="5000" class="nw-preset-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">₹5,000</button>
+        <button type="button" data-val="25000" class="nw-preset-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">₹25,000</button>
+        <button type="button" data-val="100000" class="nw-preset-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">₹1 Lakh</button>
+        <button type="button" data-val="500000" class="nw-preset-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">₹5 Lakh</button>
+        <button type="button" data-val="10000000" class="nw-preset-btn px-2.5 py-1 rounded-lg border border-slate-200 dark:border-slate-700 hover:bg-slate-100 dark:hover:bg-slate-800">₹1 Crore</button>
+      </div>
+
+      <!-- Results Grid -->
+      <div class="grid grid-cols-1 gap-4 pt-2">
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+              ✍️ Cheque Writing Format (Sentence Case)
+            </span>
+            <button type="button" id="nwCopyChequeBtn" class="text-xs font-extrabold text-indigo-600 dark:text-indigo-400 hover:underline">
+              📋 Copy Cheque Text
+            </button>
+          </div>
+          <textarea id="nwEnOutput" rows="2" readonly class="w-full bg-transparent border-0 p-0 text-sm font-bold text-slate-900 dark:text-white focus:ring-0 resize-none" placeholder="Amount in words will show here..."></textarea>
+        </div>
+
+        <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-1">
+          <span class="text-xs font-extrabold uppercase tracking-wider text-slate-700 dark:text-slate-300">
+            🔠 Official UPPERCASE Format (Invoices &amp; Receipts)
+          </span>
+          <textarea id="nwUpperOutput" rows="2" readonly class="w-full bg-transparent border-0 p-0 text-xs font-mono font-semibold text-slate-700 dark:text-slate-300 focus:ring-0 resize-none" placeholder="UPPERCASE WORDS"></textarea>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block scripts_extra %}
+<script type="module" src="/static/js/tools/num_to_words.js"></script>
+{% endblock %}
