@@ -17,3 +17,7 @@ services:
         value: ""
       - key: GOOGLE_SITE_VERIFICATION
         value: ""
+      - key: TURSO_DATABASE_URL
+        sync: false
+      - key: TURSO_AUTH_TOKEN
+        sync: false

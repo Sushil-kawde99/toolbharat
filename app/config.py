@@ -33,12 +33,18 @@ class Settings:
     contact_email: str = os.getenv("CONTACT_EMAIL", "support@toolbharat.in").strip()
     adsense_publisher_id: str = os.getenv("ADSENSE_PUBLISHER_ID", "").strip()
     google_site_verification: str = os.getenv("GOOGLE_SITE_VERIFICATION", "").strip()
+    turso_database_url: str = os.getenv("TURSO_DATABASE_URL", "").strip()
+    turso_auth_token: str = os.getenv("TURSO_AUTH_TOKEN", "").strip()
     debug: bool = os.getenv("DEBUG", "false").strip().lower() in {"1", "true", "yes", "on"}
     port: int = int(os.getenv("PORT", "8000"))
 
     @property
     def ads_enabled(self) -> bool:
         return self.adsense_publisher_id.startswith("ca-pub-")
+
+    @property
+    def turso_enabled(self) -> bool:
+        return bool(self.turso_database_url and self.turso_auth_token)
 
 
 settings = Settings()

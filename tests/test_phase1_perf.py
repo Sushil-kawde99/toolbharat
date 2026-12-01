@@ -34,7 +34,8 @@ def test_strict_security_headers_present() -> None:
     assert headers.get("x-content-type-options") == "nosniff"
     assert headers.get("referrer-policy") == "strict-origin-when-cross-origin"
     assert headers.get("x-frame-options") == "SAMEORIGIN"
-    assert "camera=()" in headers.get("permissions-policy", "")
+    assert "camera=(self)" in headers.get("permissions-policy", "")
+    assert "microphone=()" in headers.get("permissions-policy", "")
 
     csp = headers.get("content-security-policy", "")
     assert "default-src 'self'" in csp

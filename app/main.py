@@ -40,7 +40,7 @@ class SecurityHeadersMiddleware:
                 headers["X-Content-Type-Options"] = "nosniff"
                 headers["Referrer-Policy"] = "strict-origin-when-cross-origin"
                 headers["X-Frame-Options"] = "SAMEORIGIN"
-                headers["Permissions-Policy"] = "camera=(), microphone=(), geolocation=()"
+                headers["Permissions-Policy"] = "camera=(self), microphone=(), geolocation=()"
 
                 csp_directives = [
                     "default-src 'self'",
@@ -119,6 +119,7 @@ async def health_check():
         "site": settings.site_name,
         "client_side_privacy": True,
         "ads_enabled": settings.ads_enabled,
+        "turso_configured": settings.turso_enabled,
         "jobs_portal": settings.jobs_portal_url,
     }
 

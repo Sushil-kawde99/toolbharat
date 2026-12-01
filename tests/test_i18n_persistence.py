@@ -124,3 +124,20 @@ def test_active_navigation_tab_highlighted_per_route() -> None:
         assert "bg-indigo-600 text-white" in body
         assert "Active</span>" in body
 
+
+def test_passport_photo_studio_camera_pdf_and_turso_config() -> None:
+    status, headers, body = _asgi_get_sync("/image-tools/passport-photo-maker")
+    assert status == 200
+    assert "camera=(self)" in headers.get("permissions-policy", "")
+    assert "Option 1: Upload Any Photo" in body
+    assert "Option 2: Click Live Photo (Camera)" in body
+    assert "ppSnapNowBtn" in body
+    assert "downloadSinglePdfBtn" in body
+    assert "downloadSheetPdfBtn" in body
+    assert "jspdf@2.5.1" in body
+
+    from app.turso_db import _http_endpoint, settings
+    assert settings.turso_enabled is False
+    assert _http_endpoint() == "/v2/pipeline"
+
+

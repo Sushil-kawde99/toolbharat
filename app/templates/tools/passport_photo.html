@@ -2,31 +2,103 @@
 
 {% block tool_ui %}
 <div class="space-y-5">
-  <label id="dropZone" for="fileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-7 text-center hover:border-indigo-500 transition">
-    <span class="text-3xl mb-2">🪪</span>
-    <span class="text-sm font-extrabold text-slate-800 dark:text-white">Upload Portrait Photo to Create India Passport &amp; Print Sheet</span>
-    <span class="mt-1 text-xs text-slate-500">Generates both digital softcopy &amp; 300 DPI printable 4/8/20 photo sheet</span>
-    <input id="fileInput" type="file" accept="image/*" class="hidden" />
-  </label>
+  <!-- 2-Option Input Mode Switcher -->
+  <div class="flex rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-slate-950 p-1.5 gap-1.5 text-xs font-extrabold">
+    <button type="button" id="ppTabUpload" class="flex-1 rounded-xl bg-indigo-600 text-white py-2.5 px-3 shadow-sm transition">
+      🖼️ Option 1: Upload Any Photo
+    </button>
+    <button type="button" id="ppTabCamera" class="flex-1 rounded-xl text-slate-700 dark:text-slate-300 hover:bg-white/70 dark:hover:bg-slate-900 py-2.5 px-3 transition">
+      📷 Option 2: Click Live Photo (Camera)
+    </button>
+  </div>
 
-  <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 text-xs">
+  <!-- Option 1: Upload Any Casual/Gallery Photo -->
+  <div id="ppUploadPane">
+    <label id="dropZone" for="fileInput" class="flex cursor-pointer flex-col items-center justify-center rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 px-4 py-7 text-center hover:border-indigo-500 transition">
+      <span class="text-3xl mb-2">🪪</span>
+      <span class="text-sm font-extrabold text-slate-800 dark:text-white">Upload Any Normal Photo &rarr; Auto Convert to Real Passport Size</span>
+      <span class="mt-1 text-xs text-slate-500 dark:text-slate-400">Selfie, phone photo, or full portrait &bull; Auto face-centers without altering your real face &bull; Exports JPG, PNG &amp; PDF</span>
+      <span class="mt-3 inline-flex items-center rounded-xl bg-indigo-600 px-4 py-2 text-xs font-extrabold text-white">Choose Photo from Device</span>
+      <input id="fileInput" type="file" accept="image/*" class="hidden" />
+    </label>
+  </div>
+
+  <!-- Option 2: Live Camera Capture Pane -->
+  <div id="ppCameraPane" class="hidden space-y-3 rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 text-center">
+    <div id="ppCamError" class="hidden rounded-xl border border-rose-300 bg-rose-50 dark:bg-rose-950/40 px-4 py-3 text-xs font-bold text-rose-700 dark:text-rose-300"></div>
+
+    <div class="relative mx-auto max-w-sm overflow-hidden rounded-2xl border-2 border-indigo-500/40 bg-slate-900 shadow-lg aspect-[35/45]">
+      <video id="ppVideo" playsinline muted autoplay class="h-full w-full object-cover scale-x-[-1]"></video>
+
+      <!-- Passport Head & Shoulder Alignment Guide Overlay -->
+      <svg viewBox="0 0 350 450" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true">
+        <defs>
+          <mask id="ppGuideMask">
+            <rect width="350" height="450" fill="white" />
+            <ellipse cx="175" cy="185" rx="92" ry="118" fill="black" />
+          </mask>
+        </defs>
+        <rect width="350" height="450" fill="rgba(15,23,42,0.38)" mask="url(#ppGuideMask)" />
+        <ellipse cx="175" cy="185" rx="92" ry="118" fill="none" stroke="#38bdf8" stroke-width="2.5" stroke-dasharray="8 6" />
+        <line x1="60" y1="165" x2="290" y2="165" stroke="rgba(56,189,248,0.65)" stroke-width="1.5" stroke-dasharray="4 4" />
+        <path d="M55 445 C75 345, 115 322, 175 322 C235 322, 275 345, 295 445" fill="none" stroke="rgba(56,189,248,0.8)" stroke-width="2" stroke-dasharray="6 5" />
+      </svg>
+
+      <!-- Countdown Overlay -->
+      <div id="ppCountdown" class="hidden absolute inset-0 flex items-center justify-center bg-slate-950/40 text-6xl font-black text-white drop-shadow-lg">3</div>
+    </div>
+
+    <p class="text-[11px] font-semibold text-slate-600 dark:text-slate-400">
+      Align your face inside the oval against a plain light wall for the cleanest passport photo.
+    </p>
+
+    <div class="flex flex-wrap items-center justify-center gap-2 text-xs">
+      <button type="button" id="ppSnapNowBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-5 py-2.5 font-extrabold text-white shadow transition">
+        📸 Click Photo Now
+      </button>
+      <button type="button" id="ppSnapTimerBtn" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 px-4 py-2.5 font-extrabold text-white shadow transition">
+        ⏱️ 3s Timer Snap
+      </button>
+      <button type="button" id="ppSwitchCamBtn" class="rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3.5 py-2.5 font-bold hover:border-indigo-400 transition">
+        🔄 Switch Camera
+      </button>
+      <label class="inline-flex items-center gap-1.5 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 font-bold cursor-pointer">
+        <input id="ppMirrorCam" type="checkbox" checked class="accent-indigo-600" />
+        <span>Mirror</span>
+      </label>
+    </div>
+  </div>
+
+  <!-- Studio Settings & Face Framing Controls -->
+  <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
     <div>
-      <label class="block font-bold mb-1">Passport Dimension</label>
+      <label for="passportSizePreset" class="block font-bold mb-1">Passport Size</label>
       <select id="passportSizePreset" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
         <option value="india_35x45" selected>3.5 × 4.5 cm (India Govt / Passport)</option>
         <option value="visa_2x2">2 × 2 inch / 5.1×5.1 cm (Visa / OCI)</option>
-        <option value="square_35">3.5 × 3.5 cm Square Stamp</option>
+        <option value="square_35">3.5 × 3.5 cm (Square Stamp)</option>
+        <option value="portal_200x230">200 × 230 px (Govt Web Portal)</option>
       </select>
     </div>
     <div>
-      <label class="block font-bold mb-1">Paper Backdrop</label>
-      <select id="bgFillColor" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
-        <option value="#ffffff" selected>Pure White (#FFFFFF)</option>
-        <option value="#eff6ff">Light Sky Tint (#EFF6FF)</option>
+      <label for="ppQualityMode" class="block font-bold mb-1">Portal KB / Print Quality</label>
+      <select id="ppQualityMode" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
+        <option value="print_300" selected>Studio Print Quality (300 DPI)</option>
+        <option value="kb_50">Online Form: Under 50 KB (SSC/UPSC)</option>
+        <option value="kb_20">Online Form: Under 20 KB (IBPS/Small)</option>
+        <option value="kb_100">Online Form: Under 100 KB (Passport/Visa)</option>
       </select>
     </div>
     <div>
-      <label class="block font-bold mb-1">Print Sheet Copies</label>
+      <label for="ppBgMode" class="block font-bold mb-1">Background Studio Mode</label>
+      <select id="ppBgMode" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
+        <option value="keep" selected>Keep Original Background (100% Natural)</option>
+        <option value="clean_white">Auto Clean Pure White (#FFFFFF)</option>
+        <option value="clean_blue">Auto Clean Light Sky (#EFF6FF)</option>
+      </select>
+    </div>
+    <div>
+      <label for="sheetLayout" class="block font-bold mb-1">Print Sheet Layout</label>
       <select id="sheetLayout" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2 font-bold">
         <option value="4x6_8" selected>8 Copies on 4×6 inch Sheet</option>
         <option value="4x6_4">4 Copies on 4×6 inch Sheet</option>
@@ -35,31 +107,93 @@
     </div>
   </div>
 
+  <!-- Optional SSC / Exam Name & DOP Stamp -->
   <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
     <div>
-      <label class="block font-bold mb-1">Optional Name on Bottom Strip (SSC / NEET)</label>
+      <label for="stampName" class="block font-bold mb-1">Optional Name on Bottom Strip (SSC / NEET)</label>
       <input id="stampName" type="text" placeholder="e.g. RAHUL SHARMA" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
     </div>
     <div>
-      <label class="block font-bold mb-1">Optional Date of Photo (DOP)</label>
-      <input id="stampDate" type="text" placeholder="e.g. 25/11/2026" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
+      <label for="stampDate" class="block font-bold mb-1">Optional Date of Photo (DOP)</label>
+      <input id="stampDate" type="text" placeholder="e.g. 01/12/2026" class="w-full rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-950 px-3 py-2" />
     </div>
   </div>
 
-  <div id="toolWorkspace" class="hidden space-y-4 border-t border-slate-200 dark:border-slate-800 pt-5">
-    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
-      <div class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 text-center space-y-3">
-        <div class="text-xs font-extrabold">Single Softcopy Passport Photo</div>
-        <div id="singleMeta" class="text-[11px] text-slate-500"></div>
-        <img id="singlePreview" alt="Single passport photo" class="mx-auto max-h-56 rounded border border-slate-300 bg-white" />
-        <button type="button" id="downloadSingleBtn" class="w-full rounded-xl bg-indigo-600 hover:bg-indigo-500 py-2 text-xs font-extrabold text-white">⬇ Download Single Photo</button>
+  <!-- Workspace (Shown after Upload or Camera Snap) -->
+  <div id="toolWorkspace" class="hidden space-y-5 border-t border-slate-200 dark:border-slate-800 pt-5">
+    <!-- Live Face-Center Framing & Studio Fine-Tuning Bar -->
+    <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 space-y-3 text-xs">
+      <div class="flex flex-wrap items-center justify-between gap-2">
+        <div class="font-extrabold text-slate-900 dark:text-white flex items-center gap-2">
+          <span>🎯 Face Framing &amp; Natural Polish</span>
+          <span id="ppFaceBadge" class="rounded-full bg-emerald-500/15 border border-emerald-500/25 px-2.5 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300">Auto-Framed</span>
+        </div>
+        <button type="button" id="ppAutoCenterBtn" class="rounded-lg border border-indigo-300 dark:border-indigo-700 bg-indigo-50 dark:bg-indigo-950/50 px-3 py-1 font-extrabold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 transition">
+          ✨ Re-Auto Center Face
+        </button>
       </div>
 
-      <div class="rounded-xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 text-center space-y-3">
-        <div class="text-xs font-extrabold">Ready-to-Print Lab Sheet (300 DPI)</div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+        <div>
+          <div class="flex justify-between font-bold mb-1">
+            <label for="ppZoom">Zoom</label>
+            <span id="ppZoomVal">1.00×</span>
+          </div>
+          <input id="ppZoom" type="range" min="1" max="2.6" step="0.02" value="1" class="w-full accent-indigo-600" />
+        </div>
+        <div>
+          <div class="flex justify-between font-bold mb-1">
+            <label for="ppPanX">Left / Right Shift</label>
+            <span id="ppPanXVal">0%</span>
+          </div>
+          <input id="ppPanX" type="range" min="-45" max="45" step="1" value="0" class="w-full accent-indigo-600" />
+        </div>
+        <div>
+          <div class="flex justify-between font-bold mb-1">
+            <label for="ppPanY">Up / Down (Head Top)</label>
+            <span id="ppPanYVal">0%</span>
+          </div>
+          <input id="ppPanY" type="range" min="-45" max="45" step="1" value="0" class="w-full accent-indigo-600" />
+        </div>
+        <div>
+          <div class="flex justify-between font-bold mb-1">
+            <label for="ppLightPolish">Studio Brightness</label>
+            <span id="ppLightVal">+0%</span>
+          </div>
+          <input id="ppLightPolish" type="range" min="0" max="30" step="2" value="0" class="w-full accent-indigo-600" />
+        </div>
+      </div>
+
+      <div id="ppBgTolWrap" class="hidden pt-1">
+        <div class="flex justify-between font-bold mb-1 max-w-xs">
+          <label for="ppBgTol">Background Clean Strength</label>
+          <span id="ppBgTolVal">36</span>
+        </div>
+        <input id="ppBgTol" type="range" min="12" max="75" step="2" value="36" class="w-full max-w-xs accent-indigo-600" />
+      </div>
+    </div>
+
+    <!-- Previews & Exports: JPG, PNG & PDF -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <div class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4 text-center space-y-3">
+        <div class="text-xs font-extrabold text-slate-900 dark:text-white">Single Digital Passport Photo</div>
+        <div id="singleMeta" class="text-[11px] font-semibold text-slate-500"></div>
+        <img id="singlePreview" alt="Single passport photo" class="mx-auto max-h-56 rounded border border-slate-300 bg-white shadow-sm" />
+        <div class="grid grid-cols-3 gap-2 pt-1 text-xs">
+          <button type="button" id="downloadSingleBtn" class="rounded-xl bg-indigo-600 hover:bg-indigo-500 py-2 font-extrabold text-white transition">⬇ JPG</button>
+          <button type="button" id="downloadSinglePngBtn" class="rounded-xl bg-slate-800 hover:bg-slate-700 dark:bg-slate-700 dark:hover:bg-slate-600 py-2 font-extrabold text-white transition">⬇ PNG</button>
+          <button type="button" id="downloadSinglePdfBtn" class="rounded-xl bg-rose-600 hover:bg-rose-500 py-2 font-extrabold text-white transition">📄 PDF</button>
+        </div>
+      </div>
+
+      <div class="rounded-2xl border border-emerald-500/30 bg-emerald-50/40 dark:bg-emerald-950/20 p-4 text-center space-y-3">
+        <div class="text-xs font-extrabold text-slate-900 dark:text-white">Printable Studio Sheet (300 DPI)</div>
         <div id="sheetMeta" class="text-[11px] text-emerald-700 dark:text-emerald-300 font-semibold"></div>
-        <img id="sheetPreview" alt="Printable sheet preview" class="mx-auto max-h-56 rounded border border-slate-300 bg-white" />
-        <button type="button" id="downloadSheetBtn" class="w-full rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2 text-xs font-extrabold text-white">🖨️ Download Print Sheet</button>
+        <img id="sheetPreview" alt="Printable sheet preview" class="mx-auto max-h-56 rounded border border-slate-300 bg-white shadow-sm" />
+        <div class="grid grid-cols-2 gap-2 pt-1 text-xs">
+          <button type="button" id="downloadSheetBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 py-2.5 font-extrabold text-white transition">🖼️ Sheet (JPG)</button>
+          <button type="button" id="downloadSheetPdfBtn" class="rounded-xl bg-rose-600 hover:bg-rose-500 py-2.5 font-extrabold text-white transition">📄 Sheet (PDF)</button>
+        </div>
       </div>
     </div>
   </div>
@@ -67,5 +201,6 @@
 {% endblock %}
 
 {% block scripts_extra %}
+<script src="https://cdn.jsdelivr.net/npm/jspdf@2.5.1/dist/jspdf.umd.min.js"></script>
 <script type="module" src="/static/js/tools/passport_photo.js?v={{ asset_v }}"></script>
 {% endblock %}
