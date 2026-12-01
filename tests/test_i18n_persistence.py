@@ -150,7 +150,7 @@ def test_vercel_deployment_files_valid() -> None:
     root = Path(__file__).resolve().parent.parent
     vj = json.loads((root / "vercel.json").read_text(encoding="utf-8"))
     assert vj["functions"]["api/index.py"]["includeFiles"] == "app/**"
-    assert vj["rewrites"][0]["destination"] == "/api/index"
+    assert vj["rewrites"][0]["destination"] == "/api/index.py"
     vi = (root / ".vercelignore").read_text(encoding="utf-8")
     assert "tailwindcss.exe" in vi
 
