@@ -215,11 +215,24 @@ def _base_context(
     base_url = resolve_base_url(request)
     canonical_url = f"{base_url}{canonical_path}"
     catalog = get_tools_catalog()
+
+    active_nav = ""
+    if canonical_path == "/":
+        active_nav = "home"
+    elif canonical_path.startswith("/exam-tools") or canonical_path.startswith("/photo-signature-size"):
+        active_nav = "exam-tools"
+    else:
+        for nav_slug in ("pdf-tools", "image-tools", "calculators", "text-tools", "resume-tools"):
+            if canonical_path.startswith(f"/{nav_slug}"):
+                active_nav = nav_slug
+                break
+
     return {
         "settings": settings,
         "catalog": catalog,
         "i18n": get_i18n_bundle(lang),
         "current_lang": lang,
+        "active_nav": active_nav,
         "page_title": title,
         "meta_description": description,
         "canonical_url": canonical_url,

@@ -103,3 +103,24 @@ def test_service_worker_and_client_js_persist_language() -> None:
     assert "localStorage.setItem(\"tb_lang\"" in app_js
     assert "pageshow" in app_js
     assert "clearCachedHtmlPages" in app_js
+
+
+def test_active_navigation_tab_highlighted_per_route() -> None:
+    expected = [
+        ("/pdf-tools", "/pdf-tools"),
+        ("/pdf-tools/pdf-editor", "/pdf-tools"),
+        ("/image-tools", "/image-tools"),
+        ("/exam-tools", "/exam-tools"),
+        ("/photo-signature-size/ssc-cgl", "/exam-tools"),
+        ("/calculators", "/calculators"),
+        ("/text-tools", "/text-tools"),
+        ("/resume-tools", "/resume-tools"),
+    ]
+    for path, active_href in expected:
+        status, _, body = _asgi_get_sync(path)
+        assert status == 200
+        assert f'href="{active_href}"' in body
+        assert 'aria-current="page"' in body
+        assert "bg-indigo-600 text-white" in body
+        assert "Active</span>" in body
+

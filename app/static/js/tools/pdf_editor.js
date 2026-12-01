@@ -114,6 +114,11 @@ function setActiveTool(tool) {
   currentTool = tool;
   document.querySelectorAll(".ed-tool-btn").forEach((btn) => {
     const active = btn.dataset.tool === tool;
+    if (active) {
+      btn.classList.remove("bg-indigo-50/50", "dark:bg-indigo-950/40", "text-indigo-700", "dark:text-indigo-300", "border-indigo-300", "dark:border-indigo-700");
+    } else if (btn.dataset.tool === "edit_text") {
+      btn.classList.add("bg-indigo-50/50", "dark:bg-indigo-950/40", "text-indigo-700", "dark:text-indigo-300", "border-indigo-300", "dark:border-indigo-700");
+    }
     btn.classList.toggle("bg-indigo-600", active);
     btn.classList.toggle("text-white", active);
     btn.classList.toggle("border-indigo-600", active);
