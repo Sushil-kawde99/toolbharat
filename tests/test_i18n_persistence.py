@@ -141,3 +141,18 @@ def test_passport_photo_studio_camera_pdf_and_turso_config() -> None:
     assert _http_endpoint() == "/v2/pipeline"
 
 
+def test_vercel_deployment_files_valid() -> None:
+    import json
+    from pathlib import Path
+    from api.index import app as vercel_app
+
+    assert vercel_app is app
+    root = Path(__file__).resolve().parent.parent
+    vj = json.loads((root / "vercel.json").read_text(encoding="utf-8"))
+    assert vj["functions"]["api/index.py"]["includeFiles"] == "app/**"
+    assert vj["rewrites"][0]["destination"] == "/api/index"
+    vi = (root / ".vercelignore").read_text(encoding="utf-8")
+    assert "tailwindcss.exe" in vi
+
+
+
