@@ -50,6 +50,6 @@ def test_offline_fallback_and_upgraded_service_worker() -> None:
 
     sw_res = client.get("/sw.js")
     assert sw_res.status_code == 200
-    assert "toolbharat-v3-phase1" in sw_res.text
+    assert "toolbharat-v4-i18n" in sw_res.text
     assert "PRECACHE_ASSETS" in sw_res.text
     assert "/offline" in sw_res.text

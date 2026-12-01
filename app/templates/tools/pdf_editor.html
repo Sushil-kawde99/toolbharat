@@ -4,12 +4,12 @@
 <div class="space-y-4">
   <div id="edDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-5 sm:p-7 text-center transition">
     <div class="text-3xl mb-1.5">✏️</div>
-    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Open PDF in Full Client-Side Editor</p>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="pdf_ed_drop_title">{{ i18n.pdf_ed_drop_title }}</p>
     <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">
       🔍 <strong>Edit Existing Text &amp; Objects</strong> (in-place text replacement &amp; eraser) &bull; 🖤 Permanent Redaction &bull; ✍️ Signatures &bull; 100% Client-Side.
     </p>
     <label class="mt-3 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
-      <span>Open PDF in Editor</span>
+      <span data-i18n="pdf_ed_open_btn">{{ i18n.pdf_ed_open_btn }}</span>
       <input id="edInput" type="file" accept=".pdf,application/pdf" class="hidden" />
     </label>
   </div>
@@ -50,9 +50,9 @@
           <label class="inline-flex items-center gap-1 font-bold">Width:
             <input id="edStrokeWidth" type="number" min="1" max="12" value="2" class="w-12 rounded border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-1.5 py-1 font-bold" />
           </label>
-          <button type="button" id="edUndoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40">↶ Undo</button>
-          <button type="button" id="edRedoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40">↷ Redo</button>
-          <button type="button" id="edDeleteSelBtn" disabled class="rounded-lg border border-rose-300 text-rose-600 px-2.5 py-1 font-bold disabled:opacity-40">🗑️ Delete Selected</button>
+          <button type="button" id="edUndoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40" data-i18n="pdf_ed_undo">{{ i18n.pdf_ed_undo }}</button>
+          <button type="button" id="edRedoBtn" disabled class="rounded-lg border border-slate-300 dark:border-slate-700 px-2.5 py-1 font-bold disabled:opacity-40" data-i18n="pdf_ed_redo">{{ i18n.pdf_ed_redo }}</button>
+          <button type="button" id="edDeleteSelBtn" disabled class="rounded-lg border border-rose-300 text-rose-600 px-2.5 py-1 font-bold disabled:opacity-40" data-i18n="pdf_ed_delete_sel">{{ i18n.pdf_ed_delete_sel }}</button>
           <span id="edQualityBadge" class="hidden"></span>
         </div>
 
@@ -67,8 +67,8 @@
           <button type="button" id="edMoveUpBtn" title="Move Page Up" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">&uarr;</button>
           <button type="button" id="edMoveDownBtn" title="Move Page Down" class="rounded-lg border border-slate-300 dark:border-slate-700 px-2 py-1 font-bold">&darr;</button>
           <button type="button" id="edDelPageBtn" title="Delete Page" class="rounded-lg border border-rose-300 text-rose-600 px-2 py-1 font-bold">✕ Page</button>
-          <button type="button" id="edDownloadBtn" class="ml-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-1.5 text-xs font-extrabold text-white shadow">
-            💾 Download Edited PDF
+          <button type="button" id="edDownloadBtn" class="ml-1 rounded-xl bg-emerald-600 hover:bg-emerald-500 px-4 py-1.5 text-xs font-extrabold text-white shadow" data-i18n="pdf_ed_download">
+            {{ i18n.pdf_ed_download }}
           </button>
         </div>
       </div>

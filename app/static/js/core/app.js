@@ -51,32 +51,125 @@ function initCookieBanner() {
   });
 }
 
+function getCookieLang() {
+  const match = document.cookie.match(/(?:^|;\s*)tb_lang=(en|mr|hi)\b/);
+  return match ? match[1] : null;
+}
+
+function getSavedLang() {
+  try {
+    const ls = localStorage.getItem("tb_lang");
+    if (ls === "en" || ls === "mr" || ls === "hi") return ls;
+  } catch (_) {}
+  return getCookieLang();
+}
+
+function persistLang(lang) {
+  document.cookie = `tb_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
+  try {
+    localStorage.setItem("tb_lang", lang);
+  } catch (_) {}
+}
+
+function applyDictionary(lang, dict) {
+  if (!dict) return;
+  document.documentElement.lang = lang;
+  document.documentElement.dataset.renderedLang = lang;
+
+  const select = document.getElementById("langSelect");
+  if (select && select.value !== lang) {
+    select.value = lang;
+  }
+
+  document.querySelectorAll("[data-i18n]").forEach((el) => {
+    const key = el.getAttribute("data-i18n");
+    if (key && dict[key]) el.textContent = dict[key];
+  });
+  document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
+    const key = el.getAttribute("data-i18n-placeholder");
+    if (key && dict[key]) el.setAttribute("placeholder", dict[key]);
+  });
+}
+
+async function clearCachedHtmlPages() {
+  try {
+    if (navigator.serviceWorker && navigator.serviceWorker.controller) {
+      navigator.serviceWorker.controller.postMessage({ type: "CLEAR_HTML_CACHE" });
+    }
+    if ("caches" in window) {
+      const names = await caches.keys();
+      await Promise.all(
+        names.map(async (name) => {
+          const cache = await caches.open(name);
+          const reqs = await cache.keys();
+          await Promise.all(
+            reqs
+              .filter((r) => {
+                const p = new URL(r.url).pathname;
+                return !p.startsWith("/static/") && !p.startsWith("/api/i18n/") && p !== "/offline";
+              })
+              .map((r) => cache.delete(r))
+          );
+        })
+      );
+    }
+  } catch (_) {}
+}
+
+async function switchAndApplyLanguage(lang, notify = false) {
+  persistLang(lang);
+  const cacheKey = `tb_i18n_v4_${lang}`;
+
+  // Apply cached translation immediately if available
+  try {
+    const cachedJson = localStorage.getItem(cacheKey);
+    if (cachedJson) {
+      applyDictionary(lang, JSON.parse(cachedJson));
+    }
+  } catch (_) {}
+
+  try {
+    const resp = await fetch(`/api/i18n/${encodeURIComponent(lang)}`);
+    if (!resp.ok) throw new Error("Failed loading language pack");
+    const dict = await resp.json();
+    try {
+      localStorage.setItem(cacheKey, JSON.stringify(dict));
+    } catch (_) {}
+
+    applyDictionary(lang, dict);
+    if (notify) {
+      await clearCachedHtmlPages();
+      showToast(`Language updated: ${dict.lang_label || lang}`);
+    }
+  } catch (err) {
+    if (notify) showToast("Could not switch language.", true);
+  }
+}
+
 function initLanguageSwitcher() {
   const select = document.getElementById("langSelect");
   if (!select) return;
 
-  select.addEventListener("change", async (e) => {
-    const lang = e.target.value;
-    document.cookie = `tb_lang=${lang}; path=/; max-age=31536000; SameSite=Lax`;
-    try {
-      const resp = await fetch(`/api/i18n/${encodeURIComponent(lang)}`);
-      if (!resp.ok) throw new Error("Failed loading language pack");
-      const dict = await resp.json();
-
-      document.documentElement.lang = lang;
-      document.querySelectorAll("[data-i18n]").forEach((el) => {
-        const key = el.getAttribute("data-i18n");
-        if (key && dict[key]) el.textContent = dict[key];
-      });
-      document.querySelectorAll("[data-i18n-placeholder]").forEach((el) => {
-        const key = el.getAttribute("data-i18n-placeholder");
-        if (key && dict[key]) el.setAttribute("placeholder", dict[key]);
-      });
-
-      showToast(`Language updated: ${dict.lang_label || lang}`);
-    } catch (err) {
-      showToast("Could not switch language.", true);
+  const syncFromStorage = () => {
+    const saved = getSavedLang();
+    const rendered = document.documentElement.dataset.renderedLang || "en";
+    if (saved && (saved !== rendered || select.value !== saved)) {
+      select.value = saved;
+      switchAndApplyLanguage(saved, false);
+    } else if (!saved) {
+      // Keep localStorage aligned if user arrived with cookie only
+      const current = select.value || rendered;
+      if (current === "en" || current === "mr" || current === "hi") {
+        persistLang(current);
+      }
     }
+  };
+
+  syncFromStorage();
+  window.addEventListener("pageshow", syncFromStorage);
+
+  select.addEventListener("change", (e) => {
+    switchAndApplyLanguage(e.target.value, true);
   });
 }
 

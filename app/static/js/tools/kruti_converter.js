@@ -57,60 +57,6 @@ export function krutiDevToUnicode(krutiText) {
   return text;
 }
 
-// Auto-bind DOM if running in browser
-if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", () => {
-    const inputArea = document.getElementById("kcInput");
-    const outputArea = document.getElementById("kcOutput");
-    const toUnicodeBtn = document.getElementById("kcToUnicodeBtn");
-    const toKrutiBtn = document.getElementById("kcToKrutiBtn");
-    const copyBtn = document.getElementById("kcCopyBtn");
-    const clearBtn = document.getElementById("kcClearBtn");
-    const charCountEl = document.getElementById("kcCharCount");
-
-    if (!inputArea || !outputArea) return;
-
-    function updateCount() {
-      if (charCountEl) {
-        charCountEl.textContent = `${inputArea.value.length} characters`;
-      }
-    }
-
-    inputArea.addEventListener("input", updateCount);
-
-    if (toUnicodeBtn) {
-      toUnicodeBtn.addEventListener("click", () => {
-        outputArea.value = krutiDevToUnicode(inputArea.value);
-      });
-    }
-
-    if (toKrutiBtn) {
-      toKrutiBtn.addEventListener("click", () => {
-        outputArea.value = unicodeToKrutiDev(inputArea.value);
-      });
-    }
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        if (!outputArea.value) return;
-        await navigator.clipboard.writeText(outputArea.value);
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = "✅ Copied!";
-        setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        inputArea.value = "";
-        outputArea.value = "";
-        updateCount();
-      });
-    }
-  });
-}
-
-
 export function unicodeToKrutiDev(unicodeText) {
   if (!unicodeText) return "";
   let text = unicodeText;
@@ -120,58 +66,5 @@ export function unicodeToKrutiDev(unicodeText) {
     text = text.replaceAll(u, k);
   }
   return text;
-}
-
-// Auto-bind DOM if running in browser
-if (typeof document !== "undefined") {
-  document.addEventListener("DOMContentLoaded", () => {
-    const inputArea = document.getElementById("kcInput");
-    const outputArea = document.getElementById("kcOutput");
-    const toUnicodeBtn = document.getElementById("kcToUnicodeBtn");
-    const toKrutiBtn = document.getElementById("kcToKrutiBtn");
-    const copyBtn = document.getElementById("kcCopyBtn");
-    const clearBtn = document.getElementById("kcClearBtn");
-    const charCountEl = document.getElementById("kcCharCount");
-
-    if (!inputArea || !outputArea) return;
-
-    function updateCount() {
-      if (charCountEl) {
-        charCountEl.textContent = `${inputArea.value.length} characters`;
-      }
-    }
-
-    inputArea.addEventListener("input", updateCount);
-
-    if (toUnicodeBtn) {
-      toUnicodeBtn.addEventListener("click", () => {
-        outputArea.value = krutiDevToUnicode(inputArea.value);
-      });
-    }
-
-    if (toKrutiBtn) {
-      toKrutiBtn.addEventListener("click", () => {
-        outputArea.value = unicodeToKrutiDev(inputArea.value);
-      });
-    }
-
-    if (copyBtn) {
-      copyBtn.addEventListener("click", async () => {
-        if (!outputArea.value) return;
-        await navigator.clipboard.writeText(outputArea.value);
-        const originalText = copyBtn.textContent;
-        copyBtn.textContent = "✅ Copied!";
-        setTimeout(() => { copyBtn.textContent = originalText; }, 2000);
-      });
-    }
-
-    if (clearBtn) {
-      clearBtn.addEventListener("click", () => {
-        inputArea.value = "";
-        outputArea.value = "";
-        updateCount();
-      });
-    }
-  });
 }
 

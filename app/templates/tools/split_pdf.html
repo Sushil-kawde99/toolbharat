@@ -4,10 +4,10 @@
 <div class="space-y-4">
   <div id="splitDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 text-center transition">
     <div class="text-3xl mb-2">✂️</div>
-    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop any PDF document to Split or Extract Pages</p>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Zero Upload &bull; Fast Local Extraction</p>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="pdf_split_drop">{{ i18n.pdf_split_drop }}</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="zero_upload_note">{{ i18n.zero_upload_note }}</p>
     <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
-      <span>Select PDF File</span>
+      <span data-i18n="pdf_split_select">{{ i18n.pdf_split_select }}</span>
       <input id="splitInput" type="file" accept=".pdf,application/pdf" class="hidden" />
     </label>
   </div>
@@ -31,8 +31,8 @@
       <input id="splitRangeInput" type="text" placeholder="1-2" class="w-full sm:w-80 rounded-xl border border-slate-300 dark:border-slate-700 bg-white dark:bg-slate-900 px-3 py-2 text-sm font-bold focus:border-indigo-500 focus:outline-none" />
     </div>
 
-    <button type="button" id="splitBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow transition">
-      ✂️ Split / Extract PDF Locally
+    <button type="button" id="splitBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow transition" data-i18n="pdf_split_btn">
+      {{ i18n.pdf_split_btn }}
     </button>
 
     <div id="splitProgressWrap" class="hidden space-y-1 pt-1">

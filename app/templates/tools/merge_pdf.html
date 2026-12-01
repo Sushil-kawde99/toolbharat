@@ -4,10 +4,10 @@
 <div class="space-y-4">
   <div id="mergeDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 text-center transition">
     <div class="text-3xl mb-2">📑</div>
-    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop 2 or more PDF files here</p>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">All documents stay inside your browser &bull; Zero server upload</p>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="pdf_merge_drop">{{ i18n.pdf_merge_drop }}</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="zero_upload_note">{{ i18n.zero_upload_note }}</p>
     <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
-      <span>Select Multiple PDFs</span>
+      <span data-i18n="pdf_merge_select">{{ i18n.pdf_merge_select }}</span>
       <input id="mergeInput" type="file" accept=".pdf,application/pdf" multiple class="hidden" />
     </label>
   </div>
@@ -15,8 +15,8 @@
   <div id="mergeQueue" class="hidden space-y-2"></div>
 
   <div id="mergeActions" class="hidden space-y-3">
-    <button type="button" id="mergeBtn" class="w-full sm:w-auto rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-sm font-extrabold text-white shadow transition">
-      📑 Merge PDFs Locally &amp; Download
+    <button type="button" id="mergeBtn" class="w-full sm:w-auto rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-3 text-sm font-extrabold text-white shadow transition" data-i18n="pdf_merge_btn">
+      {{ i18n.pdf_merge_btn }}
     </button>
     <div id="mergeProgressWrap" class="hidden space-y-1">
       <div class="h-2.5 w-full rounded-full bg-slate-200 dark:bg-slate-800 overflow-hidden">

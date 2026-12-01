@@ -6,19 +6,19 @@
           <img src="/static/favicon.svg" alt="{{ settings.site_name }}" class="h-7 w-7 rounded-lg" width="28" height="28" />
           <span class="text-sm font-extrabold text-slate-900 dark:text-white">{{ settings.site_name }}</span>
         </div>
-        <p class="leading-relaxed text-slate-600 dark:text-slate-400">
-          Fast, free, zero-upload utility workspace crafted for India &amp; Maharashtra students, govt exam aspirants, and professionals.
+        <p class="leading-relaxed text-slate-600 dark:text-slate-400" data-i18n="footer_tagline">
+          {{ i18n.footer_tagline }}
         </p>
-        <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 font-bold text-emerald-700 dark:text-emerald-300">
-          🔒 Your files never leave your device
+        <div class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 font-bold text-emerald-700 dark:text-emerald-300" data-i18n="footer_privacy_pill">
+          {{ i18n.footer_privacy_pill }}
         </div>
       </div>
 
       <div>
-        <h3 class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Popular Utilities</h3>
+        <h3 class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white mb-3" data-i18n="footer_col_popular">{{ i18n.footer_col_popular }}</h3>
         <ul class="space-y-2 text-slate-600 dark:text-slate-400">
-          <li><a href="/pdf-tools/pdf-editor" class="hover:text-indigo-600 dark:hover:text-indigo-400">PDF Editor (Annotate &amp; Sign)</a></li>
-          <li><a href="/pdf-tools/compress-pdf" class="hover:text-indigo-600 dark:hover:text-indigo-400">Compress PDF Under 100 KB</a></li>
+          <li><a href="/pdf-tools/pdf-editor" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="tool_pdf-editor_name">{{ i18n['tool_pdf-editor_name'] }}</a></li>
+          <li><a href="/pdf-tools/compress-pdf" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="tool_compress-pdf_name">{{ i18n['tool_compress-pdf_name'] }}</a></li>
           <li><a href="/image-tools/compress-to-kb" class="hover:text-indigo-600 dark:hover:text-indigo-400">Image Compress to 20KB/50KB</a></li>
           <li><a href="/image-tools/passport-photo-maker" class="hover:text-indigo-600 dark:hover:text-indigo-400">India Passport Photo Maker</a></li>
           <li><a href="/resume-tools/ats-resume-checker" class="hover:text-indigo-600 dark:hover:text-indigo-400">Resume ATS Checker</a></li>
@@ -26,26 +26,26 @@
       </div>
 
       <div>
-        <h3 class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Exams &amp; Jobs</h3>
+        <h3 class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white mb-3" data-i18n="footer_col_exams">{{ i18n.footer_col_exams }}</h3>
         <ul class="space-y-2 text-slate-600 dark:text-slate-400">
           <li><a href="/exam-tools/exam-photo-resizer" class="hover:text-indigo-600 dark:hover:text-indigo-400">SSC / IBPS / MPSC Photo Resizer</a></li>
           <li><a href="/photo-signature-size/ssc-cgl" class="hover:text-indigo-600 dark:hover:text-indigo-400">SSC CGL Photo Size Guide</a></li>
           <li><a href="/photo-signature-size/maharashtra-police-bharti" class="hover:text-indigo-600 dark:hover:text-indigo-400">Maharashtra Police Bharti Size</a></li>
           <li><a href="/calculators/income-tax-calculator" class="hover:text-indigo-600 dark:hover:text-indigo-400">Income Tax Old vs New Regime</a></li>
-          <li><a href="{{ settings.jobs_portal_url }}" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline">All India Jobs Portal ↗</a></li>
+          <li><a href="{{ settings.jobs_portal_url }}" target="_blank" rel="noopener noreferrer" class="font-bold text-indigo-600 dark:text-indigo-400 hover:underline"><span data-i18n="nav_jobs">{{ i18n.nav_jobs }}</span> ↗</a></li>
         </ul>
       </div>
 
       <div>
-        <h3 class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white mb-3">Transparency &amp; Legal</h3>
+        <h3 class="font-extrabold uppercase tracking-wider text-slate-900 dark:text-white mb-3" data-i18n="footer_col_legal">{{ i18n.footer_col_legal }}</h3>
         <ul class="space-y-2 text-slate-600 dark:text-slate-400">
-          <li><a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400">About {{ settings.site_name }}</a></li>
-          <li><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400">Contact Us</a></li>
-          <li><a href="/privacy-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400">Privacy Policy</a></li>
-          <li><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400">Terms of Use</a></li>
-          <li><a href="/disclaimer" class="hover:text-indigo-600 dark:hover:text-indigo-400">Official Disclaimer</a></li>
-          <li><a href="/sitemap.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-bold">HTML Sitemap (All Tools)</a></li>
-          <li><a href="/sitemap.xml" class="hover:text-indigo-600 dark:hover:text-indigo-400">Sitemap XML</a></li>
+          <li><a href="/about" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="footer_about">{{ i18n.footer_about }}</a></li>
+          <li><a href="/contact" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="footer_contact">{{ i18n.footer_contact }}</a></li>
+          <li><a href="/privacy-policy" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="footer_privacy">{{ i18n.footer_privacy }}</a></li>
+          <li><a href="/terms" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="footer_terms">{{ i18n.footer_terms }}</a></li>
+          <li><a href="/disclaimer" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="footer_disclaimer">{{ i18n.footer_disclaimer }}</a></li>
+          <li><a href="/sitemap.html" class="hover:text-indigo-600 dark:hover:text-indigo-400 font-bold" data-i18n="footer_sitemap_html">{{ i18n.footer_sitemap_html }}</a></li>
+          <li><a href="/sitemap.xml" class="hover:text-indigo-600 dark:hover:text-indigo-400" data-i18n="footer_sitemap_xml">{{ i18n.footer_sitemap_xml }}</a></li>
         </ul>
       </div>
     </div>

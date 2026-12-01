@@ -18,11 +18,11 @@
   <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-4 sm:p-7 shadow-sm space-y-5">
     <div class="flex flex-wrap items-start justify-between gap-3 border-b border-slate-100 dark:border-slate-800 pb-4">
       <div>
-        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white">{{ tool.name }}</h1>
-        <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400">{{ tool.description }}</p>
+        <h1 class="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white" {% if tool.slug %}data-i18n="tool_{{ tool.slug }}_name"{% endif %}>{{ i18n.get('tool_' ~ (tool.slug | default('')) ~ '_name', tool.name) }}</h1>
+        <p class="mt-1 text-xs sm:text-sm text-slate-600 dark:text-slate-400" {% if tool.slug %}data-i18n="tool_{{ tool.slug }}_desc"{% endif %}>{{ i18n.get('tool_' ~ (tool.slug | default('')) ~ '_desc', tool.description) }}</p>
       </div>
-      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0">
-        🔒 100% Client-Side &bull; Zero Upload
+      <span class="inline-flex items-center gap-1.5 rounded-full bg-emerald-500/10 border border-emerald-500/25 px-3 py-1 text-[11px] font-bold text-emerald-700 dark:text-emerald-300 shrink-0" data-i18n="badge_client_side_short">
+        {{ i18n.badge_client_side_short }}
       </span>
     </div>
 
@@ -36,7 +36,10 @@
   <!-- How-To Steps -->
   {% if seo_doc and seo_doc.steps %}
   <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6">
-    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4">How to Use {{ tool.name }}</h2>
+    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4">
+      <span data-i18n="how_to_use_prefix">{{ i18n.how_to_use_prefix }}</span>
+      <span {% if tool.slug %}data-i18n="tool_{{ tool.slug }}_name"{% endif %}>{{ i18n.get('tool_' ~ (tool.slug | default('')) ~ '_name', tool.name) }}</span>
+    </h2>
     <ol class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
       {% for step in seo_doc.steps %}
       <li class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
@@ -51,7 +54,10 @@
   <!-- 300+ Words Original SEO Content -->
   {% if seo_doc and seo_doc.article_paragraphs %}
   <article class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6 space-y-3 text-sm leading-relaxed text-slate-700 dark:text-slate-300">
-    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">Complete Guide: {{ tool.name }}</h2>
+    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white">
+      <span data-i18n="complete_guide_prefix">{{ i18n.complete_guide_prefix }}</span>
+      <span {% if tool.slug %}data-i18n="tool_{{ tool.slug }}_name"{% endif %}>{{ i18n.get('tool_' ~ (tool.slug | default('')) ~ '_name', tool.name) }}</span>
+    </h2>
     {% for para in seo_doc.article_paragraphs %}
     <p>{{ para }}</p>
     {% endfor %}
@@ -61,7 +67,7 @@
   <!-- FAQ Accordion -->
   {% if faqs %}
   <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6">
-    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4">Frequently Asked Questions</h2>
+    <h2 class="text-lg font-extrabold text-slate-900 dark:text-white mb-4" data-i18n="faq_heading">{{ i18n.faq_heading }}</h2>
     <div class="space-y-2.5">
       {% for faq in faqs %}
       <details class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-4">
@@ -76,13 +82,13 @@
   <!-- Related Tools Internal Linking -->
   {% if related_tools %}
   <section class="rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 p-5 sm:p-6">
-    <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3">Related Free Tools</h2>
+    <h2 class="text-base font-extrabold text-slate-900 dark:text-white mb-3" data-i18n="related_tools_heading">{{ i18n.related_tools_heading }}</h2>
     <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs">
       {% for rt in related_tools %}
       <a href="{{ rt.url }}" {% if rt.external %}target="_blank" rel="noopener noreferrer"{% endif %} class="rounded-xl border border-slate-200 dark:border-slate-800 bg-slate-50 dark:bg-slate-950 p-3.5 hover:border-indigo-400 transition">
         <div class="text-lg mb-1">{{ rt.icon }}</div>
-        <div class="font-extrabold text-slate-900 dark:text-white">{{ rt.name }}</div>
-        <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2">{{ rt.description }}</p>
+        <div class="font-extrabold text-slate-900 dark:text-white" data-i18n="tool_{{ rt.slug }}_name">{{ i18n.get('tool_' ~ rt.slug ~ '_name', rt.name) }}</div>
+        <p class="mt-1 text-[11px] text-slate-500 dark:text-slate-400 line-clamp-2" data-i18n="tool_{{ rt.slug }}_desc">{{ i18n.get('tool_' ~ rt.slug ~ '_desc', rt.description) }}</p>
       </a>
       {% endfor %}
     </div>

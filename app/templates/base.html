@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="{{ current_lang | default('en') }}" class="scroll-smooth">
+<html lang="{{ current_lang | default('en') }}" data-rendered-lang="{{ current_lang | default('en') }}" class="scroll-smooth">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -26,13 +26,18 @@
   <meta name="twitter:title" content="{{ page_title }}" />
   <meta name="twitter:description" content="{{ meta_description }}" />
 
-  <!-- Apply saved Dark Mode before render to prevent FOUC -->
+  <!-- Apply saved Dark Mode & sync Language Cookie before render to prevent FOUC -->
   <script>
     (function () {
       try {
         var t = localStorage.getItem("tb_theme");
         if (t === "dark" || (!t && window.matchMedia("(prefers-color-scheme: dark)").matches)) {
           document.documentElement.classList.add("dark");
+        }
+        var savedLang = localStorage.getItem("tb_lang");
+        if (savedLang && (savedLang === "en" || savedLang === "mr" || savedLang === "hi")) {
+          document.documentElement.lang = savedLang;
+          document.cookie = "tb_lang=" + savedLang + "; path=/; max-age=31536000; SameSite=Lax";
         }
       } catch (e) {}
     })();

@@ -77,5 +77,5 @@ def test_compiled_css_and_pwa_files() -> None:
     sw_file = STATIC_DIR / "sw.js"
     assert sw_file.exists()
     content = sw_file.read_text(encoding="utf-8")
-    assert "toolbharat-v3-phase1" in content
+    assert "toolbharat-v4-i18n" in content
     assert "/offline" in content

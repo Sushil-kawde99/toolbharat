@@ -4,10 +4,10 @@
 <div class="space-y-4">
   <div id="cmpPdfDropzone" class="rounded-2xl border-2 border-dashed border-slate-300 dark:border-slate-700 bg-slate-50 dark:bg-slate-950 p-6 sm:p-8 text-center transition">
     <div class="text-3xl mb-2">🗜️</div>
-    <p class="text-sm font-extrabold text-slate-900 dark:text-white">Drop bulky scanned PDF here to shrink under exact KB</p>
-    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1">Ideal for MahaDBT, Passport Seva, PF &amp; Govt Exam portals &bull; 100% Client-Side</p>
+    <p class="text-sm font-extrabold text-slate-900 dark:text-white" data-i18n="pdf_compress_drop">{{ i18n.pdf_compress_drop }}</p>
+    <p class="text-xs text-slate-500 dark:text-slate-400 mt-1" data-i18n="zero_upload_note">{{ i18n.zero_upload_note }}</p>
     <label class="mt-4 inline-flex cursor-pointer items-center gap-2 rounded-xl bg-indigo-600 hover:bg-indigo-500 px-5 py-2.5 text-xs font-extrabold text-white transition">
-      <span>Choose PDF File</span>
+      <span data-i18n="pdf_compress_select">{{ i18n.pdf_compress_select }}</span>
       <input id="cmpPdfInput" type="file" accept=".pdf,application/pdf" class="hidden" />
     </label>
   </div>
@@ -42,8 +42,8 @@
       ℹ️ Honest Note: Reaching strict 100 KB / 200 KB limits works by optimizing each PDF page locally into compressed raster pages inside browser RAM. Keep original copies separately.
     </p>
 
-    <button type="button" id="cmpPdfBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow transition">
-      🗜️ Compress PDF Locally
+    <button type="button" id="cmpPdfBtn" class="rounded-xl bg-emerald-600 hover:bg-emerald-500 px-6 py-2.5 text-xs sm:text-sm font-extrabold text-white shadow transition" data-i18n="pdf_compress_btn">
+      {{ i18n.pdf_compress_btn }}
     </button>
 
     <div id="cmpPdfProgressWrap" class="hidden space-y-1">

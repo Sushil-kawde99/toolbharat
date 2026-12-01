@@ -6,11 +6,11 @@
       <div class="leading-tight">
         <div class="flex items-center gap-1.5">
           <span class="text-base sm:text-lg font-extrabold tracking-tight text-slate-900 dark:text-white">{{ settings.site_name }}</span>
-          <span class="hidden sm:inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-500/25">
-            100% Client-Side
+          <span class="hidden sm:inline-block rounded-full bg-emerald-500/15 px-2 py-0.5 text-[10px] font-bold text-emerald-700 dark:text-emerald-300 border border-emerald-500/25" data-i18n="badge_client_side_pill">
+            {{ i18n.badge_client_side_pill }}
           </span>
         </div>
-        <span class="block text-[10px] text-slate-500 dark:text-slate-400">Free India PDF, Photo &amp; Exam Tools</span>
+        <span class="block text-[10px] text-slate-500 dark:text-slate-400" data-i18n="brand_subtitle">{{ i18n.brand_subtitle }}</span>
       </div>
     </a>
 
@@ -27,9 +27,8 @@
         target="_blank"
         rel="noopener noreferrer"
         class="ml-1 inline-flex items-center gap-1 rounded-lg bg-indigo-50 dark:bg-indigo-950/60 border border-indigo-200 dark:border-indigo-800 px-3 py-1.5 font-bold text-indigo-700 dark:text-indigo-300 hover:bg-indigo-100 dark:hover:bg-indigo-900/60 transition"
-        data-i18n="nav_jobs"
       >
-        {{ i18n.nav_jobs }} ↗
+        <span data-i18n="nav_jobs">{{ i18n.nav_jobs }}</span> ↗
       </a>
     </nav>
 

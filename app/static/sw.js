@@ -1,7 +1,7 @@
-/* ToolBharat Upgraded PWA Service Worker (Phase 1) */
-/* Stale-While-Revalidate for HTML pages, Cache-First for JS/CSS & CDNs, Offline Fallback */
+/* ToolBharat Upgraded PWA Service Worker (v4 - i18n-Safe) */
+/* Network-First for HTML pages (respects tb_lang cookie), Cache-First for JS/CSS & CDNs, Offline Fallback */
 
-const CACHE_NAME = "toolbharat-v3-phase1";
+const CACHE_NAME = "toolbharat-v4-i18n";
 const PRECACHE_ASSETS = [
   "/offline",
   "/static/css/app.min.css",
@@ -10,6 +10,9 @@ const PRECACHE_ASSETS = [
   "/static/js/core/helpers.js",
   "/static/js/core/dropzone.js",
   "/static/js/core/vitals.js",
+  "/api/i18n/en",
+  "/api/i18n/mr",
+  "/api/i18n/hi",
 ];
 
 self.addEventListener("install", (event) => {
@@ -28,6 +31,24 @@ self.addEventListener("activate", (event) => {
       )
       .then(() => self.clients.claim())
   );
+});
+
+self.addEventListener("message", (event) => {
+  if (event.data && event.data.type === "CLEAR_HTML_CACHE") {
+    event.waitUntil(
+      caches.open(CACHE_NAME).then(async (cache) => {
+        const requests = await cache.keys();
+        await Promise.all(
+          requests
+            .filter((r) => {
+              const p = new URL(r.url).pathname;
+              return !p.startsWith("/static/") && !p.startsWith("/api/i18n/") && p !== "/offline";
+            })
+            .map((r) => cache.delete(r))
+        );
+      })
+    );
+  }
 });
 
 self.addEventListener("fetch", (event) => {
@@ -59,30 +80,27 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // 2. HTML Navigation Requests: Stale-While-Revalidate with /offline Fallback
+  // 2. HTML Navigation Requests: Network-First so language cookie (tb_lang) always works, with Cache & /offline Fallback
   const isNavigation =
     req.mode === "navigate" ||
     (req.headers.get("accept") && req.headers.get("accept").includes("text/html"));
 
   if (isNavigation && url.origin === self.location.origin) {
     event.respondWith(
-      caches.match(req).then((cached) => {
-        const netPromise = fetch(req)
-          .then((networkResp) => {
-            if (networkResp && networkResp.ok) {
-              const copy = networkResp.clone();
-              caches.open(CACHE_NAME).then((c) => c.put(req, copy));
-            }
-            return networkResp;
-          })
-          .catch(async () => {
-            if (cached) return cached;
-            const offlineResp = await caches.match("/offline");
-            return offlineResp || new Response("Offline", { status: 503, statusText: "Offline" });
-          });
-
-        return cached || netPromise;
-      })
+      fetch(req)
+        .then((networkResp) => {
+          if (networkResp && networkResp.ok) {
+            const copy = networkResp.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(req, copy));
+          }
+          return networkResp;
+        })
+        .catch(async () => {
+          const cached = await caches.match(req);
+          if (cached) return cached;
+          const offlineResp = await caches.match("/offline");
+          return offlineResp || new Response("Offline", { status: 503, statusText: "Offline" });
+        })
     );
   }
 });
